@@ -322,3 +322,16 @@ Fonction 7 de la feuille de route 2. Code dans Nexus.Security/Shred (net10.0, sa
 Dans l'app : clic droit sur des elements, "Destruction securisee", avec confirmation (pas de Corbeille). Progression et annulation dans le centre d'etat. Limite : sur SSD et dossiers cloud synchronises, le disque peut garder d'anciens blocs.
 
 Tests : tests/UnitTests/Nexus.Security.Tests/ShredTests.cs (5 tests, tournent aussi sous Linux).
+
+## 23. Comparaison de dossiers et de fichiers (17/12/2026)
+
+Fonction 2 de la feuille de route 2. Nouveau module Nexus.Sync (net10.0, sans dependance a l'app), qui servira aussi a la synchronisation.
+
+| Element | Role |
+|---|---|
+| Compare/FolderComparer | Compare deux arborescences par chemin relatif : identique, seulement a gauche ou a droite, plus recent d'un cote, contenu different (SHA-256, en option), fichier contre dossier ; tolerance de 2 s sur les dates ; liens ignores |
+| Compare/TextDiff | Differences ligne a ligne (algorithme de Myers), option "ignorer les espaces", mise en vis-a-vis pour l'affichage cote a cote |
+
+Dans l'app : clic droit sur un ou deux elements, "Comparer". Fenetre a deux chemins (saisie ou Parcourir), inversion des cotes. Dossiers : liste des differences, double-clic sur un fichier present des deux cotes pour le comparer. Fichiers texte (10 Mo max) : cote a cote avec lignes colorees. Images : cote a cote. Autres fichiers : identiques ou differents.
+
+Tests : tests/UnitTests/Nexus.Sync.Tests/CompareTests.cs (9 tests, tournent aussi sous Linux).

@@ -187,6 +187,7 @@
         <ProjectReference Include="..\Nexus.Preview\Nexus.Preview.csproj" />
         <ProjectReference Include="..\Nexus.Search\Nexus.Search.csproj" />
         <ProjectReference Include="..\Nexus.Security\Nexus.Security.csproj" />
+        <ProjectReference Include="..\Nexus.Sync\Nexus.Sync.csproj" />
         <ProjectReference Include="..\Nexus.SourceGenerators\Nexus.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     </ItemGroup>
 
