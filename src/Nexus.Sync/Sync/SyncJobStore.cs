@@ -3,11 +3,12 @@
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Nexus.Sync.Sync;
 
 /// <summary>A saved synchronisation between two folders.</summary>
-public sealed record SyncJob
+public sealed record SyncJob : IStoredJob
 {
 	public Guid Id { get; init; } = Guid.NewGuid();
 
@@ -33,24 +34,32 @@ public sealed record SyncJob
 		=> IntervalMinutes > 0 && (LastRunUtc is not { } last || nowUtc - last >= TimeSpan.FromMinutes(IntervalMinutes));
 }
 
+/// <summary>An item saved by <see cref="JobStore{T}"/>.</summary>
+public interface IStoredJob
+{
+	Guid Id { get; }
+}
+
 /// <summary>
-/// Saves the synchronisation jobs in one JSON file.
+/// Saves a list of jobs in one JSON file.
 /// </summary>
-public sealed class SyncJobStore
+public class JobStore<T> where T : class, IStoredJob
 {
 	private readonly Lock _lock = new();
 	private readonly string _path;
-	private List<SyncJob> _jobs;
+	private readonly JsonTypeInfo<List<T>> _typeInfo;
+	private List<T> _jobs;
 
-	public SyncJobStore(string path)
+	public JobStore(string path, JsonTypeInfo<List<T>> typeInfo)
 	{
 		_path = path;
-		_jobs = Load(path);
+		_typeInfo = typeInfo;
+		_jobs = Load();
 	}
 
 	public event EventHandler? Changed;
 
-	public IReadOnlyList<SyncJob> Jobs
+	public IReadOnlyList<T> Jobs
 	{
 		get
 		{
@@ -60,7 +69,7 @@ public sealed class SyncJobStore
 	}
 
 	/// <summary>Adds or replaces a job, by id.</summary>
-	public void Save(SyncJob job)
+	public void Save(T job)
 		=> Update(jobs =>
 		{
 			var index = jobs.FindIndex(x => x.Id == job.Id);
@@ -75,25 +84,25 @@ public sealed class SyncJobStore
 	public void Remove(Guid id)
 		=> Update(jobs => jobs.Where(x => x.Id != id).ToList());
 
-	private void Update(Func<List<SyncJob>, List<SyncJob>> change)
+	private void Update(Func<List<T>, List<T>> change)
 	{
 		lock (_lock)
 		{
 			_jobs = change(_jobs);
 			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_path))!);
 			var temporary = _path + ".tmp";
-			File.WriteAllText(temporary, JsonSerializer.Serialize(_jobs, SyncJsonContext.Default.ListSyncJob));
+			File.WriteAllText(temporary, JsonSerializer.Serialize(_jobs, _typeInfo));
 			File.Move(temporary, _path, true);
 		}
 
 		Changed?.Invoke(this, EventArgs.Empty);
 	}
 
-	private static List<SyncJob> Load(string path)
+	private List<T> Load()
 	{
 		try
 		{
-			return File.Exists(path) ? JsonSerializer.Deserialize(File.ReadAllText(path), SyncJsonContext.Default.ListSyncJob) ?? [] : [];
+			return File.Exists(_path) ? JsonSerializer.Deserialize(File.ReadAllText(_path), _typeInfo) ?? [] : [];
 		}
 		catch (JsonException)
 		{
@@ -102,8 +111,15 @@ public sealed class SyncJobStore
 	}
 }
 
+/// <summary>Saves the synchronisation jobs.</summary>
+public sealed class SyncJobStore(string path) : JobStore<SyncJob>(path, SyncJsonContext.Default.ListSyncJob)
+{
+}
+
 [JsonSourceGenerationOptions(WriteIndented = true, UseStringEnumConverter = true)]
 [JsonSerializable(typeof(List<SyncJob>))]
+[JsonSerializable(typeof(List<Versioning.BackupJob>))]
+[JsonSerializable(typeof(Versioning.BackupManifest))]
 internal sealed partial class SyncJsonContext : JsonSerializerContext
 {
 }

@@ -6187,4 +6187,70 @@
   <data name="SyncActionConflict" xml:space="preserve">
     <value>Conflit, laissé tel quel</value>
   </data>
+  <data name="BackupFolder" xml:space="preserve">
+    <value>Sauvegarde versionnée</value>
+  </data>
+  <data name="BackupFolderDescription" xml:space="preserve">
+    <value>Sauvegarder un dossier vers un disque, pCloud Drive ou le réseau, en gardant les versions précédentes</value>
+  </data>
+  <data name="BackupTitle" xml:space="preserve">
+    <value>Sauvegarde versionnée</value>
+  </data>
+  <data name="BackupNew" xml:space="preserve">
+    <value>Nouvelle sauvegarde</value>
+  </data>
+  <data name="BackupSource" xml:space="preserve">
+    <value>Dossier à sauvegarder</value>
+  </data>
+  <data name="BackupDestination" xml:space="preserve">
+    <value>Dossier de sauvegarde</value>
+  </data>
+  <data name="BackupDestinationPlaceholder" xml:space="preserve">
+    <value>Disque externe, pCloud Drive (P:\...) ou chemin réseau</value>
+  </data>
+  <data name="BackupKeepVersions" xml:space="preserve">
+    <value>Versions gardées</value>
+  </data>
+  <data name="BackupHint" xml:space="preserve">
+    <value>Chaque sauvegarde ne copie que les fichiers modifiés depuis la version précédente. Chaque version peut être restaurée en entier. Les sauvegardes automatiques ont lieu quand NEXUS est ouvert.</value>
+  </data>
+  <data name="BackupRun" xml:space="preserve">
+    <value>Sauvegarder maintenant</value>
+  </data>
+  <data name="BackupRestoreTo" xml:space="preserve">
+    <value>Restaurer la version dans...</value>
+  </data>
+  <data name="BackupDeleteConfirm" xml:space="preserve">
+    <value>Supprimer cette sauvegarde de la liste ? Le dossier de sauvegarde et ses versions sont conservés.</value>
+  </data>
+  <data name="BackupVersions" xml:space="preserve">
+    <value>Versions</value>
+  </data>
+  <data name="BackupVersionDetail" xml:space="preserve">
+    <value>{0, plural, one {# fichier} other {# fichiers}}, {1}, {2} modifiés</value>
+  </data>
+  <data name="BackupInvalidFolders" xml:space="preserve">
+    <value>Choisissez un dossier existant à sauvegarder et un dossier de sauvegarde situé en dehors.</value>
+  </data>
+  <data name="BackupNoChange" xml:space="preserve">
+    <value>Aucun changement depuis la dernière version.</value>
+  </data>
+  <data name="BackupResultSummary" xml:space="preserve">
+    <value>Nouvelle version : {0} modifiés, {1} inchangés, {2} erreurs</value>
+  </data>
+  <data name="BackupRestored" xml:space="preserve">
+    <value>{0, plural, one {# fichier restauré} other {# fichiers restaurés}} dans {1}</value>
+  </data>
+  <data name="BackupFileVersions" xml:space="preserve">
+    <value>Versions précédentes</value>
+  </data>
+  <data name="BackupFileVersionsDescription" xml:space="preserve">
+    <value>Afficher les versions de ce fichier gardées par les sauvegardes NEXUS</value>
+  </data>
+  <data name="BackupNoFileVersion" xml:space="preserve">
+    <value>Aucune sauvegarde NEXUS ne contient de version de ce fichier.</value>
+  </data>
+  <data name="BackupRestoreCopy" xml:space="preserve">
+    <value>Restaurer une copie</value>
+  </data>
 </root>

@@ -476,6 +476,14 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = Commands.SyncFolders.IsExecutable,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.BackupFolder)
+				{
+					IsVisible = Commands.BackupFolder.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.FileVersions)
+				{
+					IsVisible = itemsSelected && Commands.FileVersions.IsExecutable,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(Commands.SecureDelete)
 				{
 					IsVisible = itemsSelected && Commands.SecureDelete.IsExecutable,
