@@ -6283,4 +6283,55 @@
   <data name="TagsNotesCount" xml:space="preserve">
     <value>{0, plural, one {# item} other {# items}}. Double-click to open its folder.</value>
   </data>
+  <data name="ImageTools" xml:space="preserve">
+    <value>Resize and convert images</value>
+  </data>
+  <data name="ImageToolsDescription" xml:space="preserve">
+    <value>Resize, convert or compress the selected images into a new folder</value>
+  </data>
+  <data name="ImageToolsTitle" xml:space="preserve">
+    <value>{0, plural, one {# image} other {# images}}</value>
+  </data>
+  <data name="ImageToolsSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="ImageToolsKeepSize" xml:space="preserve">
+    <value>Keep the size</value>
+  </data>
+  <data name="ImageToolsMaxSide" xml:space="preserve">
+    <value>At most {0} pixels on the longest side</value>
+  </data>
+  <data name="ImageToolsFormat" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="ImageToolsKeepFormat" xml:space="preserve">
+    <value>Keep the format</value>
+  </data>
+  <data name="ImageToolsQuality" xml:space="preserve">
+    <value>JPEG quality</value>
+  </data>
+  <data name="ImageToolsOutput" xml:space="preserve">
+    <value>Output folder</value>
+  </data>
+  <data name="ImageToolsDefaultFolder" xml:space="preserve">
+    <value>Converted images</value>
+  </data>
+  <data name="ImageToolsHint" xml:space="preserve">
+    <value>The originals are not changed. Photos are written upright; location and camera data are not copied.</value>
+  </data>
+  <data name="ImageToolsRun" xml:space="preserve">
+    <value>Convert</value>
+  </data>
+  <data name="StatusCenter_ImageToolsInProgress_Header" xml:space="preserve">
+    <value>Converting images</value>
+  </data>
+  <data name="StatusCenter_ImageToolsComplete_Header" xml:space="preserve">
+    <value>Images converted</value>
+  </data>
+  <data name="StatusCenter_ImageToolsFailed_Header" xml:space="preserve">
+    <value>Some images could not be converted</value>
+  </data>
+  <data name="StatusCenter_ImageToolsCanceled_Header" xml:space="preserve">
+    <value>Image conversion canceled</value>
+  </data>
 </root>

@@ -6277,4 +6277,55 @@
   <data name="TagsNotesCount" xml:space="preserve">
     <value>{0, plural, one {# élément} other {# éléments}}. Double-cliquez pour ouvrir son dossier.</value>
   </data>
+  <data name="ImageTools" xml:space="preserve">
+    <value>Redimensionner et convertir les images</value>
+  </data>
+  <data name="ImageToolsDescription" xml:space="preserve">
+    <value>Redimensionner, convertir ou compresser les images sélectionnées dans un nouveau dossier</value>
+  </data>
+  <data name="ImageToolsTitle" xml:space="preserve">
+    <value>{0, plural, one {# image} other {# images}}</value>
+  </data>
+  <data name="ImageToolsSize" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="ImageToolsKeepSize" xml:space="preserve">
+    <value>Garder la taille</value>
+  </data>
+  <data name="ImageToolsMaxSide" xml:space="preserve">
+    <value>{0} pixels au plus sur le grand côté</value>
+  </data>
+  <data name="ImageToolsFormat" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="ImageToolsKeepFormat" xml:space="preserve">
+    <value>Garder le format</value>
+  </data>
+  <data name="ImageToolsQuality" xml:space="preserve">
+    <value>Qualité JPEG</value>
+  </data>
+  <data name="ImageToolsOutput" xml:space="preserve">
+    <value>Dossier de sortie</value>
+  </data>
+  <data name="ImageToolsDefaultFolder" xml:space="preserve">
+    <value>Images converties</value>
+  </data>
+  <data name="ImageToolsHint" xml:space="preserve">
+    <value>Les originaux ne sont pas modifiés. Les photos sont remises droites ; la position et les infos de l'appareil ne sont pas copiées.</value>
+  </data>
+  <data name="ImageToolsRun" xml:space="preserve">
+    <value>Convertir</value>
+  </data>
+  <data name="StatusCenter_ImageToolsInProgress_Header" xml:space="preserve">
+    <value>Conversion des images</value>
+  </data>
+  <data name="StatusCenter_ImageToolsComplete_Header" xml:space="preserve">
+    <value>Images converties</value>
+  </data>
+  <data name="StatusCenter_ImageToolsFailed_Header" xml:space="preserve">
+    <value>Certaines images n'ont pas pu être converties</value>
+  </data>
+  <data name="StatusCenter_ImageToolsCanceled_Header" xml:space="preserve">
+    <value>Conversion des images annulée</value>
+  </data>
 </root>

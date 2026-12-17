@@ -376,3 +376,15 @@ Fonction 4 de la feuille de route 2. Les etiquettes de couleur existent deja dan
 Dans l'app : clic droit sur un element, "Note..." ; clic droit dans un dossier, "Etiquettes et notes" (filtres par etiquette, recherche, limite au dossier courant ; double-clic ouvre le dossier dans un nouvel onglet).
 
 Tests : tests/UnitTests/Nexus.Search.Tests/NoteIndexTests.cs (3 tests, tournent aussi sous Linux).
+
+## 27. Outils images en lot (17/12/2026)
+
+Fonction 6 de la feuille de route 2. Code dans Nexus.Operations/Images (codecs Windows : Windows.Graphics.Imaging).
+
+| Element | Role |
+|---|---|
+| ImageBatch | Redimensionne (grand cote maximal, jamais d'agrandissement), convertit (JPEG, PNG, TIFF, BMP, GIF ou format d'origine) et compresse (qualite JPEG) ; lit aussi HEIC, WebP, JPEG XR si le codec est installe ; photos remises droites selon l'EXIF ; metadonnees (position, appareil) non copiees ; originaux jamais modifies, nom libre "nom (2).ext" en cas de doublon |
+
+Dans l'app : selectionner des images, clic droit, "Redimensionner et convertir les images". Sortie par defaut : sous-dossier "Images converties", ouvert dans un nouvel onglet a la fin. Progression et annulation dans le centre d'etat.
+
+Tests : tests/UnitTests/Nexus.Operations.Tests/ImageBatchTests.cs (3 tests, Windows seulement).
