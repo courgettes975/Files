@@ -4993,4 +4993,127 @@
   <data name="InvalidSettingLine" xml:space="preserve">
     <value>{0} (ligne {1})</value>
   </data>
+  <data name="LanNetwork" xml:space="preserve">
+    <value>Réseau local</value>
+  </data>
+  <data name="OpenLanNetworkDescription" xml:space="preserve">
+    <value>Ouvrir la fenêtre Réseau local (discussion et envoi de fichiers)</value>
+  </data>
+  <data name="SendToLanPeer" xml:space="preserve">
+    <value>Envoyer à un poste du réseau</value>
+  </data>
+  <data name="SendToLanPeerDescription" xml:space="preserve">
+    <value>Envoyer les éléments sélectionnés à un autre poste NEXUS</value>
+  </data>
+  <data name="LanPeerPaired" xml:space="preserve">
+    <value>Appairé</value>
+  </data>
+  <data name="LanPeerNotPaired" xml:space="preserve">
+    <value>Non appairé</value>
+  </data>
+  <data name="LanPeerOffline" xml:space="preserve">
+    <value>Hors ligne</value>
+  </data>
+  <data name="LanFilesSent" xml:space="preserve">
+    <value>{0} fichier(s) envoyé(s)</value>
+  </data>
+  <data name="LanChatNotificationTitle" xml:space="preserve">
+    <value>Message de {0} ({1})</value>
+  </data>
+  <data name="LanFilesReceivedTitle" xml:space="preserve">
+    <value>Fichiers reçus</value>
+  </data>
+  <data name="LanFilesReceivedBody" xml:space="preserve">
+    <value>{0} fichier(s) enregistré(s) dans {1}</value>
+  </data>
+  <data name="LanTransferFailedTitle" xml:space="preserve">
+    <value>Échec du transfert</value>
+  </data>
+  <data name="LanTransferRequestTitle" xml:space="preserve">
+    <value>{0} ({1}) veut vous envoyer des fichiers</value>
+  </data>
+  <data name="LanTransferRequestBody" xml:space="preserve">
+    <value>{0} fichier(s), {1}</value>
+  </data>
+  <data name="LanPairingRequestTitle" xml:space="preserve">
+    <value>{0} ({1}) veut s'appairer avec ce poste</value>
+  </data>
+  <data name="LanPairingRequestBody" xml:space="preserve">
+    <value>Communiquez ce code à l'autre utilisateur, puis acceptez.</value>
+  </data>
+  <data name="LanDisabledMessage" xml:space="preserve">
+    <value>Le réseau local est désactivé. Une fois activé, les postes NEXUS de votre réseau voient ce poste et peuvent discuter avec lui et lui envoyer des fichiers après appairage.</value>
+  </data>
+  <data name="LanEnable" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="LanDisable" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="LanAccept" xml:space="preserve">
+    <value>Accepter</value>
+  </data>
+  <data name="LanReject" xml:space="preserve">
+    <value>Refuser</value>
+  </data>
+  <data name="LanComputers" xml:space="preserve">
+    <value>Postes</value>
+  </data>
+  <data name="LanOpenReceiveFolder" xml:space="preserve">
+    <value>Fichiers reçus</value>
+  </data>
+  <data name="LanPair" xml:space="preserve">
+    <value>Appairer</value>
+  </data>
+  <data name="LanForget" xml:space="preserve">
+    <value>Oublier</value>
+  </data>
+  <data name="LanValidate" xml:space="preserve">
+    <value>Valider</value>
+  </data>
+  <data name="LanSendFiles" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="LanMessagePlaceholder" xml:space="preserve">
+    <value>Écrire un message</value>
+  </data>
+  <data name="LanSendMessage" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="LanFilesToSend" xml:space="preserve">
+    <value>{0} élément(s) à envoyer : {1}</value>
+  </data>
+  <data name="LanStartFailed" xml:space="preserve">
+    <value>Impossible d'activer le réseau local : {0}</value>
+  </data>
+  <data name="LanPairingEnterCode" xml:space="preserve">
+    <value>Saisissez le code affiché sur {0}</value>
+  </data>
+  <data name="LanPairingDone" xml:space="preserve">
+    <value>Appairage réussi. Vous pouvez discuter et envoyer des fichiers.</value>
+  </data>
+  <data name="LanPairingWrongCode" xml:space="preserve">
+    <value>Code incorrect, appairage annulé.</value>
+  </data>
+  <data name="LanPairingRejected" xml:space="preserve">
+    <value>L'autre utilisateur a refusé l'appairage.</value>
+  </data>
+  <data name="LanPairingFailed" xml:space="preserve">
+    <value>Échec de l'appairage.</value>
+  </data>
+  <data name="LanSendFailed" xml:space="preserve">
+    <value>Échec de l'envoi : {0}</value>
+  </data>
+  <data name="LanWaitingForAcceptance" xml:space="preserve">
+    <value>En attente de l'acceptation de {0}...</value>
+  </data>
+  <data name="LanSending" xml:space="preserve">
+    <value>Envoi de {0}</value>
+  </data>
+  <data name="LanTransferRejected" xml:space="preserve">
+    <value>L'autre utilisateur a refusé les fichiers.</value>
+  </data>
+  <data name="LanTransferCancelled" xml:space="preserve">
+    <value>Transfert annulé.</value>
+  </data>
 </root>
