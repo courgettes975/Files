@@ -61,74 +61,6 @@
 				</wctcontrols:SettingsCard.ActionIcon>
 			</wctcontrols:SettingsCard>
 
-
-			<!--  Help and support  -->
-			<TextBlock
-				Padding="0,16,0,4"
-				FontSize="16"
-				FontWeight="Medium"
-				Text="{helpers:ResourceString Name=HelpAndSupport}" />
-
-			<!--  Documentation  -->
-			<wctcontrols:SettingsCard
-				HorizontalAlignment="Stretch"
-				Command="{x:Bind ViewModel.OpenDocumentationCommand}"
-				Header="{helpers:ResourceString Name=Documentation}"
-				IsClickEnabled="True">
-				<wctcontrols:SettingsCard.HeaderIcon>
-					<FontIcon Glyph="&#xE736;" />
-				</wctcontrols:SettingsCard.HeaderIcon>
-
-				<wctcontrols:SettingsCard.ActionIcon>
-					<FontIcon Glyph="&#xE8A7;" />
-				</wctcontrols:SettingsCard.ActionIcon>
-			</wctcontrols:SettingsCard>
-
-			<!--  Questions & discussions  -->
-			<wctcontrols:SettingsCard
-				HorizontalAlignment="Stretch"
-				Command="{x:Bind ViewModel.OpenDiscordCommand}"
-				Header="{helpers:ResourceString Name=QuestionsAndDiscussions}"
-				IsClickEnabled="True">
-				<wctcontrols:SettingsCard.HeaderIcon>
-					<FontIcon Glyph="&#xE8F2;" />
-				</wctcontrols:SettingsCard.HeaderIcon>
-
-				<wctcontrols:SettingsCard.ActionIcon>
-					<FontIcon Glyph="&#xE8A7;" />
-				</wctcontrols:SettingsCard.ActionIcon>
-			</wctcontrols:SettingsCard>
-
-			<!--  Feedback  -->
-			<wctcontrols:SettingsExpander HorizontalAlignment="Stretch" Header="{helpers:ResourceString Name=Feedback}">
-				<wctcontrols:SettingsExpander.HeaderIcon>
-					<FontIcon Glyph="&#xED15;" />
-				</wctcontrols:SettingsExpander.HeaderIcon>
-				<wctcontrols:SettingsExpander.Items>
-					<!--  Submit feature request  -->
-					<wctcontrols:SettingsCard
-						HorizontalAlignment="Stretch"
-						Command="{x:Bind ViewModel.SubmitFeatureRequestCommand}"
-						Header="{helpers:ResourceString Name=SubmitFeatureRequest}"
-						IsClickEnabled="True">
-						<wctcontrols:SettingsCard.ActionIcon>
-							<FontIcon Glyph="&#xE8A7;" />
-						</wctcontrols:SettingsCard.ActionIcon>
-					</wctcontrols:SettingsCard>
-
-					<!--  Submit bug report  -->
-					<wctcontrols:SettingsCard
-						HorizontalAlignment="Stretch"
-						Command="{x:Bind ViewModel.SubmitBugReportCommand}"
-						Header="{helpers:ResourceString Name=SubmitBugReport}"
-						IsClickEnabled="True">
-						<wctcontrols:SettingsCard.ActionIcon>
-							<FontIcon Glyph="&#xE8A7;" />
-						</wctcontrols:SettingsCard.ActionIcon>
-					</wctcontrols:SettingsCard>
-				</wctcontrols:SettingsExpander.Items>
-			</wctcontrols:SettingsExpander>
-
 			<!--  Open Log File Location  -->
 			<wctcontrols:SettingsCard
 				HorizontalAlignment="Stretch"
@@ -206,21 +138,6 @@
 				IsClickEnabled="True">
 				<wctcontrols:SettingsCard.HeaderIcon>
 					<FontIcon Glyph="&#xE774;" />
-				</wctcontrols:SettingsCard.HeaderIcon>
-
-				<wctcontrols:SettingsCard.ActionIcon>
-					<FontIcon Glyph="&#xE8A7;" />
-				</wctcontrols:SettingsCard.ActionIcon>
-			</wctcontrols:SettingsCard>
-
-			<!--  Privacy  -->
-			<wctcontrols:SettingsCard
-				HorizontalAlignment="Stretch"
-				Command="{x:Bind ViewModel.OpenPrivacyPolicyCommand}"
-				Header="{helpers:ResourceString Name=Privacy}"
-				IsClickEnabled="True">
-				<wctcontrols:SettingsCard.HeaderIcon>
-					<FontIcon Glyph="&#xE72E;" />
 				</wctcontrols:SettingsCard.HeaderIcon>
 
 				<wctcontrols:SettingsCard.ActionIcon>

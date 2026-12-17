@@ -11,6 +11,8 @@ installers/msix/Build-SignedMsix.ps1 construit le paquet en Release et le signe 
 
 A lancer depuis le shell developpeur Visual Studio x64 :
 
-    .\installers\msix\Build-SignedMsix.ps1 -Thumbprint <empreinte>
+    .\installers\msix\Build-SignedMsix.ps1 -Thumbprint <empreinte> -Version 1.0.0.0
 
 Le paquet signe est dans artifacts\msix.
+
+Par defaut (-Channel Release), le script construit la version definitive "NEXUS" (identite Nexus, protocole nexus:, tuiles Release) a partir du commit courant, dans un worktree git temporaire : la copie de travail n'est pas modifiee. -Channel Dev construit la copie de travail telle quelle ("NEXUS - Dev").

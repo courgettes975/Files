@@ -313,7 +313,7 @@
     <value>ปักไว้ที่แถบด้านข้าง</value>
   </data>
   <data name="WelcomeDialogTitle" xml:space="preserve">
-    <value>Welcome to Files!</value>
+    <value>Welcome to NEXUS!</value>
   </data>
   <data name="WelcomeDialog.PrimaryButtonText" xml:space="preserve">
     <value>อนุญาตสิทธิ์การเข้าถึง</value>
@@ -1884,7 +1884,7 @@
     <value>คืนค่าเริ่มต้น</value>
   </data>
   <data name="OpenTabInExistingInstance" xml:space="preserve">
-    <value>Open tab in existing instance when opening Files from another app</value>
+    <value>Open tab in existing instance when opening NEXUS from another app</value>
   </data>
   <data name="StartupSettings" xml:space="preserve">
     <value>การตั้งค่าเมื่อเริ่มต้น</value>
@@ -1983,7 +1983,7 @@
     <value>ไฟล์ล่าสุด</value>
   </data>
   <data name="SettingsOpenInLogin" xml:space="preserve">
-    <value>เปิด Files เมื่อวินโดว์เริ่มทำงาน</value>
+    <value>เปิด NEXUS เมื่อวินโดว์เริ่มทำงาน</value>
   </data>
   <data name="Attributes" xml:space="preserve">
     <value>คุณสมบัติ</value>
@@ -2058,7 +2058,7 @@
     <value>รูปภาพ</value>
   </data>
   <data name="UpdateFiles" xml:space="preserve">
-    <value>อัปเดต Files</value>
+    <value>อัปเดต NEXUS</value>
   </data>
   <data name="FileTags" xml:space="preserve">
     <value>แท็ก</value>
@@ -2125,10 +2125,10 @@
     <value>Hello!</value>
   </data>
   <data name="ReviewFilesSubtitle" xml:space="preserve">
-    <value>Enjoying Files? Please consider reviewing in the Microsoft Store.</value>
+    <value>Enjoying NEXUS? Please consider reviewing in the Microsoft Store.</value>
   </data>
   <data name="SponsorSubtitle" xml:space="preserve">
-    <value>Enjoying Files? Please consider supporting the project on GitHub.</value>
+    <value>Enjoying NEXUS? Please consider supporting the project on GitHub.</value>
   </data>
   <data name="Sponsor" xml:space="preserve">
     <value>Sponsor</value>
@@ -2194,7 +2194,7 @@
     <value>Flatten</value>
   </data>
   <data name="FlattenFolderDialogContent" xml:space="preserve">
-    <value>Flattening a folder will move all contents from its subfolders to the selected location. This operation is permanent and cannot be undone. By using this experimental feature, you acknowledge the risk and agree not to hold the Files team responsible for any data loss.</value>
+    <value>Flattening a folder will move all contents from its subfolders to the selected location. This operation is permanent and cannot be undone. By using this experimental feature, you acknowledge the risk and agree not to hold the NEXUS team responsible for any data loss.</value>
   </data>
   <data name="ShowFlattenOptions" xml:space="preserve">
     <value>Show flatten options</value>
@@ -3432,7 +3432,7 @@
     <value>ป้อนรหัสพวกนี้ไปยังลิงก์ที่อยู่ด้านล่างเพื่อเริ่มต้นทำงานกับคลังเก็บที่อยู่ใน GitHub</value>
   </data>
   <data name="CannotReachGitHubError" xml:space="preserve">
-    <value>Files cannot access GitHub right now.</value>
+    <value>NEXUS cannot access GitHub right now.</value>
   </data>
   <data name="OpenInIDE" xml:space="preserve">
     <value>Open folder in {0}</value>
@@ -3547,10 +3547,10 @@
     <value>ไม่ต้องแสดงอีก</value>
   </data>
   <data name="FilesRunningAsAdmin" xml:space="preserve">
-    <value>Files is running as administrator</value>
+    <value>NEXUS is running as administrator</value>
   </data>
   <data name="FilesRunningAsAdminContent" xml:space="preserve">
-    <value>Due to a limitation with Windows and WinAppSdk, drag and drop isn't available when running Files as admin. If you wish to use drag and drop, you can work around this limitation by opening UAC (User Account Control) from the Start Menu and selecting the third level, and restarting Windows. Otherwise, you can keep using Files without drag &amp; drop.</value>
+    <value>Due to a limitation with Windows and WinAppSdk, drag and drop isn't available when running NEXUS as admin. If you wish to use drag and drop, you can work around this limitation by opening UAC (User Account Control) from the Start Menu and selecting the third level, and restarting Windows. Otherwise, you can keep using NEXUS without drag &amp; drop.</value>
   </data>
   <data name="SettingsNaturalLanguageSearch" xml:space="preserve">
     <value>Use natural language search</value>
@@ -3648,7 +3648,7 @@
     <value>รายการ</value>
   </data>
   <data name="CannotInitializeGitRepo" xml:space="preserve">
-    <value>Files can't initialize this directory as a Git repository.</value>
+    <value>NEXUS can't initialize this directory as a Git repository.</value>
   </data>
   <data name="ContributingArtist" xml:space="preserve">
     <value>Contributing Artist</value>
@@ -4000,7 +4000,7 @@
     <value>ยังไม่กระบวนการใด ๆ ในตอนนี้</value>
   </data>
   <data name="OpenOnStartupDisabled" xml:space="preserve">
-    <value>ตัวเลือกเปิด Files เมื่อวินโดว์เริ่มทำงานไม่สามารถใช้งานได้เนื่องจากการตั้งค่าหรือนโยบายระบบของคุณ หากต้องการเปิดใช้งานให้เปิดตัวจัดการงานแล้วไปที่หน้าเริ่มต้น</value>
+    <value>ตัวเลือกเปิด NEXUS เมื่อวินโดว์เริ่มทำงานไม่สามารถใช้งานได้เนื่องจากการตั้งค่าหรือนโยบายระบบของคุณ หากต้องการเปิดใช้งานให้เปิดตัวจัดการงานแล้วไปที่หน้าเริ่มต้น</value>
   </data>
   <data name="FailedToRestore" xml:space="preserve">
     <value>Failed to restore items from Recycle Bin</value>
@@ -4099,10 +4099,10 @@
     <value>แก้ไขสิทธิ</value>
   </data>
   <data name="BackgroundRunningNotificationBody" xml:space="preserve">
-    <value>Files ยังคงทำงานอยู่ในพื้นหลังเพื่อลดเวลาที่ใช้การเปิดโปรแกรม</value>
+    <value>NEXUS ยังคงทำงานอยู่ในพื้นหลังเพื่อลดเวลาที่ใช้การเปิดโปรแกรม</value>
   </data>
   <data name="BackgroundRunningNotificationHeader" xml:space="preserve">
-    <value>Files หายไปไหนแล้ว</value>
+    <value>NEXUS หายไปไหนแล้ว</value>
   </data>
   <data name="QuestionsAndDiscussions" xml:space="preserve">
     <value>ตั้งคำถามสนทนา</value>
@@ -4379,7 +4379,7 @@
     <value>Vertical</value>
   </data>
   <data name="ShowSystemTrayIcon" xml:space="preserve">
-    <value>Show Files icon in the System Tray</value>
+    <value>Show NEXUS icon in the System Tray</value>
   </data>
   <data name="CPUThreads" xml:space="preserve">
     <value>CPU threads</value>

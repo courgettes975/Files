@@ -1842,10 +1842,10 @@
     <value>ارسال گزارش اشکال نرم افزاری</value>
   </data>
   <data name="SettingsSetAsDefaultFileManager" xml:space="preserve">
-    <value>انتخاب Files به عنوان مدیر فایل پیشفرض</value>
+    <value>انتخاب NEXUS به عنوان مدیر فایل پیشفرض</value>
   </data>
   <data name="SettingsSetAsOpenDialog" xml:space="preserve">
-    <value>استفاده از Files برای Open File Dialog</value>
+    <value>استفاده از NEXUS برای Open File Dialog</value>
   </data>
   <data name="Tag" xml:space="preserve">
     <value>برچسب</value>
@@ -1983,7 +1983,7 @@
     <value>فایل‌های اخیر</value>
   </data>
   <data name="SettingsOpenInLogin" xml:space="preserve">
-    <value>بازکردن Files همراه با ویندوز</value>
+    <value>بازکردن NEXUS همراه با ویندوز</value>
   </data>
   <data name="Attributes" xml:space="preserve">
     <value>صفات</value>
@@ -2194,7 +2194,7 @@
     <value>مسطح</value>
   </data>
   <data name="FlattenFolderDialogContent" xml:space="preserve">
-    <value>تخت‌سازی یک پوشه، همه محتویات زیرپوشه‌های آن را به مکان انتخاب‌شده منتقل می‌کند. این عملیات دائمی است و قابل بازگشت نیست. با استفاده از این ویژگی آزمایشی، خطر آن را می‌پذیرید و موافقت می‌کنید که تیم Files را مسئول هیچ‌گونه از دست رفتن داده ندانید.</value>
+    <value>تخت‌سازی یک پوشه، همه محتویات زیرپوشه‌های آن را به مکان انتخاب‌شده منتقل می‌کند. این عملیات دائمی است و قابل بازگشت نیست. با استفاده از این ویژگی آزمایشی، خطر آن را می‌پذیرید و موافقت می‌کنید که تیم NEXUS را مسئول هیچ‌گونه از دست رفتن داده ندانید.</value>
   </data>
   <data name="ShowFlattenOptions" xml:space="preserve">
     <value>نمایش گزینه‌های تخت‌سازی</value>
@@ -3432,7 +3432,7 @@
     <value>برای شروع کار با منابع GitHub، کد زیر را در لینک زیر وارد کنید.</value>
   </data>
   <data name="CannotReachGitHubError" xml:space="preserve">
-    <value>Files در حال حاضر نمی‌تواند به GitHub دسترسی داشته باشد.</value>
+    <value>NEXUS در حال حاضر نمی‌تواند به GitHub دسترسی داشته باشد.</value>
   </data>
   <data name="OpenInIDE" xml:space="preserve">
     <value>باز کردن پوشه در {0}</value>
@@ -3547,10 +3547,10 @@
     <value>دوباره نمایش داده نشود</value>
   </data>
   <data name="FilesRunningAsAdmin" xml:space="preserve">
-    <value>Files با دسترسی مدیر اجرا می‌شود</value>
+    <value>NEXUS با دسترسی مدیر اجرا می‌شود</value>
   </data>
   <data name="FilesRunningAsAdminContent" xml:space="preserve">
-    <value>به دلیل محدودیت Windows و WinAppSdk، هنگام اجرای Files با دسترسی مدیر، کشیدن و رها کردن در دسترس نیست. اگر می‌خواهید از کشیدن و رها کردن استفاده کنید، می‌توانید با باز کردن UAC (کنترل حساب کاربری) از منوی شروع و انتخاب سطح سوم و سپس راه‌اندازی مجدد Windows، این محدودیت را دور بزنید. در غیر این صورت می‌توانید Files را بدون کشیدن و رها کردن استفاده کنید.</value>
+    <value>به دلیل محدودیت Windows و WinAppSdk، هنگام اجرای NEXUS با دسترسی مدیر، کشیدن و رها کردن در دسترس نیست. اگر می‌خواهید از کشیدن و رها کردن استفاده کنید، می‌توانید با باز کردن UAC (کنترل حساب کاربری) از منوی شروع و انتخاب سطح سوم و سپس راه‌اندازی مجدد Windows، این محدودیت را دور بزنید. در غیر این صورت می‌توانید NEXUS را بدون کشیدن و رها کردن استفاده کنید.</value>
   </data>
   <data name="SettingsNaturalLanguageSearch" xml:space="preserve">
     <value>استفاده از جستجوی زبان طبیعی</value>
@@ -4099,10 +4099,10 @@
     <value>ویرایش دسترسی‌ها</value>
   </data>
   <data name="BackgroundRunningNotificationBody" xml:space="preserve">
-    <value>Files برای بهبود سرعت راه‌اندازی، همچنان در پس‌زمینه در حال اجراست.</value>
+    <value>NEXUS برای بهبود سرعت راه‌اندازی، همچنان در پس‌زمینه در حال اجراست.</value>
   </data>
   <data name="BackgroundRunningNotificationHeader" xml:space="preserve">
-    <value>Files کجا رفت؟</value>
+    <value>NEXUS کجا رفت؟</value>
   </data>
   <data name="QuestionsAndDiscussions" xml:space="preserve">
     <value>پرسش‌ها و بحث‌ها</value>
@@ -4379,7 +4379,7 @@
     <value>عمودی</value>
   </data>
   <data name="ShowSystemTrayIcon" xml:space="preserve">
-    <value>نمایش نماد Files در سینی سیستم</value>
+    <value>نمایش نماد NEXUS در سینی سیستم</value>
   </data>
   <data name="CPUThreads" xml:space="preserve">
     <value>رشته‌های CPU</value>

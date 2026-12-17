@@ -313,7 +313,7 @@
     <value>Pripnúť do rýchlej ponuky</value>
   </data>
   <data name="WelcomeDialogTitle" xml:space="preserve">
-    <value>Welcome to Files!</value>
+    <value>Welcome to NEXUS!</value>
   </data>
   <data name="WelcomeDialog.PrimaryButtonText" xml:space="preserve">
     <value>Udeliť povolenie</value>
@@ -615,7 +615,7 @@
     <value>{0} - odkaz</value>
   </data>
   <data name="ExceptionNotificationBody" xml:space="preserve">
-    <value>Files narazil na problém, na ktorý nie sp vývojári pripravený.</value>
+    <value>NEXUS narazil na problém, na ktorý nie sp vývojári pripravený.</value>
   </data>
   <data name="ExceptionNotificationHeader" xml:space="preserve">
     <value>Niečo sa pokazilo!</value>
@@ -1844,10 +1844,10 @@
     <value>Nahlásiť chybu</value>
   </data>
   <data name="SettingsSetAsDefaultFileManager" xml:space="preserve">
-    <value>Nastavte Files ako predvoleného správcu súborov</value>
+    <value>Nastavte NEXUS ako predvoleného správcu súborov</value>
   </data>
   <data name="SettingsSetAsOpenDialog" xml:space="preserve">
-    <value>Použiť Files ako dialógové okno Otvorenia súboru</value>
+    <value>Použiť NEXUS ako dialógové okno Otvorenia súboru</value>
   </data>
   <data name="Tag" xml:space="preserve">
     <value>Značka súboru</value>
@@ -2060,7 +2060,7 @@
     <value>Obrázky</value>
   </data>
   <data name="UpdateFiles" xml:space="preserve">
-    <value>Aktualizovať Files</value>
+    <value>Aktualizovať NEXUS</value>
   </data>
   <data name="FileTags" xml:space="preserve">
     <value>Značky</value>
@@ -2127,10 +2127,10 @@
     <value>Ahoj!</value>
   </data>
   <data name="ReviewFilesSubtitle" xml:space="preserve">
-    <value>Užívate si Files? Zvážte prosím ohodnotenie v Microsoft Store.</value>
+    <value>Užívate si NEXUS? Zvážte prosím ohodnotenie v Microsoft Store.</value>
   </data>
   <data name="SponsorSubtitle" xml:space="preserve">
-    <value>Užívate si Files? Zvážte prosím podporu projektu na GitHube</value>
+    <value>Užívate si NEXUS? Zvážte prosím podporu projektu na GitHube</value>
   </data>
   <data name="Sponsor" xml:space="preserve">
     <value>Sponzor</value>
@@ -2196,7 +2196,7 @@
     <value>Zlúčiť</value>
   </data>
   <data name="FlattenFolderDialogContent" xml:space="preserve">
-    <value>Flattening a folder will move all contents from its subfolders to the selected location. This operation is permanent and cannot be undone. By using this experimental feature, you acknowledge the risk and agree not to hold the Files team responsible for any data loss.</value>
+    <value>Flattening a folder will move all contents from its subfolders to the selected location. This operation is permanent and cannot be undone. By using this experimental feature, you acknowledge the risk and agree not to hold the NEXUS team responsible for any data loss.</value>
   </data>
   <data name="ShowFlattenOptions" xml:space="preserve">
     <value>Zobraziť možnosti zlúčenia</value>
@@ -3552,7 +3552,7 @@
     <value>Súbory sú spostené ako správca</value>
   </data>
   <data name="FilesRunningAsAdminContent" xml:space="preserve">
-    <value>Due to a limitation with Windows and WinAppSdk, drag and drop isn't available when running Files as admin. If you wish to use drag and drop, you can work around this limitation by opening UAC (User Account Control) from the Start Menu and selecting the third level, and restarting Windows. Otherwise, you can keep using Files without drag &amp; drop.</value>
+    <value>Due to a limitation with Windows and WinAppSdk, drag and drop isn't available when running NEXUS as admin. If you wish to use drag and drop, you can work around this limitation by opening UAC (User Account Control) from the Start Menu and selecting the third level, and restarting Windows. Otherwise, you can keep using NEXUS without drag &amp; drop.</value>
   </data>
   <data name="SettingsNaturalLanguageSearch" xml:space="preserve">
     <value>Use natural language search</value>
@@ -3650,7 +3650,7 @@
     <value>položiek</value>
   </data>
   <data name="CannotInitializeGitRepo" xml:space="preserve">
-    <value>Files can't initialize this directory as a Git repository.</value>
+    <value>NEXUS can't initialize this directory as a Git repository.</value>
   </data>
   <data name="ContributingArtist" xml:space="preserve">
     <value>Contributing Artist</value>
@@ -4002,7 +4002,7 @@
     <value>Žiadne prebiehajúce operácie so súbormi</value>
   </data>
   <data name="OpenOnStartupDisabled" xml:space="preserve">
-    <value>The option to open Files on Windows Startup is not available due to your system settings or group policy. To re-enable, open the startup page in Task Manager.</value>
+    <value>The option to open NEXUS on Windows Startup is not available due to your system settings or group policy. To re-enable, open the startup page in Task Manager.</value>
   </data>
   <data name="FailedToRestore" xml:space="preserve">
     <value>Nepodarilo sa obnoviť položky z koša</value>
@@ -4104,7 +4104,7 @@
     <value>Súbory stále bežia na pozadí za účelom zlepšenia výkonnosti pri spustení.</value>
   </data>
   <data name="BackgroundRunningNotificationHeader" xml:space="preserve">
-    <value>Where did Files go?</value>
+    <value>Where did NEXUS go?</value>
   </data>
   <data name="QuestionsAndDiscussions" xml:space="preserve">
     <value>Questions &amp; discussions</value>
@@ -4381,7 +4381,7 @@
     <value>Vertical</value>
   </data>
   <data name="ShowSystemTrayIcon" xml:space="preserve">
-    <value>Show Files icon in the System Tray</value>
+    <value>Show NEXUS icon in the System Tray</value>
   </data>
   <data name="CPUThreads" xml:space="preserve">
     <value>CPU threads</value>

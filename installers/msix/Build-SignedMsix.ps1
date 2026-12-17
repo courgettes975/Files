@@ -10,8 +10,13 @@
     SSL.com cloud and each signature goes through eSigner (it may ask for a confirmation). The publisher of the package
     must be exactly the subject of the certificate, so the manifest is changed for the build and restored afterwards.
 
+.NOTES
+    Channel Release (default) builds the final "NEXUS" package (identity Nexus, protocol nexus:, Release tiles) from the
+    current commit, in a temporary git worktree, so the working copy is never changed. Channel Dev builds the working
+    copy as it is ("NEXUS - Dev").
+
 .EXAMPLE
-    .\installers\msix\Build-SignedMsix.ps1 -Thumbprint 7C8D2AD7392BEE58A6B646FC7765131E7ABCED8F
+    .\installers\msix\Build-SignedMsix.ps1 -Thumbprint 7C8D2AD7392BEE58A6B646FC7765131E7ABCED8F -Version 1.0.0.0
 #>
 param(
     [Parameter(Mandatory = $true)]
@@ -20,6 +25,10 @@ param(
     [string]$Configuration = "Release",
     [string]$OutputDir = "",
     [string]$TimestampUrl = "http://ts.ssl.com",
+    [ValidateSet("Release", "Dev")]
+    [string]$Channel = "Release",
+    # Package version (four parts), for example 1.0.0.0. Empty keeps the manifest version.
+    [string]$Version = "",
     # Signs the package already in OutputDir without building again.
     [switch]$SkipBuild
 )
@@ -27,8 +36,6 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 if (-not $OutputDir) { $OutputDir = Join-Path $root "artifacts\msix" }
-$manifest = Join-Path $root "src\Nexus.App\Package.appxmanifest"
-$appProject = Join-Path $root "src\Nexus.App\Nexus.App.csproj"
 
 # The certificate can be in the user or the machine store (eSigner CKA uses the machine store).
 $cert = Get-ChildItem Cert:\CurrentUser\My, Cert:\LocalMachine\My |
@@ -45,29 +52,77 @@ $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\si
     Sort-Object FullName -Descending | Select-Object -First 1
 if (-not $signtool) { throw "signtool.exe not found (Windows SDK)." }
 
-$backup = "$manifest.bak"
+function Set-ReleaseIdentity([string]$WorkDir)
+{
+    $manifestPath = Join-Path $WorkDir "src\Nexus.App\Package.appxmanifest"
+    [xml]$xml = Get-Content $manifestPath
+    $ns = New-Object System.Xml.XmlNamespaceManager($xml.NameTable)
+    $ns.AddNamespace("pkg", "http://schemas.microsoft.com/appx/manifest/foundation/windows10")
+    $ns.AddNamespace("uap", "http://schemas.microsoft.com/appx/manifest/uap/windows10")
+    $ns.AddNamespace("uap5", "http://schemas.microsoft.com/appx/manifest/uap/windows10/5")
+    $xml.Package.Identity.Name = "Nexus"
+    $xml.Package.Properties.DisplayName = "NEXUS"
+    $xml.Package.Applications.Application.VisualElements.DisplayName = "NEXUS"
+    $xml.Package.Applications.Application.VisualElements.DefaultTile.ShortName = "NEXUS"
+    $xml.SelectSingleNode("//uap:Extension[@Category='windows.protocol']/uap:Protocol", $ns).SetAttribute("Name", "nexus")
+    $xml.SelectSingleNode("//uap5:Extension[@Category='windows.appExecutionAlias']/uap5:AppExecutionAlias/uap5:ExecutionAlias", $ns).SetAttribute("Alias", "nexus.exe")
+    $xml.Save($manifestPath)
+
+    $src = Join-Path $WorkDir "src"
+    function Update-Text([string[]]$Include, [string]$Pattern, [string]$Replacement)
+    {
+        Get-ChildItem $src -Include $Include -Recurse -File | ForEach-Object {
+            $bytes = [IO.File]::ReadAllBytes($_.FullName)
+            $bom = $bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF
+            $text = [IO.File]::ReadAllText($_.FullName)
+            if ($text -match $Pattern) { [IO.File]::WriteAllText($_.FullName, ($text -replace $Pattern, $Replacement), [Text.UTF8Encoding]::new($bom)) }
+        }
+    }
+    Update-Text @("*.csproj", "*.appxmanifest", "*.xaml") "Assets\\AppTiles\\Dev" "Assets\AppTiles\Release"
+    Update-Text @("*.cs", "*.cpp") "files-dev" "nexus"
+    Update-Text @("*.cs") "cd_app_env_placeholder" "SideloadStable"
+
+    # Keep only the Release tiles in the package.
+    foreach ($folder in @("Dev", "Preview")) { Remove-Item (Join-Path $src "Nexus.App\Assets\AppTiles\$folder") -Recurse -Force }
+}
+
 if (-not $SkipBuild)
 {
-    Copy-Item $manifest $backup -Force
+    if (Test-Path $OutputDir) { Remove-Item $OutputDir -Recurse -Force }
+
+    # Release builds the current commit in a temporary worktree; Dev builds the working copy.
+    $work = $root
+    if ($Channel -eq "Release")
+    {
+        $work = Join-Path ([IO.Path]::GetTempPath()) "nexus-release-$([Guid]::NewGuid().ToString('N').Substring(0, 8))"
+        git -C $root worktree add --detach $work HEAD
+        if ($LASTEXITCODE -ne 0) { throw "git worktree add failed." }
+    }
+    $workManifest = Join-Path $work "src\Nexus.App\Package.appxmanifest"
+    $backup = "$workManifest.bak"
+    Copy-Item $workManifest $backup -Force
     try
     {
-        [xml]$xml = Get-Content $manifest
+        if ($Channel -eq "Release") { Set-ReleaseIdentity $work }
+
+        [xml]$xml = Get-Content $workManifest
         $xml.Package.Identity.Publisher = $cert.Subject
-        $xml.Save($manifest)
+        if ($Version) { $xml.Package.Identity.Version = $Version }
+        $xml.Save($workManifest)
+        Write-Host "Package: $($xml.Package.Identity.Name) $($xml.Package.Identity.Version) ($Channel)"
 
-        if (Test-Path $OutputDir) { Remove-Item $OutputDir -Recurse -Force }
-
-        msbuild (Join-Path $root "Files.slnx") -restore -p:Configuration=$Configuration -p:Platform=$Platform -v:quiet -clp:ErrorsOnly
+        msbuild (Join-Path $work "Files.slnx") -restore -p:Configuration=$Configuration -p:Platform=$Platform -v:quiet -clp:ErrorsOnly
         if ($LASTEXITCODE -ne 0) { throw "Solution build failed." }
 
-        msbuild $appProject -t:Build -p:Configuration=$Configuration -p:Platform=$Platform `
+        msbuild (Join-Path $work "src\Nexus.App\Nexus.App.csproj") -t:Build -p:Configuration=$Configuration -p:Platform=$Platform `
             -p:AppxPackageDir="$OutputDir\" -p:AppxBundle=Never -p:GenerateAppxPackageOnBuild=true `
             -p:UapAppxPackageBuildMode=SideloadOnly -p:AppxPackageSigningEnabled=false -v:quiet -clp:ErrorsOnly
         if ($LASTEXITCODE -ne 0) { throw "Package build failed." }
     }
     finally
     {
-        Move-Item $backup $manifest -Force
+        if ($work -eq $root) { Move-Item $backup $workManifest -Force }
+        else { git -C $root worktree remove --force $work }
     }
 }
 

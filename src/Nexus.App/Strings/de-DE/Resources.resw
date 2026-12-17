@@ -313,7 +313,7 @@
     <value>An Seitenleiste anheften</value>
   </data>
   <data name="WelcomeDialogTitle" xml:space="preserve">
-    <value>Willkommen bei Files!</value>
+    <value>Willkommen bei NEXUS!</value>
   </data>
   <data name="WelcomeDialog.PrimaryButtonText" xml:space="preserve">
     <value>Berechtigung erteilen</value>
@@ -615,7 +615,7 @@
     <value>{0} - Verknüpfung</value>
   </data>
   <data name="ExceptionNotificationBody" xml:space="preserve">
-    <value>Files hatte ein Problem, auf das die Entwickler noch nicht vorbereitet sind.</value>
+    <value>NEXUS hatte ein Problem, auf das die Entwickler noch nicht vorbereitet sind.</value>
   </data>
   <data name="ExceptionNotificationHeader" xml:space="preserve">
     <value>Etwas ist schiefgelaufen!</value>
@@ -1842,10 +1842,10 @@
     <value>Fehlerbericht einreichen</value>
   </data>
   <data name="SettingsSetAsDefaultFileManager" xml:space="preserve">
-    <value>Files als Standard-Dateimanager festlegen</value>
+    <value>NEXUS als Standard-Dateimanager festlegen</value>
   </data>
   <data name="SettingsSetAsOpenDialog" xml:space="preserve">
-    <value>Files als Standard-Dateidialog verwenden</value>
+    <value>NEXUS als Standard-Dateidialog verwenden</value>
   </data>
   <data name="Tag" xml:space="preserve">
     <value>Tag</value>
@@ -1884,7 +1884,7 @@
     <value>Standard wiederherstellen</value>
   </data>
   <data name="OpenTabInExistingInstance" xml:space="preserve">
-    <value>Tab in existierender Instanz öffnen, wenn Files von einer anderen App geöffnet wird</value>
+    <value>Tab in existierender Instanz öffnen, wenn NEXUS von einer anderen App geöffnet wird</value>
   </data>
   <data name="StartupSettings" xml:space="preserve">
     <value>Starteinstellungen</value>
@@ -1983,7 +1983,7 @@
     <value>Letzte Dateien</value>
   </data>
   <data name="SettingsOpenInLogin" xml:space="preserve">
-    <value>Files mit Windows starten</value>
+    <value>NEXUS mit Windows starten</value>
   </data>
   <data name="Attributes" xml:space="preserve">
     <value>Attribute</value>
@@ -2058,7 +2058,7 @@
     <value>Bilder</value>
   </data>
   <data name="UpdateFiles" xml:space="preserve">
-    <value>Files aktualisieren</value>
+    <value>NEXUS aktualisieren</value>
   </data>
   <data name="FileTags" xml:space="preserve">
     <value>Tags</value>
@@ -2125,10 +2125,10 @@
     <value>Hallo!</value>
   </data>
   <data name="ReviewFilesSubtitle" xml:space="preserve">
-    <value>Gefällt dir Files? Bitte hinterlasse eine Bewertung im Microsoft Store.</value>
+    <value>Gefällt dir NEXUS? Bitte hinterlasse eine Bewertung im Microsoft Store.</value>
   </data>
   <data name="SponsorSubtitle" xml:space="preserve">
-    <value>Gefällt dir Files? Bitte unterstütze das Projekt auf GitHub.</value>
+    <value>Gefällt dir NEXUS? Bitte unterstütze das Projekt auf GitHub.</value>
   </data>
   <data name="Sponsor" xml:space="preserve">
     <value>Unterstützen</value>
@@ -2194,7 +2194,7 @@
     <value>Vereinfachen</value>
   </data>
   <data name="FlattenFolderDialogContent" xml:space="preserve">
-    <value>Die Vereinfachung der Struktur eines Ordners bedeutet, dass alle Elemente der Unterordner an den ausgewählten Ort verschoben und die Unterordner anschließend gelöscht werden. Diese Operation ist unwiderruflich und kann nicht rückgängig gemacht werden. Durch die Nutzung dieses experimentellen Features nimmst du das Risiko in Kauf und erklärst dich damit einverstanden, das Files-Team nicht für eventuelle Datenverluste verantwortlich zu machen.</value>
+    <value>Die Vereinfachung der Struktur eines Ordners bedeutet, dass alle Elemente der Unterordner an den ausgewählten Ort verschoben und die Unterordner anschließend gelöscht werden. Diese Operation ist unwiderruflich und kann nicht rückgängig gemacht werden. Durch die Nutzung dieses experimentellen Features nimmst du das Risiko in Kauf und erklärst dich damit einverstanden, das NEXUS-Team nicht für eventuelle Datenverluste verantwortlich zu machen.</value>
   </data>
   <data name="ShowFlattenOptions" xml:space="preserve">
     <value>Optionen zur Vereinfachung der Ordnerstruktur anzeigen</value>
@@ -3432,7 +3432,7 @@
     <value>Gib den folgenden Code unter dem unten stehenden Link ein, um mit GitHub Repositories zu arbeiten.</value>
   </data>
   <data name="CannotReachGitHubError" xml:space="preserve">
-    <value>Files kann momentan nicht auf GitHub zugreifen.</value>
+    <value>NEXUS kann momentan nicht auf GitHub zugreifen.</value>
   </data>
   <data name="OpenInIDE" xml:space="preserve">
     <value>Ordner in {0} öffnen</value>
@@ -3547,10 +3547,10 @@
     <value>Nicht erneut anzeigen</value>
   </data>
   <data name="FilesRunningAsAdmin" xml:space="preserve">
-    <value>Files wird mit Administratorrechten ausgeführt</value>
+    <value>NEXUS wird mit Administratorrechten ausgeführt</value>
   </data>
   <data name="FilesRunningAsAdminContent" xml:space="preserve">
-    <value>Aufgrund einer Einschränkung von Windows und WinAppSDK ist Drag-and-drop nicht verfügbar, wenn Files als Admin ausgeführt wird. Wenn du Drag-and-drop verwenden möchtest, kannst du diese Einschränkung umgehen, indem du UAC (Benutzerkontosteuerung) aus dem Startmenü öffnest, die dritte Stufe auswählst und Windows neu startest. Ansonsten kannst du Files weiterhin ohne Drag-and-drop verwenden.</value>
+    <value>Aufgrund einer Einschränkung von Windows und WinAppSDK ist Drag-and-drop nicht verfügbar, wenn NEXUS als Admin ausgeführt wird. Wenn du Drag-and-drop verwenden möchtest, kannst du diese Einschränkung umgehen, indem du UAC (Benutzerkontosteuerung) aus dem Startmenü öffnest, die dritte Stufe auswählst und Windows neu startest. Ansonsten kannst du NEXUS weiterhin ohne Drag-and-drop verwenden.</value>
   </data>
   <data name="SettingsNaturalLanguageSearch" xml:space="preserve">
     <value>Use natural language search</value>
@@ -3648,7 +3648,7 @@
     <value>Elemente</value>
   </data>
   <data name="CannotInitializeGitRepo" xml:space="preserve">
-    <value>Files kann dieses Verzeichnis nicht als Git-Repository initialisieren.</value>
+    <value>NEXUS kann dieses Verzeichnis nicht als Git-Repository initialisieren.</value>
   </data>
   <data name="ContributingArtist" xml:space="preserve">
     <value>Mitwirkende Künstler</value>
@@ -4000,7 +4000,7 @@
     <value>Keine laufenden Dateioperationen</value>
   </data>
   <data name="OpenOnStartupDisabled" xml:space="preserve">
-    <value>Die Option, Files beim Windows-Start zu öffnen, ist aufgrund deiner Systemeinstellungen oder Gruppenrichtlinien nicht verfügbar. Um sie wieder zu aktivieren, öffne die Seite Autostart im Task-Manager.</value>
+    <value>Die Option, NEXUS beim Windows-Start zu öffnen, ist aufgrund deiner Systemeinstellungen oder Gruppenrichtlinien nicht verfügbar. Um sie wieder zu aktivieren, öffne die Seite Autostart im Task-Manager.</value>
   </data>
   <data name="FailedToRestore" xml:space="preserve">
     <value>Wiederherstellung der Elemente aus dem Papierkorb fehlgeschlagen</value>
@@ -4099,10 +4099,10 @@
     <value>Berechtigungen bearbeiten</value>
   </data>
   <data name="BackgroundRunningNotificationBody" xml:space="preserve">
-    <value>Files wird noch im Hintergrund ausgeführt, um die Start-Leistung zu verbessern.</value>
+    <value>NEXUS wird noch im Hintergrund ausgeführt, um die Start-Leistung zu verbessern.</value>
   </data>
   <data name="BackgroundRunningNotificationHeader" xml:space="preserve">
-    <value>Wohin ist Files verschwunden?</value>
+    <value>Wohin ist NEXUS verschwunden?</value>
   </data>
   <data name="QuestionsAndDiscussions" xml:space="preserve">
     <value>Fragen &amp; Diskussionen</value>
@@ -4379,7 +4379,7 @@
     <value>Vertikal</value>
   </data>
   <data name="ShowSystemTrayIcon" xml:space="preserve">
-    <value>Files-Icon im System-Tray anzeigen</value>
+    <value>NEXUS-Icon im System-Tray anzeigen</value>
   </data>
   <data name="CPUThreads" xml:space="preserve">
     <value>CPU-Threads</value>

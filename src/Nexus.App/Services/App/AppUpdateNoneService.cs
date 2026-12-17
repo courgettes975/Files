@@ -30,9 +30,11 @@ namespace Files.App.Services
 			return Task.CompletedTask;
 		}
 
-		public async Task CheckForReleaseNotesAsync()
+		// The release notes are the Files blog posts, not NEXUS ones.
+		public Task CheckForReleaseNotesAsync()
 		{
-			AreReleaseNotesAvailable = await SafetyExtensions.IgnoreExceptions(async () => await Server.UpdateService.CheckReleaseNotesAsync(), App.Logger);
+			AreReleaseNotesAvailable = false;
+			return Task.CompletedTask;
 		}
 
 		public Task DownloadMandatoryUpdatesAsync()
