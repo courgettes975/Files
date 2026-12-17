@@ -335,3 +335,16 @@ Fonction 2 de la feuille de route 2. Nouveau module Nexus.Sync (net10.0, sans de
 Dans l'app : clic droit sur un ou deux elements, "Comparer". Fenetre a deux chemins (saisie ou Parcourir), inversion des cotes. Dossiers : liste des differences, double-clic sur un fichier present des deux cotes pour le comparer. Fichiers texte (10 Mo max) : cote a cote avec lignes colorees. Images : cote a cote. Autres fichiers : identiques ou differents.
 
 Tests : tests/UnitTests/Nexus.Sync.Tests/CompareTests.cs (9 tests, tournent aussi sous Linux).
+
+## 24. Synchronisation de dossiers (17/12/2026)
+
+Fonction 1 de la feuille de route 2. Code dans Nexus.Sync/Sync (net10.0), sur la base de la comparaison (section 23).
+
+| Element | Role |
+|---|---|
+| FolderSync | Trois modes : miroir (la destination devient identique a la source, les elements en trop vont dans .nexus-sync-trash a la racine de la destination, jamais effaces), mise a jour (copie les fichiers nouveaux ou plus recents, ne supprime rien), deux sens (le plus recent gagne, ne supprime rien) ; copie par fichier temporaire puis remplacement, date conservee ; conflits signales sans rien ecraser |
+| SyncJobStore | jobs.json dans LocalFolder\Sync : nom, dossiers, mode, intervalle, dernier resultat |
+
+Dans l'app : clic droit dans un dossier ou sur un dossier, "Synchroniser des dossiers". Fenetre avec la liste des synchronisations, l'editeur, l'apercu des changements et la progression. Synchronisation automatique toutes les 15 min a 24 h, tant que NEXUS est ouvert (FolderSyncService). Entre deux PC : chemin reseau \\PC\partage (partage Windows).
+
+Tests : tests/UnitTests/Nexus.Sync.Tests/SyncTests.cs (5 tests, tournent aussi sous Linux).

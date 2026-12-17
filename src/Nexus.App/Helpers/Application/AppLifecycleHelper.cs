@@ -127,6 +127,9 @@ namespace Files.App.Helpers
 				// Loads the instant search index, then refreshes it in the background
 				_ = SafetyExtensions.IgnoreExceptions(Ioc.Default.GetRequiredService<Files.App.Services.InstantSearch.InstantSearchService>().StartAsync, App.Logger);
 
+				// Runs the scheduled folder synchronisations while the app is open.
+				Ioc.Default.GetRequiredService<Files.App.Services.Sync.FolderSyncService>().Start();
+
 				// Loads the operation journal in the background.
 				_ = Ioc.Default.GetRequiredService<Files.App.Services.History.OperationHistoryService>();
 
@@ -376,6 +379,7 @@ namespace Files.App.Helpers
 					.AddSingleton<Files.App.Services.InstantSearch.InstantSearchService>()
 					.AddSingleton<Files.App.Services.History.OperationHistoryService>()
 					.AddSingleton<Files.App.Services.Automation.AutomationService>()
+					.AddSingleton<Files.App.Services.Sync.FolderSyncService>()
 					// ViewModels
 					.AddSingleton<MainPageViewModel>()
 					.AddSingleton<InfoPaneViewModel>()

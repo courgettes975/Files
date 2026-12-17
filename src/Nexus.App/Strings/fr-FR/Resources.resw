@@ -6091,4 +6091,100 @@
   <data name="CompareStatusTypeMismatch" xml:space="preserve">
     <value>Fichier et dossier</value>
   </data>
+  <data name="SyncFolders" xml:space="preserve">
+    <value>Synchroniser des dossiers</value>
+  </data>
+  <data name="SyncFoldersDescription" xml:space="preserve">
+    <value>Copier en miroir ou mettre à jour un dossier vers un autre dossier, un disque ou un PC du réseau, à la demande ou à intervalles réguliers</value>
+  </data>
+  <data name="SyncTitle" xml:space="preserve">
+    <value>Synchronisation de dossiers</value>
+  </data>
+  <data name="SyncNew" xml:space="preserve">
+    <value>Nouvelle synchronisation</value>
+  </data>
+  <data name="SyncName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="SyncLeft" xml:space="preserve">
+    <value>Dossier source</value>
+  </data>
+  <data name="SyncRight" xml:space="preserve">
+    <value>Dossier de destination</value>
+  </data>
+  <data name="SyncRightPlaceholder" xml:space="preserve">
+    <value>Dossier, disque ou chemin réseau (\\PC\partage\dossier)</value>
+  </data>
+  <data name="SyncMode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="SyncSchedule" xml:space="preserve">
+    <value>Automatique</value>
+  </data>
+  <data name="SyncModeMirror" xml:space="preserve">
+    <value>Miroir</value>
+  </data>
+  <data name="SyncModeUpdate" xml:space="preserve">
+    <value>Mise à jour</value>
+  </data>
+  <data name="SyncModeTwoWay" xml:space="preserve">
+    <value>Dans les deux sens</value>
+  </data>
+  <data name="SyncModeMirrorHint" xml:space="preserve">
+    <value>La destination devient une copie exacte de la source. Les éléments présents seulement dans la destination sont déplacés dans son dossier .nexus-sync-trash, jamais effacés.</value>
+  </data>
+  <data name="SyncModeUpdateHint" xml:space="preserve">
+    <value>Les fichiers nouveaux ou plus récents sont copiés de la source vers la destination. Rien n'est supprimé.</value>
+  </data>
+  <data name="SyncModeTwoWayHint" xml:space="preserve">
+    <value>Les fichiers nouveaux ou plus récents sont copiés dans les deux sens. Rien n'est supprimé : un fichier effacé d'un côté revient depuis l'autre.</value>
+  </data>
+  <data name="SyncOnDemand" xml:space="preserve">
+    <value>À la demande</value>
+  </data>
+  <data name="SyncEveryMinutes" xml:space="preserve">
+    <value>Toutes les {0} minutes</value>
+  </data>
+  <data name="SyncEveryHours" xml:space="preserve">
+    <value>{0, plural, one {Toutes les heures} other {Toutes les # heures}}</value>
+  </data>
+  <data name="SyncRun" xml:space="preserve">
+    <value>Synchroniser</value>
+  </data>
+  <data name="SyncPreview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="SyncDeleteConfirm" xml:space="preserve">
+    <value>Supprimer cette synchronisation ? Les dossiers ne sont pas touchés.</value>
+  </data>
+  <data name="SyncInvalidFolders" xml:space="preserve">
+    <value>Choisissez un dossier source existant et un dossier de destination différent.</value>
+  </data>
+  <data name="SyncSaved" xml:space="preserve">
+    <value>Enregistré. Les synchronisations automatiques ont lieu quand NEXUS est ouvert.</value>
+  </data>
+  <data name="SyncNothingToDo" xml:space="preserve">
+    <value>Les dossiers sont déjà synchronisés.</value>
+  </data>
+  <data name="SyncPlanned" xml:space="preserve">
+    <value>{0, plural, one {# modification à faire} other {# modifications à faire}}</value>
+  </data>
+  <data name="SyncCancelled" xml:space="preserve">
+    <value>Synchronisation annulée.</value>
+  </data>
+  <data name="SyncResultSummary" xml:space="preserve">
+    <value>{0} copiés, {1} mis dans la corbeille de synchro, {2} conflits, {3} erreurs</value>
+  </data>
+  <data name="SyncActionCopyToRight" xml:space="preserve">
+    <value>Copier vers la destination</value>
+  </data>
+  <data name="SyncActionCopyToLeft" xml:space="preserve">
+    <value>Copier vers la source</value>
+  </data>
+  <data name="SyncActionDeleteRight" xml:space="preserve">
+    <value>Mettre dans la corbeille de synchro</value>
+  </data>
+  <data name="SyncActionConflict" xml:space="preserve">
+    <value>Conflit, laissé tel quel</value>
+  </data>
 </root>

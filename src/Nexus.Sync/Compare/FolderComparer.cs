@@ -39,6 +39,9 @@ public sealed record CompareOptions
 
 	/// <summary>Also lists identical entries.</summary>
 	public bool IncludeSame { get; init; } = true;
+
+	/// <summary>Files and folders with these names are skipped, with all their contents.</summary>
+	public IReadOnlyCollection<string> ExcludedNames { get; init; } = [];
 }
 
 /// <summary>Compares two folder trees by relative path.</summary>
@@ -49,8 +52,8 @@ public static class FolderComparer
 
 	public static IReadOnlyList<CompareEntry> Compare(string left, string right, CompareOptions options, CancellationToken cancellationToken = default)
 	{
-		var leftItems = Scan(left, cancellationToken);
-		var rightItems = Scan(right, cancellationToken);
+		var leftItems = Scan(left, options.ExcludedNames, cancellationToken);
+		var rightItems = Scan(right, options.ExcludedNames, cancellationToken);
 		var result = new List<CompareEntry>();
 
 		foreach (var path in leftItems.Keys.Union(rightItems.Keys, StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase))
@@ -101,7 +104,7 @@ public static class FolderComparer
 		return l.LastWriteUtc > r.LastWriteUtc ? CompareStatus.LeftNewer : CompareStatus.RightNewer;
 	}
 
-	private static Dictionary<string, CompareSide> Scan(string root, CancellationToken cancellationToken)
+	private static Dictionary<string, CompareSide> Scan(string root, IReadOnlyCollection<string> excluded, CancellationToken cancellationToken)
 	{
 		var items = new Dictionary<string, CompareSide>(StringComparer.OrdinalIgnoreCase);
 		var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
@@ -109,6 +112,9 @@ public static class FolderComparer
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			var relative = Path.GetRelativePath(root, info.FullName);
+			if (excluded.Count > 0 && relative.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(part => excluded.Contains(part, StringComparer.OrdinalIgnoreCase)))
+				continue;
+
 			items[relative] = info is FileInfo file
 				? new(false, file.Length, file.LastWriteTimeUtc)
 				: new(true, 0, info.LastWriteTimeUtc);
