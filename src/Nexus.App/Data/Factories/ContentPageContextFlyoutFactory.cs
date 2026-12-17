@@ -436,6 +436,10 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = !itemsSelected,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenDiskSpace)
+				{
+					IsVisible = !itemsSelected,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(ModifiableCommands.DeleteItem)
 				{
 					IsVisible = itemsSelected,

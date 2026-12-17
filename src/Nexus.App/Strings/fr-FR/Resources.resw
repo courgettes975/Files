@@ -5506,4 +5506,82 @@
   <data name="HistoryVersionFailed" xml:space="preserve">
     <value>Échec : {0}</value>
   </data>
+  <data name="DiskSpaceTitle" xml:space="preserve">
+    <value>Espace disque</value>
+  </data>
+  <data name="OpenDiskSpaceDescription" xml:space="preserve">
+    <value>Voir quels dossiers et fichiers prennent le plus de place, et trouver les fichiers en double</value>
+  </data>
+  <data name="DiskSpaceFolder" xml:space="preserve">
+    <value>Dossier à analyser</value>
+  </data>
+  <data name="DiskSpaceBrowse" xml:space="preserve">
+    <value>Parcourir</value>
+  </data>
+  <data name="DiskSpaceFolders" xml:space="preserve">
+    <value>Dossiers</value>
+  </data>
+  <data name="DiskSpaceLargestFiles" xml:space="preserve">
+    <value>Plus gros fichiers</value>
+  </data>
+  <data name="DiskSpaceDuplicates" xml:space="preserve">
+    <value>Doublons</value>
+  </data>
+  <data name="DiskSpaceScan" xml:space="preserve">
+    <value>Analyser</value>
+  </data>
+  <data name="DiskSpaceOpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier</value>
+  </data>
+  <data name="DiskSpaceFolderMissing" xml:space="preserve">
+    <value>Choisissez un dossier qui existe.</value>
+  </data>
+  <data name="DiskSpaceScanning" xml:space="preserve">
+    <value>{0} fichiers, {1} : {2}</value>
+  </data>
+  <data name="DiskSpaceSummary" xml:space="preserve">
+    <value>{0} : {1} dans {2} fichiers</value>
+  </data>
+  <data name="DiskSpaceFileCount" xml:space="preserve">
+    <value>{0} fichiers</value>
+  </data>
+  <data name="DiskSpaceErrors" xml:space="preserve">
+    <value>{0} dossiers ou fichiers n'ont pas pu être lus.</value>
+  </data>
+  <data name="DiskSpaceCancelled" xml:space="preserve">
+    <value>Annulé.</value>
+  </data>
+  <data name="DiskSpaceMinSize" xml:space="preserve">
+    <value>Ignorer les fichiers de moins de</value>
+  </data>
+  <data name="DiskSpaceMinSizeAll" xml:space="preserve">
+    <value>Aucune limite</value>
+  </data>
+  <data name="DiskSpaceFindDuplicates" xml:space="preserve">
+    <value>Chercher les doublons</value>
+  </data>
+  <data name="DiskSpaceListing" xml:space="preserve">
+    <value>Liste des fichiers : {0}</value>
+  </data>
+  <data name="DiskSpaceComparing" xml:space="preserve">
+    <value>Comparaison des contenus : {0} sur {1}</value>
+  </data>
+  <data name="DiskSpaceDuplicateSummary" xml:space="preserve">
+    <value>{0} groupes de doublons, {1} récupérables</value>
+  </data>
+  <data name="DiskSpaceDuplicateTitle" xml:space="preserve">
+    <value>{0} copies de {1} ({2} à libérer)</value>
+  </data>
+  <data name="DiskSpaceKeepNewest" xml:space="preserve">
+    <value>Cocher tout sauf le plus récent</value>
+  </data>
+  <data name="DiskSpaceKeepOldest" xml:space="preserve">
+    <value>Cocher tout sauf le plus ancien</value>
+  </data>
+  <data name="DiskSpaceRecycle" xml:space="preserve">
+    <value>Mettre les fichiers cochés à la corbeille</value>
+  </data>
+  <data name="DiskSpaceNoTab" xml:space="preserve">
+    <value>Ouvrez d'abord un onglet de dossier dans NEXUS.</value>
+  </data>
 </root>
