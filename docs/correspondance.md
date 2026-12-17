@@ -400,3 +400,15 @@ Fonction 9 de la feuille de route 2. Etend le mode Contenu de la recherche insta
 | ContentSearch | .pdf, .doc, .xls, .ppt et .rtf ajoutes aux formats deja lus (texte, .docx, .xlsx, .pptx, .odt) ; un fichier illisible est ignore sans arreter la recherche |
 
 Tests : tests/UnitTests/Nexus.Search.Tests/ExtractedTextTests.cs (3 tests, Linux OK).
+
+## 29. Tableau de bord (17/12/2026)
+
+Fonction 10 de la feuille de route 2. Fenetre "Tableau de bord" (Ctrl+Alt+D ou clic droit sur le fond d'un dossier), rafraichie toutes les 2 secondes.
+
+| Element | Role |
+|---|---|
+| Nexus.Network/Status/SystemStatus | Cartes reseau actives (adresses, vitesse, octets recus et envoyes, debit entre deux mesures) et disques prets (taille, espace libre, pourcentage utilise) |
+| DashboardViewModel | Reseau local NEXUS (etat, postes en ligne et appaires, demandes en attente), cartes reseau et debit, operations du centre d'etat (copies, transferts, images, destruction), taches de synchro et de sauvegarde avec derniere execution, disques (barre rouge au-dela de 90 %) |
+| DashboardPage / DashboardWindow | Quatre cartes ; boutons vers "Reseau local", "Synchroniser des dossiers" et "Espace disque" |
+
+Tests : tests/UnitTests/Nexus.Network.Tests/SystemStatusTests.cs (3 tests, Linux OK).

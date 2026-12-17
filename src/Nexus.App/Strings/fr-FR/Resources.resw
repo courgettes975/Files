@@ -6328,4 +6328,61 @@
   <data name="StatusCenter_ImageToolsCanceled_Header" xml:space="preserve">
     <value>Conversion des images annulée</value>
   </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Tableau de bord</value>
+  </data>
+  <data name="OpenDashboardDescription" xml:space="preserve">
+    <value>Ouvrir le tableau de bord : réseau, transferts et disques</value>
+  </data>
+  <data name="DashboardNetwork" xml:space="preserve">
+    <value>Réseau</value>
+  </data>
+  <data name="DashboardLan" xml:space="preserve">
+    <value>Réseau local NEXUS</value>
+  </data>
+  <data name="DashboardTransfers" xml:space="preserve">
+    <value>Transferts et opérations</value>
+  </data>
+  <data name="DashboardDrives" xml:space="preserve">
+    <value>Disques</value>
+  </data>
+  <data name="DashboardJobs" xml:space="preserve">
+    <value>Synchronisations et sauvegardes</value>
+  </data>
+  <data name="DashboardLanStopped" xml:space="preserve">
+    <value>Arrêté</value>
+  </data>
+  <data name="DashboardLanRunning" xml:space="preserve">
+    <value>Actif sous le nom {0}</value>
+  </data>
+  <data name="DashboardPeers" xml:space="preserve">
+    <value>{0, plural, one {# poste en ligne} other {# postes en ligne}}, {1, plural, one {# appairé} other {# appairés}}</value>
+  </data>
+  <data name="DashboardRequests" xml:space="preserve">
+    <value>{0, plural, one {# demande en attente} other {# demandes en attente}}</value>
+  </data>
+  <data name="DashboardRate" xml:space="preserve">
+    <value>Reçu {0}/s, envoyé {1}/s</value>
+  </data>
+  <data name="DashboardSpeed" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="DashboardDriveFree" xml:space="preserve">
+    <value>{0} libres sur {1}</value>
+  </data>
+  <data name="DashboardNoTransfer" xml:space="preserve">
+    <value>Aucune opération en cours</value>
+  </data>
+  <data name="DashboardNoJob" xml:space="preserve">
+    <value>Aucune synchronisation ni sauvegarde</value>
+  </data>
+  <data name="DashboardNever" xml:space="preserve">
+    <value>Jamais lancée</value>
+  </data>
+  <data name="DashboardSyncKind" xml:space="preserve">
+    <value>Synchro</value>
+  </data>
+  <data name="DashboardBackupKind" xml:space="preserve">
+    <value>Sauvegarde</value>
+  </data>
 </root>
