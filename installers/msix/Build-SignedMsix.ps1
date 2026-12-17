@@ -19,7 +19,9 @@ param(
     [string]$Platform = "x64",
     [string]$Configuration = "Release",
     [string]$OutputDir = "",
-    [string]$TimestampUrl = "http://ts.ssl.com"
+    [string]$TimestampUrl = "http://ts.ssl.com",
+    # Signs the package already in OutputDir without building again.
+    [switch]$SkipBuild
 )
 
 $ErrorActionPreference = "Stop"
@@ -44,26 +46,29 @@ $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\si
 if (-not $signtool) { throw "signtool.exe not found (Windows SDK)." }
 
 $backup = "$manifest.bak"
-Copy-Item $manifest $backup -Force
-try
+if (-not $SkipBuild)
 {
-    [xml]$xml = Get-Content $manifest
-    $xml.Package.Identity.Publisher = $cert.Subject
-    $xml.Save($manifest)
+    Copy-Item $manifest $backup -Force
+    try
+    {
+        [xml]$xml = Get-Content $manifest
+        $xml.Package.Identity.Publisher = $cert.Subject
+        $xml.Save($manifest)
 
-    if (Test-Path $OutputDir) { Remove-Item $OutputDir -Recurse -Force }
+        if (Test-Path $OutputDir) { Remove-Item $OutputDir -Recurse -Force }
 
-    msbuild (Join-Path $root "Files.slnx") -restore -p:Configuration=$Configuration -p:Platform=$Platform -v:quiet -clp:ErrorsOnly
-    if ($LASTEXITCODE -ne 0) { throw "Solution build failed." }
+        msbuild (Join-Path $root "Files.slnx") -restore -p:Configuration=$Configuration -p:Platform=$Platform -v:quiet -clp:ErrorsOnly
+        if ($LASTEXITCODE -ne 0) { throw "Solution build failed." }
 
-    msbuild $appProject -t:Build -p:Configuration=$Configuration -p:Platform=$Platform `
-        -p:AppxPackageDir="$OutputDir\" -p:AppxBundle=Never -p:GenerateAppxPackageOnBuild=true `
-        -p:UapAppxPackageBuildMode=SideloadOnly -p:AppxPackageSigningEnabled=false -v:quiet -clp:ErrorsOnly
-    if ($LASTEXITCODE -ne 0) { throw "Package build failed." }
-}
-finally
-{
-    Move-Item $backup $manifest -Force
+        msbuild $appProject -t:Build -p:Configuration=$Configuration -p:Platform=$Platform `
+            -p:AppxPackageDir="$OutputDir\" -p:AppxBundle=Never -p:GenerateAppxPackageOnBuild=true `
+            -p:UapAppxPackageBuildMode=SideloadOnly -p:AppxPackageSigningEnabled=false -v:quiet -clp:ErrorsOnly
+        if ($LASTEXITCODE -ne 0) { throw "Package build failed." }
+    }
+    finally
+    {
+        Move-Item $backup $manifest -Force
+    }
 }
 
 # Only the app package: the Windows App SDK packages under Dependencies are already signed by Microsoft.
