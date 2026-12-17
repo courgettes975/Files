@@ -313,7 +313,7 @@
     <value>Aggiungi alla barra laterale</value>
   </data>
   <data name="WelcomeDialogTitle" xml:space="preserve">
-    <value>Benvenuto in Files!</value>
+    <value>Benvenuto in NEXUS!</value>
   </data>
   <data name="WelcomeDialog.PrimaryButtonText" xml:space="preserve">
     <value>Concedi l'autorizzazione</value>
@@ -615,7 +615,7 @@
     <value>{0} - collegamento</value>
   </data>
   <data name="ExceptionNotificationBody" xml:space="preserve">
-    <value>Files ha riscontrato un problema per cui gli sviluppatori non erano pronti.</value>
+    <value>NEXUS ha riscontrato un problema per cui gli sviluppatori non erano pronti.</value>
   </data>
   <data name="ExceptionNotificationHeader" xml:space="preserve">
     <value>Si è verificato un errore.</value>
@@ -1842,10 +1842,10 @@
     <value>Segnala un bug</value>
   </data>
   <data name="SettingsSetAsDefaultFileManager" xml:space="preserve">
-    <value>Imposta Files come gestore file predefinito</value>
+    <value>Imposta NEXUS come gestore file predefinito</value>
   </data>
   <data name="SettingsSetAsOpenDialog" xml:space="preserve">
-    <value>Usa Files per le finestre di dialogo "Apri" e "Salva con nome"</value>
+    <value>Usa NEXUS per le finestre di dialogo "Apri" e "Salva con nome"</value>
   </data>
   <data name="Tag" xml:space="preserve">
     <value>Etichetta</value>
@@ -1884,7 +1884,7 @@
     <value>Ripristina predefiniti</value>
   </data>
   <data name="OpenTabInExistingInstance" xml:space="preserve">
-    <value>Apri la scheda nell'istanza esistente quando apri Files da un'altra app</value>
+    <value>Apri la scheda nell'istanza esistente quando apri NEXUS da un'altra app</value>
   </data>
   <data name="StartupSettings" xml:space="preserve">
     <value>Impostazioni di Avvio</value>
@@ -1983,7 +1983,7 @@
     <value>File recenti</value>
   </data>
   <data name="SettingsOpenInLogin" xml:space="preserve">
-    <value>Apri Files all'avvio di Windows</value>
+    <value>Apri NEXUS all'avvio di Windows</value>
   </data>
   <data name="Attributes" xml:space="preserve">
     <value>Attributi</value>
@@ -2058,7 +2058,7 @@
     <value>Immagini</value>
   </data>
   <data name="UpdateFiles" xml:space="preserve">
-    <value>Aggiorna Files</value>
+    <value>Aggiorna NEXUS</value>
   </data>
   <data name="FileTags" xml:space="preserve">
     <value>Etichette</value>
@@ -2125,10 +2125,10 @@
     <value>Ciao!</value>
   </data>
   <data name="ReviewFilesSubtitle" xml:space="preserve">
-    <value>Ti piace Files? Considera di valutarci sul Microsoft Store.</value>
+    <value>Ti piace NEXUS? Considera di valutarci sul Microsoft Store.</value>
   </data>
   <data name="SponsorSubtitle" xml:space="preserve">
-    <value>Ti piace Files? Considera di sostenere il progetto su GitHub.</value>
+    <value>Ti piace NEXUS? Considera di sostenere il progetto su GitHub.</value>
   </data>
   <data name="Sponsor" xml:space="preserve">
     <value>Supportaci</value>
@@ -2194,7 +2194,7 @@
     <value>Appiattisci</value>
   </data>
   <data name="FlattenFolderDialogContent" xml:space="preserve">
-    <value>Appiattendo una cartella, tutti i contenuti delle sue sottocartelle verranno spostati nella posizione selezionata. Questa operazione è permanente e non reversibile. Usando questa funzionalità sperimentale, accetti il rischio che ne consegue e accetti di non ritenere il team di Files responsabile per qualunque perdita di dati.</value>
+    <value>Appiattendo una cartella, tutti i contenuti delle sue sottocartelle verranno spostati nella posizione selezionata. Questa operazione è permanente e non reversibile. Usando questa funzionalità sperimentale, accetti il rischio che ne consegue e accetti di non ritenere il team di NEXUS responsabile per qualunque perdita di dati.</value>
   </data>
   <data name="ShowFlattenOptions" xml:space="preserve">
     <value>Mostra le opzioni di appiattimento</value>
@@ -3432,7 +3432,7 @@
     <value>Inserisci il codice seguente al link qui sotto per iniziare a usare i repository di GitHub.</value>
   </data>
   <data name="CannotReachGitHubError" xml:space="preserve">
-    <value>Files non può accedere a GitHub in questo momento.</value>
+    <value>NEXUS non può accedere a GitHub in questo momento.</value>
   </data>
   <data name="OpenInIDE" xml:space="preserve">
     <value>Apri cartella in {0}</value>
@@ -3547,10 +3547,10 @@
     <value>Non mostrare più</value>
   </data>
   <data name="FilesRunningAsAdmin" xml:space="preserve">
-    <value>Files è in esecuzione come amministratore</value>
+    <value>NEXUS è in esecuzione come amministratore</value>
   </data>
   <data name="FilesRunningAsAdminContent" xml:space="preserve">
-    <value>A causa di una limitazione di Windows e WinAppSdk, il drag and drop non è disponibile quando si esegue FIles come amministratore. Se si desidera utilizzare il drag and drop, è possibile aggirare questa limitazione aprendo UAC (User Account Control) dal menu Start, selezionando il terzo livello e riavviando Windows. Altrimenti, è possibile continuare a usare Files senza drag and drop.</value>
+    <value>A causa di una limitazione di Windows e WinAppSdk, il drag and drop non è disponibile quando si esegue FIles come amministratore. Se si desidera utilizzare il drag and drop, è possibile aggirare questa limitazione aprendo UAC (User Account Control) dal menu Start, selezionando il terzo livello e riavviando Windows. Altrimenti, è possibile continuare a usare NEXUS senza drag and drop.</value>
   </data>
   <data name="SettingsNaturalLanguageSearch" xml:space="preserve">
     <value>Use natural language search</value>
@@ -3648,7 +3648,7 @@
     <value>elementi</value>
   </data>
   <data name="CannotInitializeGitRepo" xml:space="preserve">
-    <value>Files non può inizializzare questa cartella come repository Git.</value>
+    <value>NEXUS non può inizializzare questa cartella come repository Git.</value>
   </data>
   <data name="ContributingArtist" xml:space="preserve">
     <value>Artisti che hanno contribuito</value>
@@ -4000,7 +4000,7 @@
     <value>Nessuna operazione in corso</value>
   </data>
   <data name="OpenOnStartupDisabled" xml:space="preserve">
-    <value>L'opzione per aprire Files all'avvio di Windows non è disponibile a causa delle impostazioni di sistema o dei criteri di gruppo. Per riattivare, apri la pagina App di avvio in Gestione attività.</value>
+    <value>L'opzione per aprire NEXUS all'avvio di Windows non è disponibile a causa delle impostazioni di sistema o dei criteri di gruppo. Per riattivare, apri la pagina App di avvio in Gestione attività.</value>
   </data>
   <data name="FailedToRestore" xml:space="preserve">
     <value>Recupero degli oggetti dal Cestino non riuscito</value>
@@ -4099,10 +4099,10 @@
     <value>Modifica autorizzazioni</value>
   </data>
   <data name="BackgroundRunningNotificationBody" xml:space="preserve">
-    <value>Files è ancora in esecuzione in background per migliorare le prestazioni di avvio.</value>
+    <value>NEXUS è ancora in esecuzione in background per migliorare le prestazioni di avvio.</value>
   </data>
   <data name="BackgroundRunningNotificationHeader" xml:space="preserve">
-    <value>Dove è finito Files?</value>
+    <value>Dove è finito NEXUS?</value>
   </data>
   <data name="QuestionsAndDiscussions" xml:space="preserve">
     <value>Domande e discussioni</value>
@@ -4379,7 +4379,7 @@
     <value>Verticale</value>
   </data>
   <data name="ShowSystemTrayIcon" xml:space="preserve">
-    <value>Mostra l'icona di Files nella barra delle applicazioni</value>
+    <value>Mostra l'icona di NEXUS nella barra delle applicazioni</value>
   </data>
   <data name="CPUThreads" xml:space="preserve">
     <value>Thread CPU</value>

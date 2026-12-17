@@ -313,7 +313,7 @@
     <value>I-pin sa Gilid</value>
   </data>
   <data name="WelcomeDialogTitle" xml:space="preserve">
-    <value>Welcome sa Files!</value>
+    <value>Welcome sa NEXUS!</value>
   </data>
   <data name="WelcomeDialog.PrimaryButtonText" xml:space="preserve">
     <value>Bigyan ng permiso</value>
@@ -615,7 +615,7 @@
     <value>{0} - shortcut</value>
   </data>
   <data name="ExceptionNotificationBody" xml:space="preserve">
-    <value>Nagkaroon ng problema ang Files na hindi pa napaghandaan ng mga developer.</value>
+    <value>Nagkaroon ng problema ang NEXUS na hindi pa napaghandaan ng mga developer.</value>
   </data>
   <data name="ExceptionNotificationHeader" xml:space="preserve">
     <value>Nagkaproblema!</value>
@@ -1843,7 +1843,7 @@
     <value>Mag-submit ng bug report</value>
   </data>
   <data name="SettingsSetAsDefaultFileManager" xml:space="preserve">
-    <value>I-set ang Files bilang default file manager</value>
+    <value>I-set ang NEXUS bilang default file manager</value>
   </data>
   <data name="SettingsSetAsOpenDialog" xml:space="preserve">
     <value>Gamitin ang Mga Talaksan bilang Bukaing Dialog ng Talaksan</value>
@@ -1885,7 +1885,7 @@
     <value>Ibalik sa default</value>
   </data>
   <data name="OpenTabInExistingInstance" xml:space="preserve">
-    <value>I-open ang tab sa existing instance 'pag ino-open ang Files sa ibang app</value>
+    <value>I-open ang tab sa existing instance 'pag ino-open ang NEXUS sa ibang app</value>
   </data>
   <data name="StartupSettings" xml:space="preserve">
     <value>Startup settings</value>
@@ -1984,7 +1984,7 @@
     <value>Mga recent file</value>
   </data>
   <data name="SettingsOpenInLogin" xml:space="preserve">
-    <value>I-open ang Files sa pag-startup ng Windows</value>
+    <value>I-open ang NEXUS sa pag-startup ng Windows</value>
   </data>
   <data name="Attributes" xml:space="preserve">
     <value>Mga attribute</value>
@@ -2126,10 +2126,10 @@
     <value>Musta!</value>
   </data>
   <data name="ReviewFilesSubtitle" xml:space="preserve">
-    <value>Nag-e-enjoy sa Files? Please try niyong mag-review sa Microsoft Store.</value>
+    <value>Nag-e-enjoy sa NEXUS? Please try niyong mag-review sa Microsoft Store.</value>
   </data>
   <data name="SponsorSubtitle" xml:space="preserve">
-    <value>Nag-e-enjoy sa Files? Please i-support niyo ang project namin sa GitHub.</value>
+    <value>Nag-e-enjoy sa NEXUS? Please i-support niyo ang project namin sa GitHub.</value>
   </data>
   <data name="Sponsor" xml:space="preserve">
     <value>Sponsor</value>
@@ -2195,7 +2195,7 @@
     <value>Flatten</value>
   </data>
   <data name="FlattenFolderDialogContent" xml:space="preserve">
-    <value>Ang pagfa-flat ng folder ay malilipat lahat ng laman galing sa subfolders nila papunta sa location na napili na. Ang operation na 'to ay permanent at hindi na mauulit ulit. Sa paggamit ng experimental feature na 'to, ina-acknowledge mo ang risk at payag kang hindi responsable ng Files team ang kahit anong mawawalang data.</value>
+    <value>Ang pagfa-flat ng folder ay malilipat lahat ng laman galing sa subfolders nila papunta sa location na napili na. Ang operation na 'to ay permanent at hindi na mauulit ulit. Sa paggamit ng experimental feature na 'to, ina-acknowledge mo ang risk at payag kang hindi responsable ng NEXUS team ang kahit anong mawawalang data.</value>
   </data>
   <data name="ShowFlattenOptions" xml:space="preserve">
     <value>Ipakita ang mga flatten option</value>
@@ -3549,10 +3549,10 @@
     <value>'Wag ipakita ulit</value>
   </data>
   <data name="FilesRunningAsAdmin" xml:space="preserve">
-    <value>Ang Files at nagru-run as administrator</value>
+    <value>Ang NEXUS at nagru-run as administrator</value>
   </data>
   <data name="FilesRunningAsAdminContent" xml:space="preserve">
-    <value>Dahil sa limitation ng Windows at WinAppSdk, 'di available ang drag at drop habang nagru-run ang Files as admin. Kung gusto mo mag-drag at drop, pwede mong gawan ng paraan 'tong limitation by opening UAC (User Account Control) sa Start Menu at piliin ang third level, at i-restart ang Windows. Kung hindi, pwede mong i-keep ang Files ng walang drag at drop.</value>
+    <value>Dahil sa limitation ng Windows at WinAppSdk, 'di available ang drag at drop habang nagru-run ang NEXUS as admin. Kung gusto mo mag-drag at drop, pwede mong gawan ng paraan 'tong limitation by opening UAC (User Account Control) sa Start Menu at piliin ang third level, at i-restart ang Windows. Kung hindi, pwede mong i-keep ang NEXUS ng walang drag at drop.</value>
   </data>
   <data name="SettingsNaturalLanguageSearch" xml:space="preserve">
     <value>Gumamit ng natural language search</value>
@@ -3650,7 +3650,7 @@
     <value>na mga item</value>
   </data>
   <data name="CannotInitializeGitRepo" xml:space="preserve">
-    <value>'Di ma-initialize ng Files ang directory na 'to as Git repository.</value>
+    <value>'Di ma-initialize ng NEXUS ang directory na 'to as Git repository.</value>
   </data>
   <data name="ContributingArtist" xml:space="preserve">
     <value>Contributing na Artist</value>
@@ -4002,7 +4002,7 @@
     <value>Walang ongoing file operations</value>
   </data>
   <data name="OpenOnStartupDisabled" xml:space="preserve">
-    <value>Ang option para i-open ang Files on Windows Startup ay hindi available dahil sa system settings mo o sa group policy. Para i-re-enable, i-open ang startup page sa Task Manager.</value>
+    <value>Ang option para i-open ang NEXUS on Windows Startup ay hindi available dahil sa system settings mo o sa group policy. Para i-re-enable, i-open ang startup page sa Task Manager.</value>
   </data>
   <data name="FailedToRestore" xml:space="preserve">
     <value>Na-fail ang pag-restore ng mga item galing Recycle Bin</value>
@@ -4101,10 +4101,10 @@
     <value>I-edit permissions</value>
   </data>
   <data name="BackgroundRunningNotificationBody" xml:space="preserve">
-    <value>Nagra-run sa background ang Files para i-improve ang startup performance.</value>
+    <value>Nagra-run sa background ang NEXUS para i-improve ang startup performance.</value>
   </data>
   <data name="BackgroundRunningNotificationHeader" xml:space="preserve">
-    <value>Saan napunta ang Files?</value>
+    <value>Saan napunta ang NEXUS?</value>
   </data>
   <data name="QuestionsAndDiscussions" xml:space="preserve">
     <value>Mga question at mga discussion</value>

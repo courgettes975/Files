@@ -313,7 +313,7 @@
     <value>Մեխել Կողագոտուն</value>
   </data>
   <data name="WelcomeDialogTitle" xml:space="preserve">
-    <value>Welcome to Files!</value>
+    <value>Welcome to NEXUS!</value>
   </data>
   <data name="WelcomeDialog.PrimaryButtonText" xml:space="preserve">
     <value>Շնորհել թույլտվություն</value>
@@ -615,7 +615,7 @@
     <value>{0} - կարճատ</value>
   </data>
   <data name="ExceptionNotificationBody" xml:space="preserve">
-    <value>Files ran into a problem that the developers didn't prepare for yet.</value>
+    <value>NEXUS ran into a problem that the developers didn't prepare for yet.</value>
   </data>
   <data name="ExceptionNotificationHeader" xml:space="preserve">
     <value>Something went wrong!</value>
@@ -1842,10 +1842,10 @@
     <value>Ներկայացնել սխալի զեկույց</value>
   </data>
   <data name="SettingsSetAsDefaultFileManager" xml:space="preserve">
-    <value>Կայել Files-ը որպես լռելյալին նիշքի կառավարիչ</value>
+    <value>Կայել NEXUS-ը որպես լռելյալին նիշքի կառավարիչ</value>
   </data>
   <data name="SettingsSetAsOpenDialog" xml:space="preserve">
-    <value>Use Files as Open File Dialog</value>
+    <value>Use NEXUS as Open File Dialog</value>
   </data>
   <data name="Tag" xml:space="preserve">
     <value>Պիտակ</value>
@@ -1884,7 +1884,7 @@
     <value>Վերականգնել լռելյային</value>
   </data>
   <data name="OpenTabInExistingInstance" xml:space="preserve">
-    <value>Բացել ներդիրը գոյություն ունեցող օրինակում՝ այլ հավելվածից Files բացելիս</value>
+    <value>Բացել ներդիրը գոյություն ունեցող օրինակում՝ այլ հավելվածից NEXUS բացելիս</value>
   </data>
   <data name="StartupSettings" xml:space="preserve">
     <value>Մեկնարկի կայանքներ</value>
@@ -2058,7 +2058,7 @@
     <value>Նկարներ</value>
   </data>
   <data name="UpdateFiles" xml:space="preserve">
-    <value>Արդիացնել Files-ը</value>
+    <value>Արդիացնել NEXUS-ը</value>
   </data>
   <data name="FileTags" xml:space="preserve">
     <value>Պիտակներ</value>
@@ -2125,10 +2125,10 @@
     <value>Hello!</value>
   </data>
   <data name="ReviewFilesSubtitle" xml:space="preserve">
-    <value>Enjoying Files? Please consider reviewing in the Microsoft Store.</value>
+    <value>Enjoying NEXUS? Please consider reviewing in the Microsoft Store.</value>
   </data>
   <data name="SponsorSubtitle" xml:space="preserve">
-    <value>Enjoying Files? Please consider supporting the project on GitHub.</value>
+    <value>Enjoying NEXUS? Please consider supporting the project on GitHub.</value>
   </data>
   <data name="Sponsor" xml:space="preserve">
     <value>Sponsor</value>
@@ -2194,7 +2194,7 @@
     <value>Հարթել</value>
   </data>
   <data name="FlattenFolderDialogContent" xml:space="preserve">
-    <value>Պանակը հարթեցնելու դեպքում ամբողջ բովանդակությունը նրա ենթապանակներից կտեղափոխվի ընտրված վայր:  Այս գործողությունը մշտական ​​է եւ հնարավոր չէ հետարկել:  Օգտագործելով այս փորձարարական հատկությունը՝ դուք ընդունում եք ռիսկը եւ համաձայնում եք, որ Files թիմը պատասխանատվություն չի կրի տվյալների կորստի համար:</value>
+    <value>Պանակը հարթեցնելու դեպքում ամբողջ բովանդակությունը նրա ենթապանակներից կտեղափոխվի ընտրված վայր:  Այս գործողությունը մշտական ​​է եւ հնարավոր չէ հետարկել:  Օգտագործելով այս փորձարարական հատկությունը՝ դուք ընդունում եք ռիսկը եւ համաձայնում եք, որ NEXUS թիմը պատասխանատվություն չի կրի տվյալների կորստի համար:</value>
   </data>
   <data name="ShowFlattenOptions" xml:space="preserve">
     <value>Show flatten options</value>
@@ -3432,7 +3432,7 @@
     <value>Enter the following code at the link below to start working with GitHub repositories.</value>
   </data>
   <data name="CannotReachGitHubError" xml:space="preserve">
-    <value>Files-ը չի կարող մտնել GitHub այս պահին</value>
+    <value>NEXUS-ը չի կարող մտնել GitHub այս պահին</value>
   </data>
   <data name="OpenInIDE" xml:space="preserve">
     <value>Բացել պանակը {0}-ում</value>
@@ -3547,10 +3547,10 @@
     <value>Այլեւս չցուցադրել</value>
   </data>
   <data name="FilesRunningAsAdmin" xml:space="preserve">
-    <value>Files is running as administrator</value>
+    <value>NEXUS is running as administrator</value>
   </data>
   <data name="FilesRunningAsAdminContent" xml:space="preserve">
-    <value>Windows-ի եւ WinAppSdk-ի սահմանափակման պատճառով, քաշել եւ գցել հնարավոր չէ Files-ը որպես վարիչ գործարկելիս:  Եթե ​​ցանկանում եք օգտագործել քաշել եւ գցել, կարող եք հաղթահարել այս սահմանափակումը՝ բացելով UAC-ը (User Account Control) Մեկնարկի Ցանկից եւ ընտրելով երրորդ մակարդակը ու վերագործարկելով Windows-ը:  Հակառակ դեպքում, դուք կարող եք շարունակել օգտագործել Files-ը՝ առանց քաշելու և գցելու:</value>
+    <value>Windows-ի եւ WinAppSdk-ի սահմանափակման պատճառով, քաշել եւ գցել հնարավոր չէ NEXUS-ը որպես վարիչ գործարկելիս:  Եթե ​​ցանկանում եք օգտագործել քաշել եւ գցել, կարող եք հաղթահարել այս սահմանափակումը՝ բացելով UAC-ը (User Account Control) Մեկնարկի Ցանկից եւ ընտրելով երրորդ մակարդակը ու վերագործարկելով Windows-ը:  Հակառակ դեպքում, դուք կարող եք շարունակել օգտագործել NEXUS-ը՝ առանց քաշելու և գցելու:</value>
   </data>
   <data name="SettingsNaturalLanguageSearch" xml:space="preserve">
     <value>Use natural language search</value>
@@ -3648,7 +3648,7 @@
     <value>տարր</value>
   </data>
   <data name="CannotInitializeGitRepo" xml:space="preserve">
-    <value>Files can't initialize this directory as a Git repository.</value>
+    <value>NEXUS can't initialize this directory as a Git repository.</value>
   </data>
   <data name="ContributingArtist" xml:space="preserve">
     <value>Contributing Artist</value>
@@ -4000,7 +4000,7 @@
     <value>Չկան ընթացիկ նիշքի գործողություններ</value>
   </data>
   <data name="OpenOnStartupDisabled" xml:space="preserve">
-    <value>Windows Startup-ում Files-ը բացելու տարբերակը հասանելի չէ ձեր համակարգի կայանքների կամ խմբային քաղաքականության պատճառով: Վերամիացնելու համար բացեք գործարկման էջը Խնդիրների Կառավարիչում:</value>
+    <value>Windows Startup-ում NEXUS-ը բացելու տարբերակը հասանելի չէ ձեր համակարգի կայանքների կամ խմբային քաղաքականության պատճառով: Վերամիացնելու համար բացեք գործարկման էջը Խնդիրների Կառավարիչում:</value>
   </data>
   <data name="FailedToRestore" xml:space="preserve">
     <value>Failed to restore items from Recycle Bin</value>
@@ -4102,7 +4102,7 @@
     <value>Նիշքերը դեռ աշխատում են խորքում՝ գործարկման արդյունավետությունը բարելավելու համար:</value>
   </data>
   <data name="BackgroundRunningNotificationHeader" xml:space="preserve">
-    <value>Ո՞ւր է գնացել Files-ը</value>
+    <value>Ո՞ւր է գնացել NEXUS-ը</value>
   </data>
   <data name="QuestionsAndDiscussions" xml:space="preserve">
     <value>Հարցեր և քննարկումներ</value>
@@ -4379,7 +4379,7 @@
     <value>Ուղղահայաց</value>
   </data>
   <data name="ShowSystemTrayIcon" xml:space="preserve">
-    <value>Show Files icon in the System Tray</value>
+    <value>Show NEXUS icon in the System Tray</value>
   </data>
   <data name="CPUThreads" xml:space="preserve">
     <value>ԿՄՄ հոսքեր</value>

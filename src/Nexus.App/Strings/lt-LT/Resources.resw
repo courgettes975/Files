@@ -313,7 +313,7 @@
     <value>Prisegti prie Å¡oninÄ—s juostos</value>
   </data>
   <data name="WelcomeDialogTitle" xml:space="preserve">
-    <value>Sveiki atvykę į Files!</value>
+    <value>Sveiki atvykę į NEXUS!</value>
   </data>
   <data name="WelcomeDialog.PrimaryButtonText" xml:space="preserve">
     <value>Suteikti leidimÄ…</value>
@@ -1983,7 +1983,7 @@
     <value>Naujausi failai</value>
   </data>
   <data name="SettingsOpenInLogin" xml:space="preserve">
-    <value>Atidarykite „Files“ paleidę „Windows“.</value>
+    <value>Atidarykite „NEXUS“ paleidę „Windows“.</value>
   </data>
   <data name="Attributes" xml:space="preserve">
     <value>Atributai</value>
