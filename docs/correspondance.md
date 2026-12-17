@@ -153,3 +153,14 @@ Code neuf dans src/Nexus.Network, sans dependance a l'application, teste par tes
 Integration dans l'app : service `LanNetworkService` (demarre au lancement si le reseau est active), fenetre "Reseau local" (postes, appairage, discussion, envoi avec progression), entrees "Envoyer a un poste du reseau" et "Reseau local" dans le clic droit, notifications Windows. Profil dans LocalFolder\Network, fichiers recus dans Telechargements\NEXUS.
 
 Reste a faire : historique de discussion sur disque, regle de pare-feu a l'installation, glisser-deposer vers un poste.
+
+## 13. Renommage en masse (17/12/2026)
+
+Fonction 2 de la feuille de route.
+
+- Moteur : `src/Nexus.Operations/Rename/` (RenamePlanner, RenameExecutor, ExifDate). Aucune dependance a l'app.
+- Modele de nom : `{name}`, `{n:3}` (compteur), `{date:format}` (date de modification), `{exif:format}` (date de prise de vue JPEG), `{parent}`.
+- Rechercher-remplacer en texte ou en expression reguliere, casse, extension en minuscules, compteur (debut et pas), ordre par nom ou par date.
+- Apercu en direct avec les conflits (nom invalide, doublon, element deja present). Le renommage se fait en deux temps par noms temporaires, avec retour arriere en cas d'echec, et il peut etre annule.
+- App : fenetre "Renommage avance" (`Views/BulkRename`), commande `OpenBulkRename` (Ctrl+Maj+F2 et clic droit). Le renommage simple (F2) et l'ancienne boite de dialogue restent inchanges.
+- Tests : `tests/UnitTests/Nexus.Operations.Tests` (12 tests).
