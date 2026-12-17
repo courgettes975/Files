@@ -7,11 +7,13 @@ using System.IO.Pipes;
 using System.Security.Principal;
 using System.Text;
 
-namespace Files.App.Services.PreviewPopupProviders
+namespace Nexus.Preview.PopupProviders
 {
 	public sealed class QuickLookProvider : IPreviewPopupProvider
 	{
 		public static QuickLookProvider Instance { get; } = new();
+
+		public ILogger? Logger { get; set; }
 
 		private const int TIMEOUT = 500;
 		private static string pipeName = $"QuickLook.App.Pipe.{WindowsIdentity.GetCurrent().User?.Value}";
@@ -85,7 +87,7 @@ namespace Files.App.Services.PreviewPopupProviders
 			}
 			catch (Exception ex)
 			{
-				App.Logger.LogInformation(ex, ex.Message);
+				Logger?.LogInformation(ex, ex.Message);
 				return false;
 			}
 		}
