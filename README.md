@@ -1,4 +1,4 @@
-# RLE.Explorer
+# NEXUS
 
 Explorateur de fichiers pour Windows (WinUI 3 / .NET 10), fork de [Files](https://github.com/files-community/Files) par Files Community.
 
@@ -14,13 +14,13 @@ Explorateur de fichiers pour Windows (WinUI 3 / .NET 10), fork de [Files](https:
 ```
 src/
   Files.*                    Projets d'origine de Files (renommes en phase 2)
-  RLE.Explorer.<Module>/     Modules RLE (Navigation, Operations, Search, Preview, Archives,
+  Nexus.<Module>/            Modules NEXUS (Navigation, Operations, Search, Preview, Archives,
                              Cloud, Network, Git, Automation, Plugins, Security, Settings, Localization)
 tests/                       UnitTests, IntegrationTests, UITests, PerformanceTests
 plugins/ resources/ docs/ scripts/ installers/
 ```
 
-La correspondance entre le code de Files et les modules RLE est dans [docs/correspondance.md](docs/correspondance.md).
+La correspondance entre le code de Files et les modules NEXUS est dans [docs/correspondance.md](docs/correspondance.md).
 
 ## Build
 

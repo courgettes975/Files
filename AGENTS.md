@@ -269,10 +269,10 @@ These are marshaller-level semantics, not a guarantee about every cross-process 
 
 Recheck version-dependent details when upgrading C#/WinRT; do not turn an observation about one projection or transport into a universal WinRT rule.
 
-## RLE.Explorer
+## NEXUS
 
-This repository is RLE.Explorer, a fork of Files. Target layout and migration plan: `docs/correspondance.md`.
+This repository is NEXUS, a fork of Files. Target layout and migration plan: `docs/correspondance.md`.
 
 - Keep the original copyright and SPDX headers (MIT or MPL-2.0) on files that come from Files.
-- New RLE modules live in `src/RLE.Explorer.<Module>/` with the `RLE.Explorer.<Module>` namespace.
+- New NEXUS modules live in `src/Nexus.<Module>/` with the `Nexus.<Module>` namespace.
 - Move code out of `Files.App` one module at a time, and verify the Windows build after each move.

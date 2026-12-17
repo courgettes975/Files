@@ -1,4 +1,4 @@
-# Correspondance Files -> RLE.Explorer
+# Correspondance Files -> NEXUS
 
 Source : files-community/Files (branche main, 17/12/2026), WinUI 3 / .NET, environ 1 200 fichiers C#.
 
@@ -19,27 +19,27 @@ Source : files-community/Files (branche main, 17/12/2026), WinUI 3 / .NET, envir
 
 ## 2. Table de correspondance proposee
 
-| Module RLE | Contenu repris de Files |
+| Module NEXUS | Contenu repris de Files |
 |---|---|
-| RLE.Explorer.App | Files.App : App.xaml, MainWindow, Program, Package.appxmanifest, Assets + BackgroundTasks + Launcher |
-| RLE.Explorer.Core | Files.Shared + Files.SourceGenerators + Files.App/Data (contrats, modeles, enums) + Helpers generiques |
-| RLE.Explorer.UI | Files.App.Controls + Files.App/Views, UserControls, Dialogs, Styles, Converters, ViewModels |
-| RLE.Explorer.Navigation | Files.App/Actions/Navigation, Actions/Sidebar, Views/Shells, historique (Utils/Storage/History) |
-| RLE.Explorer.FileSystem | Files.Storage + Files.App/Utils/Storage (Enumerators, Items, Collection) + Services/Storage |
-| RLE.Explorer.Operations | Files.App/Utils/Storage/Operations + Actions/FileSystem + Utils/StatusCenter |
-| RLE.Explorer.Search | Files.App/Utils/Storage/Search |
-| RLE.Explorer.Preview | Files.App/Services/PreviewPopupProviders + panneau de previsualisation |
-| RLE.Explorer.Archives | StorageArchiveService, ArchiveEntryHelpers, 7z.dll (7z64, 7zArm64) |
-| RLE.Explorer.Cloud | Files.App/Utils/Cloud + Files.App.Server/Cloud |
-| RLE.Explorer.Network | StorageNetworkService (lecteurs reseau, FTP via FluentFTP) |
-| RLE.Explorer.Git | Files.App/Utils/Git + Services/Git + Actions/Git |
-| RLE.Explorer.Automation | Utils/CommandLine + Files.App.Server (Contracts, Services) + OpenDialog/SaveDialog |
-| RLE.Explorer.Plugins | Rien d'equivalent dans Files : module neuf |
-| RLE.Explorer.Security | StorageSecurityService + Utils/Signatures (signatures numeriques) |
-| RLE.Explorer.Settings | Files.App/Services/Settings + ViewModels/Settings + Views/Settings + Files.App.Server/Settings |
-| RLE.Explorer.Localization | Files.App/Strings (49 langues, .resw) + crowdin.yml |
+| Nexus.App | Files.App : App.xaml, MainWindow, Program, Package.appxmanifest, Assets + BackgroundTasks + Launcher |
+| Nexus.Core | Files.Shared + Files.SourceGenerators + Files.App/Data (contrats, modeles, enums) + Helpers generiques |
+| Nexus.UI | Files.App.Controls + Files.App/Views, UserControls, Dialogs, Styles, Converters, ViewModels |
+| Nexus.Navigation | Files.App/Actions/Navigation, Actions/Sidebar, Views/Shells, historique (Utils/Storage/History) |
+| Nexus.FileSystem | Files.Storage + Files.App/Utils/Storage (Enumerators, Items, Collection) + Services/Storage |
+| Nexus.Operations | Files.App/Utils/Storage/Operations + Actions/FileSystem + Utils/StatusCenter |
+| Nexus.Search | Files.App/Utils/Storage/Search |
+| Nexus.Preview | Files.App/Services/PreviewPopupProviders + panneau de previsualisation |
+| Nexus.Archives | StorageArchiveService, ArchiveEntryHelpers, 7z.dll (7z64, 7zArm64) |
+| Nexus.Cloud | Files.App/Utils/Cloud + Files.App.Server/Cloud |
+| Nexus.Network | StorageNetworkService (lecteurs reseau, FTP via FluentFTP) |
+| Nexus.Git | Files.App/Utils/Git + Services/Git + Actions/Git |
+| Nexus.Automation | Utils/CommandLine + Files.App.Server (Contracts, Services) + OpenDialog/SaveDialog |
+| Nexus.Plugins | Rien d'equivalent dans Files : module neuf |
+| Nexus.Security | StorageSecurityService + Utils/Signatures (signatures numeriques) |
+| Nexus.Settings | Files.App/Services/Settings + ViewModels/Settings + Views/Settings + Files.App.Server/Settings |
+| Nexus.Localization | Files.App/Strings (49 langues, .resw) + crowdin.yml |
 
-| Dossier RLE | Contenu |
+| Dossier NEXUS | Contenu |
 |---|---|
 | tests/UITests | tests/Files.App.UITests |
 | tests/IntegrationTests | tests/Files.InteractionTests |
@@ -58,26 +58,33 @@ Source : files-community/Files (branche main, 17/12/2026), WinUI 3 / .NET, envir
 
 ## 4. Plan recommande
 
-1. Fork renomme RLE.Explorer, solution renommee RLE.Explorer.slnx, aucun code deplace.
+1. Fork renomme NEXUS, solution renommee Nexus.slnx, aucun code deplace.
 2. Renommer les projets existants selon la table (App, UI, Core, FileSystem...) et creer les projets vides pour les autres modules.
 3. Extraire module par module depuis Files.App, en verifiant le build a chaque etape (dans l'ordre : Localization, Settings, Git, Archives, Search, puis le reste).
 
 ## 5. Ajouts demandes (17/12/2026)
 
-### Transfert de fichiers et chat sur le reseau local (RLE.Explorer.Network)
+### Transfert de fichiers et chat sur le reseau local (Nexus.Network)
 
 Fonctions neuves, Files n'a rien d'equivalent.
 
 - Decouverte des postes : annonce UDP multicast/broadcast sur le LAN (nom du poste, utilisateur, port), liste des postes visibles dans la barre laterale.
 - Transfert : envoi par TCP (glisser-deposer sur un poste ou clic droit "Envoyer a"), acceptation/refus cote destinataire, barre de progression dans le StatusCenter existant, verification par hash SHA-256.
 - Chat : messages texte entre postes, historique local, notification Windows (toast) a la reception, meme si la fenetre est reduite (icone de la zone de notification, deja presente dans Files.App.Server/Tray).
-- Securite (RLE.Explorer.Security) : chiffrement TLS entre postes, appairage par code ou liste de postes approuves, regle du pare-feu Windows a ouvrir a l'installation.
-- Sous-modules proposes : RLE.Explorer.Network/Discovery, /Transfer, /Chat ; l'UI (panneau de chat, liste des postes) dans RLE.Explorer.UI.
+- Securite (Nexus.Security) : chiffrement TLS entre postes, appairage par code ou liste de postes approuves, regle du pare-feu Windows a ouvrir a l'installation.
+- Sous-modules proposes : Nexus.Network/Discovery, /Transfer, /Chat ; l'UI (panneau de chat, liste des postes) dans Nexus.UI.
 
 ### Version installee et version portable
 
 - Files est aujourd'hui uniquement empaquete en MSIX (EnableMsixTooling) et 19 fichiers utilisent Package.Current (identite de paquet).
 - Installee : MSIX (actuel) ou installateur classique (Inno Setup / WiX) dans installers/.
 - Portable : build non empaquete (WindowsPackageType=None, WindowsAppSDKSelfContained=true) dans un .zip, reglages stockes a cote de l'exe (dossier Data) au lieu du profil Windows.
-- Travail a prevoir : remplacer les appels a Package.Current par un service qui marche dans les deux modes (version, chemins, notifications), et un mode de stockage des reglages au choix dans RLE.Explorer.Settings.
+- Travail a prevoir : remplacer les appels a Package.Current par un service qui marche dans les deux modes (version, chemins, notifications), et un mode de stockage des reglages au choix dans Nexus.Settings.
 - Limites du mode portable : pas d'integration "Explorateur par defaut", pas de remplacement des dialogues Ouvrir/Enregistrer, regle de pare-feu a accepter au premier lancement.
+
+## 6. Nom du produit : NEXUS (17/12/2026)
+
+- Modules et namespaces : Nexus.<Module> (src/Nexus.*).
+- Nom affiche : "NEXUS - Dev" dans Package.appxmanifest.
+- Inchange en phase 1 : identite de paquet (FilesDev, utilisee par Constants.Distributions et la recherche IA), projets Files.* et chaine "Files" des 49 fichiers de langue. A renommer en phase 2.
+- Depot GitHub : a renommer en NEXUS (Settings du depot).

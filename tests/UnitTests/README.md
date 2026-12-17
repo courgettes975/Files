@@ -1,3 +1,3 @@
 # Tests unitaires
 
-Nouveaux tests unitaires de RLE.Explorer (MSTest, Microsoft.Testing.Platform).
+Nouveaux tests unitaires de NEXUS (MSTest, Microsoft.Testing.Platform).
