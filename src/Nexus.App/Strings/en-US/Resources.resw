@@ -6334,4 +6334,61 @@
   <data name="StatusCenter_ImageToolsCanceled_Header" xml:space="preserve">
     <value>Image conversion canceled</value>
   </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="OpenDashboardDescription" xml:space="preserve">
+    <value>Open the dashboard: network, transfers and drives</value>
+  </data>
+  <data name="DashboardNetwork" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="DashboardLan" xml:space="preserve">
+    <value>NEXUS local network</value>
+  </data>
+  <data name="DashboardTransfers" xml:space="preserve">
+    <value>Transfers and operations</value>
+  </data>
+  <data name="DashboardDrives" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="DashboardJobs" xml:space="preserve">
+    <value>Syncs and backups</value>
+  </data>
+  <data name="DashboardLanStopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="DashboardLanRunning" xml:space="preserve">
+    <value>Running as {0}</value>
+  </data>
+  <data name="DashboardPeers" xml:space="preserve">
+    <value>{0, plural, one {# computer online} other {# computers online}}, {1, plural, one {# paired} other {# paired}}</value>
+  </data>
+  <data name="DashboardRequests" xml:space="preserve">
+    <value>{0, plural, one {# pending request} other {# pending requests}}</value>
+  </data>
+  <data name="DashboardRate" xml:space="preserve">
+    <value>Received {0}/s, sent {1}/s</value>
+  </data>
+  <data name="DashboardSpeed" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="DashboardDriveFree" xml:space="preserve">
+    <value>{0} free of {1}</value>
+  </data>
+  <data name="DashboardNoTransfer" xml:space="preserve">
+    <value>No operation in progress</value>
+  </data>
+  <data name="DashboardNoJob" xml:space="preserve">
+    <value>No sync or backup job</value>
+  </data>
+  <data name="DashboardNever" xml:space="preserve">
+    <value>Never run</value>
+  </data>
+  <data name="DashboardSyncKind" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="DashboardBackupKind" xml:space="preserve">
+    <value>Backup</value>
+  </data>
 </root>
