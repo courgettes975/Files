@@ -388,3 +388,15 @@ Fonction 6 de la feuille de route 2. Code dans Nexus.Operations/Images (codecs W
 Dans l'app : selectionner des images, clic droit, "Redimensionner et convertir les images". Sortie par defaut : sous-dossier "Images converties", ouvert dans un nouvel onglet a la fin. Progression et annulation dans le centre d'etat.
 
 Tests : tests/UnitTests/Nexus.Operations.Tests/ImageBatchTests.cs (3 tests, Windows seulement).
+
+## 28. Recherche dans le contenu PDF et Office (17/12/2026)
+
+Fonction 9 de la feuille de route 2. Etend le mode Contenu de la recherche instantanee (Ctrl+Alt+F), code dans Nexus.Search/Index.
+
+| Element | Role |
+|---|---|
+| PdfText | Extraction du texte des PDF sans dependance : flux bruts ou FlateDecode, tables ToUnicode (bfchar, bfrange), operateurs Tj, TJ, ' et " ; PDF chiffres ou scannes (images) non lus |
+| LegacyText | Anciens formats Office (.doc, .xls, .ppt : sequences de texte UTF-16 et 8 bits) et RTF (groupes de mise en forme ignores, accents \'hh et \uN) |
+| ContentSearch | .pdf, .doc, .xls, .ppt et .rtf ajoutes aux formats deja lus (texte, .docx, .xlsx, .pptx, .odt) ; un fichier illisible est ignore sans arreter la recherche |
+
+Tests : tests/UnitTests/Nexus.Search.Tests/ExtractedTextTests.cs (3 tests, Linux OK).

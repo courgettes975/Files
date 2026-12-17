@@ -30,12 +30,18 @@ public static class ContentSearch
 		".txt", ".md", ".markdown", ".log", ".csv", ".tsv", ".json", ".xml", ".yaml", ".yml", ".ini", ".cfg", ".conf", ".toml",
 		".html", ".htm", ".css", ".js", ".ts", ".tsx", ".jsx", ".cs", ".xaml", ".csproj", ".sln", ".slnx", ".props", ".targets",
 		".py", ".ps1", ".psm1", ".bat", ".cmd", ".sh", ".c", ".h", ".cpp", ".hpp", ".java", ".kt", ".go", ".rs", ".php", ".rb",
-		".sql", ".vb", ".lua", ".r", ".tex", ".srt", ".vtt", ".rtf", ".resw", ".resx", ".svg", ".gitignore", ".editorconfig",
+		".sql", ".vb", ".lua", ".r", ".tex", ".srt", ".vtt", ".resw", ".resx", ".svg", ".gitignore", ".editorconfig",
 	};
 
 	private static readonly HashSet<string> DocumentExtensions = new(StringComparer.OrdinalIgnoreCase)
 	{
 		".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp",
+	};
+
+	/// <summary>Read as a whole by <see cref="PdfText"/> or <see cref="LegacyText"/>.</summary>
+	private static readonly HashSet<string> ExtractedExtensions = new(StringComparer.OrdinalIgnoreCase)
+	{
+		".pdf", ".doc", ".xls", ".ppt", ".rtf",
 	};
 
 	public static bool CanSearch(IndexedItem item)
@@ -44,7 +50,7 @@ public static class ContentSearch
 			return false;
 
 		var extension = Path.GetExtension(item.Name);
-		return TextExtensions.Contains(extension) || DocumentExtensions.Contains(extension);
+		return TextExtensions.Contains(extension) || DocumentExtensions.Contains(extension) || ExtractedExtensions.Contains(extension);
 	}
 
 	/// <summary>Returns the files that contain <paramref name="phrase"/>, as they are found.</summary>
@@ -99,11 +105,15 @@ public static class ContentSearch
 	{
 		try
 		{
-			return DocumentExtensions.Contains(Path.GetExtension(item.Name))
+			var extension = Path.GetExtension(item.Name);
+			if (ExtractedExtensions.Contains(extension))
+				return FindInExtracted(item, extension, phrase, cancellationToken);
+
+			return DocumentExtensions.Contains(extension)
 				? FindInDocument(item, phrase)
 				: FindInText(item, phrase, cancellationToken);
 		}
-		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or XmlException or DecoderFallbackException)
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or XmlException or DecoderFallbackException or ArgumentException or FormatException or OverflowException or IndexOutOfRangeException)
 		{
 			return null;
 		}
@@ -131,6 +141,21 @@ public static class ContentSearch
 		}
 
 		return null;
+	}
+
+	private static ContentMatch? FindInExtracted(IndexedItem item, string extension, string phrase, CancellationToken cancellationToken)
+	{
+		var text = extension.ToLowerInvariant() switch
+		{
+			".pdf" => PdfText.Extract(item.Path, cancellationToken),
+			".rtf" => LegacyText.FromRtf(File.ReadAllText(item.Path, Encoding.Latin1)),
+			_ => LegacyText.FromBinaryOffice(File.ReadAllBytes(item.Path)),
+		};
+
+		// Words split by a line break in the document still match.
+		var flat = text.ReplaceLineEndings(" ");
+		var position = CultureInfo.InvariantCulture.CompareInfo.IndexOf(flat, phrase, Options);
+		return position >= 0 ? new ContentMatch(item, 0, Excerpt(flat, position, phrase.Length)) : null;
 	}
 
 	private static ContentMatch? FindInDocument(IndexedItem item, string phrase)
