@@ -67,7 +67,9 @@ namespace Files.App.Views.Terminal
 			try
 			{
 				await Web.EnsureCoreWebView2Async(await WebViewEnvironment.GetAsync());
-				var core = Web.CoreWebView2;
+				if (Web.CoreWebView2 is not { } core)
+					return;
+
 				core.Settings.AreDevToolsEnabled = false;
 				core.Settings.IsStatusBarEnabled = false;
 				core.Settings.IsZoomControlEnabled = false;
