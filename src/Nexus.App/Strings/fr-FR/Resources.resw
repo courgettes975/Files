@@ -5887,4 +5887,118 @@
   <data name="SendClipboardToLan" xml:space="preserve">
     <value>Envoyer le presse-papiers à un poste appairé</value>
   </data>
+  <data name="VaultTitle" xml:space="preserve">
+    <value>Coffre chiffré</value>
+  </data>
+  <data name="VaultIntro" xml:space="preserve">
+    <value>Un coffre est un dossier où les fichiers sont stockés chiffrés en AES-256. Noms, tailles et contenus ne sont lisibles qu'avec le mot de passe.</value>
+  </data>
+  <data name="VaultFolder" xml:space="preserve">
+    <value>Dossier du coffre</value>
+  </data>
+  <data name="VaultNewHint" xml:space="preserve">
+    <value>Aucun coffre dans ce dossier : un nouveau coffre sera créé. Le dossier doit être vide.</value>
+  </data>
+  <data name="VaultPassword" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="VaultConfirmPassword" xml:space="preserve">
+    <value>Confirmer le mot de passe</value>
+  </data>
+  <data name="VaultWarning" xml:space="preserve">
+    <value>Un mot de passe oublié ne peut pas être récupéré. Les fichiers ouverts depuis le coffre sont déchiffrés dans un dossier temporaire supprimé au verrouillage.</value>
+  </data>
+  <data name="VaultCreate" xml:space="preserve">
+    <value>Créer le coffre</value>
+  </data>
+  <data name="VaultUnlock" xml:space="preserve">
+    <value>Déverrouiller</value>
+  </data>
+  <data name="VaultAddFile" xml:space="preserve">
+    <value>Ajouter un fichier</value>
+  </data>
+  <data name="VaultAddFolder" xml:space="preserve">
+    <value>Ajouter un dossier</value>
+  </data>
+  <data name="VaultExtract" xml:space="preserve">
+    <value>Extraire vers un dossier</value>
+  </data>
+  <data name="VaultRemove" xml:space="preserve">
+    <value>Supprimer du coffre</value>
+  </data>
+  <data name="VaultRemoveConfirm" xml:space="preserve">
+    <value>Les fichiers sélectionnés seront supprimés définitivement du coffre.</value>
+  </data>
+  <data name="VaultChangePassword" xml:space="preserve">
+    <value>Changer le mot de passe</value>
+  </data>
+  <data name="VaultCurrentPassword" xml:space="preserve">
+    <value>Mot de passe actuel</value>
+  </data>
+  <data name="VaultNewPassword" xml:space="preserve">
+    <value>Nouveau mot de passe</value>
+  </data>
+  <data name="VaultLock" xml:space="preserve">
+    <value>Verrouiller</value>
+  </data>
+  <data name="VaultFilter" xml:space="preserve">
+    <value>Filtrer</value>
+  </data>
+  <data name="VaultDropHint" xml:space="preserve">
+    <value>Chiffrer dans le coffre</value>
+  </data>
+  <data name="VaultPendingItems" xml:space="preserve">
+    <value>{0} élément(s) seront ajoutés une fois le coffre déverrouillé.</value>
+  </data>
+  <data name="VaultPasswordEmpty" xml:space="preserve">
+    <value>Saisissez un mot de passe.</value>
+  </data>
+  <data name="VaultPasswordMismatch" xml:space="preserve">
+    <value>Les deux mots de passe sont différents.</value>
+  </data>
+  <data name="VaultUnlocking" xml:space="preserve">
+    <value>Vérification du mot de passe...</value>
+  </data>
+  <data name="VaultUnlocked" xml:space="preserve">
+    <value>Coffre déverrouillé : {0} fichier(s). Il se verrouille après 10 minutes sans activité.</value>
+  </data>
+  <data name="VaultWrongPassword" xml:space="preserve">
+    <value>Mot de passe incorrect.</value>
+  </data>
+  <data name="VaultError" xml:space="preserve">
+    <value>Erreur : {0}</value>
+  </data>
+  <data name="VaultLocked" xml:space="preserve">
+    <value>Coffre verrouillé.</value>
+  </data>
+  <data name="VaultAdding" xml:space="preserve">
+    <value>Chiffrement de {0}...</value>
+  </data>
+  <data name="VaultAdded" xml:space="preserve">
+    <value>{0} fichier(s) ajouté(s). Les originaux n'ont pas été modifiés.</value>
+  </data>
+  <data name="VaultExtracting" xml:space="preserve">
+    <value>Déchiffrement de {0}...</value>
+  </data>
+  <data name="VaultExtracted" xml:space="preserve">
+    <value>{0} fichier(s) extrait(s) dans {1}.</value>
+  </data>
+  <data name="VaultOpenedTemp" xml:space="preserve">
+    <value>Ouvert depuis une copie temporaire, supprimée au verrouillage. Les modifications ne sont pas enregistrées dans le coffre.</value>
+  </data>
+  <data name="VaultRemoved" xml:space="preserve">
+    <value>{0} fichier(s) supprimé(s) du coffre.</value>
+  </data>
+  <data name="VaultPasswordChanged" xml:space="preserve">
+    <value>Mot de passe changé.</value>
+  </data>
+  <data name="OpenVaultDescription" xml:space="preserve">
+    <value>Ouvrir le coffre chiffré</value>
+  </data>
+  <data name="AddToVault" xml:space="preserve">
+    <value>Ajouter au coffre chiffré</value>
+  </data>
+  <data name="AddToVaultDescription" xml:space="preserve">
+    <value>Chiffrer les éléments sélectionnés dans le coffre</value>
+  </data>
 </root>
