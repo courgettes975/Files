@@ -59,12 +59,14 @@ namespace Files.App.ViewModels.Dashboard
 	{
 		private readonly LanNetworkService _lan = Ioc.Default.GetRequiredService<LanNetworkService>();
 		private readonly FolderSyncService _sync = Ioc.Default.GetRequiredService<FolderSyncService>();
+		private readonly DispatcherQueue _dispatcher;
 		private readonly DispatcherQueueTimer _timer;
 		private bool _refreshing;
 
 		public DashboardViewModel()
 		{
-			_timer = DispatcherQueue.GetForCurrentThread().CreateTimer();
+			_dispatcher = DispatcherQueue.GetForCurrentThread();
+			_timer = _dispatcher.CreateTimer();
 			_timer.Interval = TimeSpan.FromSeconds(2);
 			_timer.Tick += (_, _) => _ = RefreshAsync();
 			_sync.Store.Changed += Jobs_Changed;
@@ -189,7 +191,7 @@ namespace Files.App.ViewModels.Dashboard
 			=> lastRunUtc is { } last ? $"{last.ToLocalTime():g} : {result}" : Strings.DashboardNever.GetLocalizedResource();
 
 		private void Jobs_Changed(object? sender, EventArgs e)
-			=> _timer.DispatcherQueue.TryEnqueue(LoadJobs);
+			=> _dispatcher.TryEnqueue(LoadJobs);
 
 		/// <summary>Keeps the items whose key is still there, in the new order, and adds the new ones.</summary>
 		private static void Sync<T>(ObservableCollection<T> items, IReadOnlyList<string> keys, Func<string, T> create, Func<T, string> keyOf)

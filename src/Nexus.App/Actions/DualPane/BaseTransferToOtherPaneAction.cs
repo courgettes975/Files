@@ -40,8 +40,9 @@ namespace Files.App.Actions
 				return;
 
 			var items = context.SelectedItems
+				.Where(item => !string.IsNullOrEmpty(item.ItemPath))
 				.Select(item => StorageHelpers.FromPathAndType(
-					item.ItemPath,
+					item.ItemPath!,
 					item.PrimaryItemAttribute == StorageItemTypes.File ? FilesystemItemType.File : FilesystemItemType.Directory))
 				.ToList();
 			if (items.Count == 0)
