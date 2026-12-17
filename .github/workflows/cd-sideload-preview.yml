@@ -36,7 +36,7 @@ jobs:
       APP_PROJECT_PATH:           'src\Nexus.App\Nexus.App.csproj'
       PACKAGE_MANIFEST_PATH:      'src\Nexus.App\Package.appxmanifest'
       LAUNCHER_PROJECT_PATH:      'src\Nexus.App.Launcher\Nexus.App.Launcher.vcxproj'
-      TEST_PROJECT_PATH:          'tests\Nexus.IntegrationTests\Nexus.IntegrationTests.csproj'
+      TEST_PROJECT_PATH:          'tests\IntegrationTests\Nexus.IntegrationTests\Nexus.IntegrationTests.csproj'
       APP_INSTALLER_SIDELOAD_URL: 'https://cdn.files.community/files/preview/'
 
     steps:

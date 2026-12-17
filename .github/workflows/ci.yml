@@ -34,7 +34,7 @@ env:
   AUTOMATED_TESTS_ARCHITECTURE: 'x64'
   AUTOMATED_TESTS_CONFIGURATION: 'Release'
   AUTOMATED_TESTS_PROJECT_DIR: '${{ github.workspace }}\tests\Files.InteractionTests'
-  AUTOMATED_TESTS_PROJECT_PATH: '${{ github.workspace }}\tests\Nexus.IntegrationTests\Nexus.IntegrationTests.csproj'
+  AUTOMATED_TESTS_PROJECT_PATH: '${{ github.workspace }}\tests\IntegrationTests\Nexus.IntegrationTests\Nexus.IntegrationTests.csproj'
   AUTOMATED_TESTS_ASSEMBLY_DIR: '${{ github.workspace }}\artifacts\TestsAssembly'
   ARTIFACTS_STAGING_DIR: '${{ github.workspace }}\artifacts'
   APPX_PACKAGE_DIR: '${{ github.workspace }}\artifacts\AppxPackages\'
