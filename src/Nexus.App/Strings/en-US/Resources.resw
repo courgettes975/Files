@@ -5776,4 +5776,97 @@
   <data name="TerminalWebViewError" xml:space="preserve">
     <value>The terminal needs the WebView2 runtime, which could not be started.</value>
   </data>
+  <data name="SharesTitle" xml:space="preserve">
+    <value>Shared folders</value>
+  </data>
+  <data name="OpenSharedFoldersDescription" xml:space="preserve">
+    <value>Share folders with paired computers of the local network, open theirs and keep copies in sync</value>
+  </data>
+  <data name="ShareFolderOnLan" xml:space="preserve">
+    <value>Share on the local network</value>
+  </data>
+  <data name="ShareFolderOnLanDescription" xml:space="preserve">
+    <value>Let paired computers of the local network open and copy this folder (read only)</value>
+  </data>
+  <data name="SharesMine" xml:space="preserve">
+    <value>My shared folders</value>
+  </data>
+  <data name="SharesMineHelp" xml:space="preserve">
+    <value>Paired computers can open and copy these folders, never change them. The local network must be turned on in the Local network window.</value>
+  </data>
+  <data name="SharesAdd" xml:space="preserve">
+    <value>Share a folder</value>
+  </data>
+  <data name="SharesStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="SharesNetwork" xml:space="preserve">
+    <value>On the network</value>
+  </data>
+  <data name="SharesPeer" xml:space="preserve">
+    <value>Computer</value>
+  </data>
+  <data name="SharesFolder" xml:space="preserve">
+    <value>Shared folder</value>
+  </data>
+  <data name="SharesRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="SharesUp" xml:space="preserve">
+    <value>Parent folder</value>
+  </data>
+  <data name="SharesDownload" xml:space="preserve">
+    <value>Copy to Downloads</value>
+  </data>
+  <data name="SharesSubscribe" xml:space="preserve">
+    <value>Keep a synchronized copy</value>
+  </data>
+  <data name="SharesSyncs" xml:space="preserve">
+    <value>Synchronized copies</value>
+  </data>
+  <data name="SharesSyncsHelp" xml:space="preserve">
+    <value>These folders receive the new and changed files of a computer's shared folder, every 15 minutes while it is online. Nothing is ever deleted here. If both sides changed a file, yours is kept and theirs is saved next to it.</value>
+  </data>
+  <data name="SharesAuto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="SharesSyncNow" xml:space="preserve">
+    <value>Synchronize</value>
+  </data>
+  <data name="SharesLastSync" xml:space="preserve">
+    <value>Last synchronization: {0}</value>
+  </data>
+  <data name="SharesNeverSynced" xml:space="preserve">
+    <value>Never synchronized</value>
+  </data>
+  <data name="SharesShared" xml:space="preserve">
+    <value>{0} is shared with paired computers.</value>
+  </data>
+  <data name="SharesNetworkOff" xml:space="preserve">
+    <value>The local network is off. Turn it on in the Local network window.</value>
+  </data>
+  <data name="SharesNoPeer" xml:space="preserve">
+    <value>No paired computer is online.</value>
+  </data>
+  <data name="SharesPeerHasNone" xml:space="preserve">
+    <value>{0} shares no folder with you.</value>
+  </data>
+  <data name="SharesDownloading" xml:space="preserve">
+    <value>Copying {0}...</value>
+  </data>
+  <data name="SharesDownloaded" xml:space="preserve">
+    <value>{0} files copied to {1}</value>
+  </data>
+  <data name="SharesSyncDone" xml:space="preserve">
+    <value>Synchronized: {0} files copied, {1} conflicts</value>
+  </data>
+  <data name="SharesSyncFailed" xml:space="preserve">
+    <value>{0} files copied, {1} failed: {2}</value>
+  </data>
+  <data name="SharesCancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="SharesSelectFirst" xml:space="preserve">
+    <value>Select files or folders first.</value>
+  </data>
 </root>

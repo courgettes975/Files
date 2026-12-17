@@ -18,6 +18,11 @@ public enum MessageType
 	PairConfirm = 9,
 	PairResult = 10,
 	ChatAck = 11,
+	ShareList = 12,
+	ShareListReply = 13,
+	ShareBrowse = 14,
+	ShareEntries = 15,
+	ShareFileRequest = 16,
 }
 
 /// <summary>
@@ -45,6 +50,32 @@ public sealed class TransferFileInfo
 	public string RelativePath { get; set; } = string.Empty;
 
 	public long Length { get; set; }
+}
+
+/// <summary>
+/// A folder a peer shares on the local network.
+/// </summary>
+public sealed class ShareInfo
+{
+	public Guid Id { get; set; }
+
+	public string Name { get; set; } = string.Empty;
+}
+
+/// <summary>
+/// A file or folder inside a shared folder.
+/// </summary>
+public sealed class ShareEntry
+{
+	/// <summary>Path relative to the browsed folder, with '/' separators.</summary>
+	public string RelativePath { get; set; } = string.Empty;
+
+	public bool IsFolder { get; set; }
+
+	public long Length { get; set; }
+
+	/// <summary>Last write time, in Unix milliseconds (UTC).</summary>
+	public long Modified { get; set; }
 }
 
 /// <summary>
@@ -82,6 +113,22 @@ public sealed class FrameHeader
 
 	/// <summary>Pairing: random nonce, hexadecimal.</summary>
 	public string? Nonce { get; set; }
+
+	/// <summary>Shares: the shared folder addressed.</summary>
+	public Guid ShareId { get; set; }
+
+	/// <summary>Shares: list every file below the folder instead of its direct children.</summary>
+	public bool Recursive { get; set; }
+
+	/// <summary>Shares: last frame of a listing.</summary>
+	public bool Done { get; set; }
+
+	/// <summary>Shares: last write time of a file, in Unix milliseconds (UTC).</summary>
+	public long Modified { get; set; }
+
+	public List<ShareInfo>? Shares { get; set; }
+
+	public List<ShareEntry>? Entries { get; set; }
 }
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, UseStringEnumConverter = true)]

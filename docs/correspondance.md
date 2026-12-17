@@ -256,3 +256,19 @@ Fonction 9 de la feuille de route.
 Ouverture : Alt+Maj+T ou clic droit dans un dossier (ou sur un dossier). Ctrl+C copie quand du texte est selectionne, Ctrl+V colle. Quand l'interpreteur se termine, Entree le relance. Le terminal externe (Ctrl+`) reste disponible.
 
 Tests : tests/UnitTests/Nexus.Terminal.Tests (4 tests, Windows : sortie, dossier de depart, saisie, arret).
+
+## 18. Dossiers partages LAN et synchronisation (17/12/2026)
+
+Fonction 4 de la feuille de route. S'appuie sur le module reseau : seuls les postes appaires (TLS + code) y ont acces.
+
+| Element | Role |
+|---|---|
+| Nexus.Network/Shares/SharedFolder | Dossier partage en lecture seule, pour tous les postes appaires ou une liste de postes |
+| ShareAccess | Resout un chemin dans un partage sans jamais en sortir (refuse "..", chemins absolus et liens) ; liste un dossier |
+| LanNode.Shares | Messages ShareList, ShareBrowse (listes par paquets de 1000), ShareFileRequest ; fichier verifie par SHA-256, date de modification conservee |
+| ShareSync | Synchronisation a sens unique vers un dossier local : copie les fichiers nouveaux ou modifies, ne supprime jamais rien ; si le fichier local a aussi change, il est garde et la version distante est enregistree a cote ("nom (poste).ext") |
+| ShareStore | shares.json dans LocalFolder\Network : partages et copies synchronisees |
+
+Dans l'app : fenetre "Dossiers partages" (clic droit dans un dossier) avec trois onglets : mes dossiers partages, sur le reseau (parcourir le partage d'un poste, copier dans Telechargements\NEXUS), copies synchronisees (automatique toutes les 15 min quand le poste est en ligne, ou a la demande). Clic droit sur un dossier : "Partager sur le reseau local".
+
+Tests : tests/UnitTests/Nexus.Network.Tests/ShareTests.cs (7 tests, tournent aussi sous Linux).

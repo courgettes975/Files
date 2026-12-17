@@ -452,6 +452,14 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = !itemsSelected || (selectedItems.Count == 1 && areAllItemsFolders),
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.ShareFolderOnLan)
+				{
+					IsVisible = itemsSelected && Commands.ShareFolderOnLan.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenSharedFolders)
+				{
+					IsVisible = !itemsSelected,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(ModifiableCommands.DeleteItem)
 				{
 					IsVisible = itemsSelected,

@@ -11,7 +11,7 @@ namespace Nexus.Network.Transfer;
 /// Receives chat messages and files from peers, and sends them.
 /// One TCP connection carries one chat message or one transfer.
 /// </summary>
-public sealed class LanNode : IAsyncDisposable
+public sealed partial class LanNode : IAsyncDisposable
 {
 	/// <summary>Longest chat message accepted, in characters.</summary>
 	public const int MaxChatLength = 16 * 1024;
@@ -408,9 +408,14 @@ public sealed class LanNode : IAsyncDisposable
 				case MessageType.TransferOffer:
 					await ReceiveTransferAsync(stream, header, remoteAddress, cancellationToken).ConfigureAwait(false);
 					break;
+				case MessageType.ShareList:
+				case MessageType.ShareBrowse:
+				case MessageType.ShareFileRequest:
+					await HandleShareRequestAsync(stream, header, cancellationToken).ConfigureAwait(false);
+					break;
 			}
 		}
-		catch (Exception ex) when (ex is IOException or SocketException or InvalidDataException or OperationCanceledException or System.Text.Json.JsonException or System.Security.Authentication.AuthenticationException)
+		catch (Exception ex) when (ex is IOException or SocketException or InvalidDataException or OperationCanceledException or UnauthorizedAccessException or System.Text.Json.JsonException or System.Security.Authentication.AuthenticationException)
 		{
 			// A broken or hostile connection must not stop the node
 		}
