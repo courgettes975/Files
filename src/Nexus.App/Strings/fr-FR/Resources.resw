@@ -5863,4 +5863,28 @@
   <data name="SharesSelectFirst" xml:space="preserve">
     <value>Sélectionnez d'abord des fichiers ou des dossiers.</value>
   </data>
+  <data name="LanSendClipboard" xml:space="preserve">
+    <value>Envoyer mon presse-papiers</value>
+  </data>
+  <data name="LanReceiveClipboard" xml:space="preserve">
+    <value>Accepter le presse-papiers des postes appairés</value>
+  </data>
+  <data name="LanAutoShareClipboard" xml:space="preserve">
+    <value>Partager ce que je copie avec les postes appairés</value>
+  </data>
+  <data name="LanClipboardSent" xml:space="preserve">
+    <value>Presse-papiers envoyé.</value>
+  </data>
+  <data name="LanClipboardEmpty" xml:space="preserve">
+    <value>Le presse-papiers ne contient ni texte, ni image, ni fichier.</value>
+  </data>
+  <data name="LanClipboardReceivedTitle" xml:space="preserve">
+    <value>Presse-papiers de {0} ({1})</value>
+  </data>
+  <data name="LanClipboardImage" xml:space="preserve">
+    <value>[Image, {0}]</value>
+  </data>
+  <data name="SendClipboardToLan" xml:space="preserve">
+    <value>Envoyer le presse-papiers à un poste appairé</value>
+  </data>
 </root>

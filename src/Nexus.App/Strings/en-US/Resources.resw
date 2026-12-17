@@ -5869,4 +5869,28 @@
   <data name="SharesSelectFirst" xml:space="preserve">
     <value>Select files or folders first.</value>
   </data>
+  <data name="LanSendClipboard" xml:space="preserve">
+    <value>Send my clipboard</value>
+  </data>
+  <data name="LanReceiveClipboard" xml:space="preserve">
+    <value>Accept clipboards from paired computers</value>
+  </data>
+  <data name="LanAutoShareClipboard" xml:space="preserve">
+    <value>Share what I copy with paired computers</value>
+  </data>
+  <data name="LanClipboardSent" xml:space="preserve">
+    <value>Clipboard sent.</value>
+  </data>
+  <data name="LanClipboardEmpty" xml:space="preserve">
+    <value>The clipboard holds no text, image or file.</value>
+  </data>
+  <data name="LanClipboardReceivedTitle" xml:space="preserve">
+    <value>Clipboard from {0} ({1})</value>
+  </data>
+  <data name="LanClipboardImage" xml:space="preserve">
+    <value>[Image, {0}]</value>
+  </data>
+  <data name="SendClipboardToLan" xml:space="preserve">
+    <value>Send the clipboard to a paired computer</value>
+  </data>
 </root>

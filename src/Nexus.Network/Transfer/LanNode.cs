@@ -408,6 +408,9 @@ public sealed partial class LanNode : IAsyncDisposable
 				case MessageType.TransferOffer:
 					await ReceiveTransferAsync(stream, header, remoteAddress, cancellationToken).ConfigureAwait(false);
 					break;
+				case MessageType.ClipboardPush:
+					await HandleClipboardAsync(stream, header, remoteAddress, cancellationToken).ConfigureAwait(false);
+					break;
 				case MessageType.ShareList:
 				case MessageType.ShareBrowse:
 				case MessageType.ShareFileRequest:

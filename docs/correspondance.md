@@ -272,3 +272,16 @@ Fonction 4 de la feuille de route. S'appuie sur le module reseau : seuls les pos
 Dans l'app : fenetre "Dossiers partages" (clic droit dans un dossier) avec trois onglets : mes dossiers partages, sur le reseau (parcourir le partage d'un poste, copier dans Telechargements\NEXUS), copies synchronisees (automatique toutes les 15 min quand le poste est en ligne, ou a la demande). Clic droit sur un dossier : "Partager sur le reseau local".
 
 Tests : tests/UnitTests/Nexus.Network.Tests/ShareTests.cs (7 tests, tournent aussi sous Linux).
+
+## 19. Presse-papiers reseau (17/12/2026)
+
+Fonction 5 de la feuille de route. Reservee aux postes appaires (TLS + code).
+
+| Element | Role |
+|---|---|
+| LanNode.Clipboard | Messages ClipboardPush / ClipboardAck : texte (256 Ko max) et image PNG (32 Mo max) ; refuse si le destinataire n'accepte pas le presse-papiers |
+| LanNetworkService.Clipboard | Envoi du presse-papiers courant (fichiers copies : envoyes comme un transfert normal) ; reception : contenu place dans le presse-papiers local, ligne dans le chat et notification |
+
+Dans la fenetre "Reseau local" : bouton presse-papiers a cote du chat (envoi vers le poste choisi), cases "Recevoir le presse-papiers des autres postes" (active par defaut) et "Partager automatiquement mon presse-papiers" (desactive par defaut, envoie chaque copie aux postes appaires en ligne).
+
+Tests : tests/UnitTests/Nexus.Network.Tests/ClipboardTests.cs (4 tests, tournent aussi sous Linux).
