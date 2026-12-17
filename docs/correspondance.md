@@ -153,3 +153,17 @@ Code neuf dans src/Nexus.Network, sans dependance a l'application, teste par tes
 Integration dans l'app : service `LanNetworkService` (demarre au lancement si le reseau est active), fenetre "Reseau local" (postes, appairage, discussion, envoi avec progression), entrees "Envoyer a un poste du reseau" et "Reseau local" dans le clic droit, notifications Windows. Profil dans LocalFolder\Network, fichiers recus dans Telechargements\NEXUS.
 
 Reste a faire : historique de discussion sur disque, regle de pare-feu a l'installation, glisser-deposer vers un poste.
+
+## 12. Fonction 1 : recherche instantanee (17/12/2026)
+
+| Element | Role |
+|---|---|
+| Nexus.Search/Index/FileIndex | Index en memoire des noms de fichiers et dossiers sous des dossiers racines ; sauve dans LocalFolder\Search\index.bin (relu au demarrage, la recherche marche tout de suite) ; tenu a jour par FileSystemWatcher ; reconstruit en arriere-plan au lancement et toutes les 6 h |
+| SearchQuery | Mots (tous presents, sans tenir compte des majuscules ni des accents) + filtres ext:pdf / *.pdf, type:dossier / type:fichier, partie\d'un\chemin |
+| ContentSearch | Recherche d'une phrase dans les fichiers texte (code, md, csv, json...) et documents Office / OpenDocument (docx, xlsx, pptx, odt...), fichiers de 20 Mo au plus, en parallele |
+
+Mesure (Linux, 115 000 fichiers) : indexation 1,9 s, 21 Mo de memoire, recherche par nom 1 a 45 ms, index sauve 4 Mo.
+
+Dans l'app : fenetre "Recherche instantanee" (Ctrl+Alt+F, ou clic droit dans un dossier). Dossiers indexes par defaut : Bureau, Documents, Telechargements, Images, Musique, Videos, OneDrive ; modifiables dans la fenetre.
+
+Reste a faire : integrer les resultats a la barre de recherche de l'explorateur, index du contenu (aujourd'hui lu a la demande).

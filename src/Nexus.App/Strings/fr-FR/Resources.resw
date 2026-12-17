@@ -5116,4 +5116,58 @@
   <data name="LanTransferCancelled" xml:space="preserve">
     <value>Transfert annulé.</value>
   </data>
+  <data name="InstantSearch" xml:space="preserve">
+    <value>Recherche instantanée</value>
+  </data>
+  <data name="OpenInstantSearchDescription" xml:space="preserve">
+    <value>Trouver des fichiers et dossiers par nom ou par contenu pendant la frappe</value>
+  </data>
+  <data name="InstantSearchPlaceholder" xml:space="preserve">
+    <value>Tapez une partie d'un nom, ou une phrase à trouver dans les fichiers</value>
+  </data>
+  <data name="InstantSearchNames" xml:space="preserve">
+    <value>Noms</value>
+  </data>
+  <data name="InstantSearchContent" xml:space="preserve">
+    <value>Contenu</value>
+  </data>
+  <data name="InstantSearchSyntax" xml:space="preserve">
+    <value>Filtres : ext:pdf ou *.pdf, type:dossier, type:fichier, partie\d'un\chemin. En mode Contenu, appuyez sur Entrée pour chercher.</value>
+  </data>
+  <data name="InstantSearchOpen" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="InstantSearchOpenLocation" xml:space="preserve">
+    <value>Ouvrir l'emplacement</value>
+  </data>
+  <data name="InstantSearchCopyPath" xml:space="preserve">
+    <value>Copier le chemin</value>
+  </data>
+  <data name="InstantSearchFolders" xml:space="preserve">
+    <value>Dossiers indexés</value>
+  </data>
+  <data name="InstantSearchAddFolder" xml:space="preserve">
+    <value>Ajouter un dossier</value>
+  </data>
+  <data name="InstantSearchRemoveFolder" xml:space="preserve">
+    <value>Ne plus indexer ce dossier</value>
+  </data>
+  <data name="InstantSearchRebuild" xml:space="preserve">
+    <value>Réindexer</value>
+  </data>
+  <data name="InstantSearchIndexing" xml:space="preserve">
+    <value>Indexation en cours...</value>
+  </data>
+  <data name="InstantSearchIndexStatus" xml:space="preserve">
+    <value>{0} éléments indexés, mis à jour le {1}</value>
+  </data>
+  <data name="InstantSearchResultCount" xml:space="preserve">
+    <value>{0} résultats</value>
+  </data>
+  <data name="InstantSearchTooManyResults" xml:space="preserve">
+    <value>{0} premiers résultats : tapez plus pour affiner</value>
+  </data>
+  <data name="InstantSearchCannotOpen" xml:space="preserve">
+    <value>Impossible d'ouvrir {0} : il a peut-être été déplacé ou supprimé.</value>
+  </data>
 </root>

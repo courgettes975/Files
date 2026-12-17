@@ -123,6 +123,9 @@ namespace Files.App.Helpers
 
 				// Starts the LAN chat and transfers only if the user turned them on
 				await SafetyExtensions.IgnoreExceptions(Ioc.Default.GetRequiredService<Files.App.Services.Network.LanNetworkService>().StartIfEnabledAsync, App.Logger);
+
+				// Loads the instant search index, then refreshes it in the background
+				_ = SafetyExtensions.IgnoreExceptions(Ioc.Default.GetRequiredService<Files.App.Services.InstantSearch.InstantSearchService>().StartAsync, App.Logger);
 			});
 
 			_ = Task.Run(async () =>
@@ -362,6 +365,7 @@ namespace Files.App.Helpers
 					.AddSingleton<IWindowsCompatibilityService, WindowsCompatibilityService>()
 					.AddSingleton</*IVersionControlService,*/ LibGit2Service>()
 					.AddSingleton<Files.App.Services.Network.LanNetworkService>()
+					.AddSingleton<Files.App.Services.InstantSearch.InstantSearchService>()
 					// ViewModels
 					.AddSingleton<MainPageViewModel>()
 					.AddSingleton<InfoPaneViewModel>()
