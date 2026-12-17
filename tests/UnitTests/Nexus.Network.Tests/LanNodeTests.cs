@@ -4,6 +4,7 @@
 using System.Net;
 using System.Security.Cryptography;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nexus.Network.Security;
 using Nexus.Network.Transfer;
 
 namespace Nexus.Network.Tests;
@@ -25,13 +26,13 @@ public sealed class LanNodeTests
 
 	private static LanNode CreateNode(string name)
 	{
-		var node = new LanNode(new LocalIdentity(Guid.NewGuid(), name, name + "-PC"), port: 0);
+		var node = new LanNode(new LocalIdentity(Guid.NewGuid(), name, name + "-PC"), PlainConnectionSecurity.Instance, new InMemoryTrustStore(), port: 0);
 		node.Start();
 		return node;
 	}
 
-	private static IPEndPoint EndPointOf(LanNode node)
-		=> new(IPAddress.Loopback, node.LocalPort);
+	internal static PeerInfo PeerOf(LanNode node)
+		=> new(node.Identity.Id, node.Identity.DisplayName, node.Identity.MachineName, IPAddress.Loopback, node.LocalPort, DateTimeOffset.Now);
 
 	[TestMethod]
 	public async Task ChatMessageIsDelivered()
@@ -41,7 +42,7 @@ public sealed class LanNodeTests
 		var received = new TaskCompletionSource<ChatMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
 		receiver.ChatReceived += (_, m) => received.TrySetResult(m);
 
-		await sender.SendChatAsync(EndPointOf(receiver), "Bonjour, le plan est pret");
+		await sender.SendChatAsync(PeerOf(receiver), "Bonjour, le plan est pret");
 
 		var message = await received.Task.WaitAsync(Timeout);
 		Assert.AreEqual("Bonjour, le plan est pret", message.Text);
@@ -70,7 +71,7 @@ public sealed class LanNodeTests
 		var received = new TaskCompletionSource<TransferResult>(TaskCreationOptions.RunContinuationsAsynchronously);
 		receiver.TransferReceived += (_, r) => received.TrySetResult(r);
 
-		var result = await sender.SendFilesAsync(EndPointOf(receiver), [source]).WaitAsync(Timeout);
+		var result = await sender.SendFilesAsync(PeerOf(receiver), [source]).WaitAsync(Timeout);
 		var receiveResult = await received.Task.WaitAsync(Timeout);
 
 		Assert.AreEqual(TransferStatus.Completed, result.Status, result.Error);
@@ -96,7 +97,7 @@ public sealed class LanNodeTests
 		await using var sender = CreateNode("Bob");
 		receiver.TransferRequestHandler = (_, _) => Task.FromResult<string?>(destination);
 
-		var result = await sender.SendFilesAsync(EndPointOf(receiver), [file]).WaitAsync(Timeout);
+		var result = await sender.SendFilesAsync(PeerOf(receiver), [file]).WaitAsync(Timeout);
 
 		Assert.AreEqual(TransferStatus.Completed, result.Status, result.Error);
 		Assert.AreEqual("ancien", File.ReadAllText(Path.Combine(destination, "plan.txt")));
@@ -113,7 +114,7 @@ public sealed class LanNodeTests
 		await using var sender = CreateNode("Bob");
 		receiver.TransferRequestHandler = (_, _) => Task.FromResult<string?>(null);
 
-		var result = await sender.SendFilesAsync(EndPointOf(receiver), [file]).WaitAsync(Timeout);
+		var result = await sender.SendFilesAsync(PeerOf(receiver), [file]).WaitAsync(Timeout);
 
 		Assert.AreEqual(TransferStatus.Rejected, result.Status);
 		Assert.IsEmpty(result.Files);
@@ -134,7 +135,7 @@ public sealed class LanNodeTests
 			return null;
 		};
 
-		var result = await sender.SendFilesAsync(EndPointOf(receiver), [file]).WaitAsync(Timeout);
+		var result = await sender.SendFilesAsync(PeerOf(receiver), [file]).WaitAsync(Timeout);
 
 		Assert.AreEqual(TransferStatus.Rejected, result.Status);
 	}
@@ -147,13 +148,13 @@ public sealed class LanNodeTests
 
 		using (var client = new System.Net.Sockets.TcpClient())
 		{
-			await client.ConnectAsync(EndPointOf(receiver));
+			await client.ConnectAsync(PeerOf(receiver).EndPoint);
 			await client.GetStream().WriteAsync(new byte[] { 0x7F, 0xFF, 0xFF, 0xFF, 1, 2, 3 });
 		}
 
 		var received = new TaskCompletionSource<ChatMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
 		receiver.ChatReceived += (_, m) => received.TrySetResult(m);
-		await sender.SendChatAsync(EndPointOf(receiver), "toujours la ?");
+		await sender.SendChatAsync(PeerOf(receiver), "toujours la ?");
 
 		Assert.AreEqual("toujours la ?", (await received.Task.WaitAsync(Timeout)).Text);
 	}

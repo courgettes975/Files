@@ -42,3 +42,30 @@ public sealed record TransferResult(Guid TransferId, TransferStatus Status, IRea
 /// Returns the destination folder, or null to reject the transfer.
 /// </summary>
 public delegate Task<string?> TransferRequestHandler(TransferRequest request, CancellationToken cancellationToken);
+
+/// <summary>
+/// A pairing asked by a peer. Show <see cref="Code"/> to the local user: the other user types it.
+/// </summary>
+public sealed record PairingRequest(Guid SenderId, string SenderName, string SenderMachine, IPAddress SenderAddress, string Code);
+
+/// <summary>
+/// Asks the local user to accept a pairing. Returns true to accept.
+/// </summary>
+public delegate Task<bool> PairingRequestHandler(PairingRequest request, CancellationToken cancellationToken);
+
+public enum PairingResult
+{
+	Paired,
+	Rejected,
+	WrongCode,
+	Cancelled,
+	Failed,
+}
+
+/// <summary>
+/// The peer is not paired, or presented another certificate than the one paired.
+/// </summary>
+public sealed class PeerNotPairedException(PeerInfo peer) : IOException($"{peer.DisplayName} ({peer.MachineName}) is not paired with this computer.")
+{
+	public PeerInfo Peer { get; } = peer;
+}

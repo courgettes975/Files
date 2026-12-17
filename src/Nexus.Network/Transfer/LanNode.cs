@@ -3,6 +3,7 @@
 
 using System.Security.Cryptography;
 using Nexus.Network.Protocol;
+using Nexus.Network.Security;
 
 namespace Nexus.Network.Transfer;
 
@@ -22,18 +23,23 @@ public sealed class LanNode : IAsyncDisposable
 
 	private readonly LocalIdentity _identity;
 	private readonly IConnectionSecurity _security;
+	private readonly ITrustStore _trustStore;
 	private readonly int _port;
 
 	private CancellationTokenSource? _cts;
 	private TcpListener? _listener;
 	private Task? _acceptLoop;
 
-	public LanNode(LocalIdentity identity, int port = NetworkDefaults.ServicePort, IConnectionSecurity? security = null)
+	public LanNode(LocalIdentity identity, IConnectionSecurity security, ITrustStore trustStore, int port = NetworkDefaults.ServicePort)
 	{
 		_identity = identity;
+		_security = security;
+		_trustStore = trustStore;
 		_port = port;
-		_security = security ?? PlainConnectionSecurity.Instance;
 	}
+
+	public LocalIdentity Identity
+		=> _identity;
 
 	/// <summary>Raised when a chat message arrives.</summary>
 	public event EventHandler<ChatMessage>? ChatReceived;
@@ -47,7 +53,13 @@ public sealed class LanNode : IAsyncDisposable
 	/// <summary>Decides whether and where incoming files are saved. Without it, every transfer is rejected.</summary>
 	public TransferRequestHandler? TransferRequestHandler { get; set; }
 
-	/// <summary>How long a sender waits for the receiving user to accept a transfer.</summary>
+	/// <summary>Asks the local user to accept a pairing and shows the code. Without it, every pairing is refused.</summary>
+	public PairingRequestHandler? PairingRequestHandler { get; set; }
+
+	/// <summary>Raised when a peer was paired, from either side.</summary>
+	public event EventHandler<TrustedPeer>? PeerPaired;
+
+	/// <summary>How long a sender waits for the receiving user to accept a transfer or a pairing.</summary>
 	public TimeSpan OfferTimeout { get; set; } = TimeSpan.FromMinutes(5);
 
 	/// <summary>Port actually listened on; useful when the node was created with port 0.</summary>
@@ -90,23 +102,23 @@ public sealed class LanNode : IAsyncDisposable
 		=> new(StopAsync());
 
 	/// <summary>Sends a chat message to a peer.</summary>
-	public async Task SendChatAsync(IPEndPoint peer, string text, CancellationToken cancellationToken = default)
+	/// <exception cref="PeerNotPairedException">The peer is not paired, or its certificate changed.</exception>
+	public async Task SendChatAsync(PeerInfo peer, string text, CancellationToken cancellationToken = default)
 	{
 		ArgumentException.ThrowIfNullOrWhiteSpace(text);
 		if (text.Length > MaxChatLength)
 			throw new ArgumentException($"Message longer than {MaxChatLength} characters.", nameof(text));
 
 		using var client = new TcpClient();
-		await client.ConnectAsync(peer, cancellationToken).ConfigureAwait(false);
-		await using var stream = await _security.SecureClientStreamAsync(client.GetStream(), peer, cancellationToken).ConfigureAwait(false);
+		await using var channel = await ConnectAsync(client, peer, true, cancellationToken).ConfigureAwait(false);
 
 		var header = CreateHeader(MessageType.Chat);
 		header.Text = text;
-		await FrameCodec.WriteHeaderAsync(stream, header, cancellationToken).ConfigureAwait(false);
+		await FrameCodec.WriteHeaderAsync(channel.Stream, header, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>Sends files and folders to a peer, once its user accepts them.</summary>
-	public async Task<TransferResult> SendFilesAsync(IPEndPoint peer, IEnumerable<string> paths, IProgress<TransferProgress>? progress = null, CancellationToken cancellationToken = default)
+	public async Task<TransferResult> SendFilesAsync(PeerInfo peer, IEnumerable<string> paths, IProgress<TransferProgress>? progress = null, CancellationToken cancellationToken = default)
 	{
 		var files = TransferPaths.Expand(paths);
 		var transferId = Guid.NewGuid();
@@ -115,8 +127,8 @@ public sealed class LanNode : IAsyncDisposable
 		try
 		{
 			using var client = new TcpClient();
-			await client.ConnectAsync(peer, cancellationToken).ConfigureAwait(false);
-			await using var stream = await _security.SecureClientStreamAsync(client.GetStream(), peer, cancellationToken).ConfigureAwait(false);
+			await using var channel = await ConnectAsync(client, peer, true, cancellationToken).ConfigureAwait(false);
+			var stream = channel.Stream;
 
 			var infos = files.Select(f => new TransferFileInfo { RelativePath = f.RelativePath, Length = new FileInfo(f.FullPath).Length }).ToList();
 			var offer = CreateHeader(MessageType.TransferOffer);
@@ -188,9 +200,131 @@ public sealed class LanNode : IAsyncDisposable
 		{
 			return new TransferResult(transferId, TransferStatus.Cancelled, sent);
 		}
-		catch (Exception ex) when (ex is IOException or SocketException or InvalidDataException or OperationCanceledException)
+		catch (Exception ex) when (ex is IOException or SocketException or InvalidDataException or OperationCanceledException or System.Security.Authentication.AuthenticationException)
 		{
 			return new TransferResult(transferId, TransferStatus.Failed, sent, ex.Message);
+		}
+	}
+
+	/// <summary>
+	/// Pairs with a peer. The peer's user accepts and sees a code, which the local user types in <paramref name="codeProvider"/>.
+	/// </summary>
+	/// <param name="codeProvider">Asks the local user for the code shown on the peer; returns null if cancelled.</param>
+	public async Task<PairingResult> PairAsync(PeerInfo peer, Func<CancellationToken, Task<string?>> codeProvider, CancellationToken cancellationToken = default)
+	{
+		try
+		{
+			using var client = new TcpClient();
+			await using var channel = await ConnectAsync(client, peer, false, cancellationToken).ConfigureAwait(false);
+			var stream = channel.Stream;
+			if (channel.LocalFingerprint is null || channel.RemoteFingerprint is null)
+				return PairingResult.Failed;
+
+			var nonce = PairingCode.CreateNonce();
+			var request = CreateHeader(MessageType.PairRequest);
+			request.Commitment = PairingCode.Commit(nonce);
+			await FrameCodec.WriteHeaderAsync(stream, request, cancellationToken).ConfigureAwait(false);
+
+			FrameHeader responderNonce;
+			using (var replyCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
+			{
+				replyCts.CancelAfter(TimeSpan.FromSeconds(30));
+				responderNonce = await FrameCodec.ReadHeaderAsync(stream, MessageType.PairNonce, replyCts.Token).ConfigureAwait(false);
+			}
+
+			if (responderNonce.SenderId != peer.Id || !TryParseNonce(responderNonce.Nonce, out var peerNonce))
+				return PairingResult.Failed;
+
+			var reveal = CreateHeader(MessageType.PairNonce);
+			reveal.Nonce = Convert.ToHexStringLower(nonce);
+			await FrameCodec.WriteHeaderAsync(stream, reveal, cancellationToken).ConfigureAwait(false);
+
+			var code = PairingCode.Compute(channel.LocalFingerprint, channel.RemoteFingerprint, nonce, peerNonce);
+
+			// The peer's user may refuse while the local user is still typing: listen for the result meanwhile
+			using var resultCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+			resultCts.CancelAfter(OfferTimeout + TimeSpan.FromSeconds(30));
+			var resultTask = FrameCodec.ReadHeaderAsync(stream, MessageType.PairResult, resultCts.Token);
+
+			using var codeCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+			codeCts.CancelAfter(OfferTimeout);
+			var codeTask = codeProvider(codeCts.Token);
+
+			await Task.WhenAny(resultTask, codeTask).ConfigureAwait(false);
+			if (resultTask.IsCompleted)
+			{
+				await codeCts.CancelAsync().ConfigureAwait(false);
+				_ = codeTask.ContinueWith(static t => _ = t.Exception, TaskScheduler.Default);
+				await resultTask.ConfigureAwait(false);
+				return PairingResult.Rejected;
+			}
+
+			string? typed;
+			try
+			{
+				typed = await codeTask.ConfigureAwait(false);
+			}
+			catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+			{
+				typed = null;
+			}
+
+			var matches = PairingCode.AreEqual(code, typed);
+			var confirm = CreateHeader(MessageType.PairConfirm);
+			confirm.Accepted = matches;
+			await FrameCodec.WriteHeaderAsync(stream, confirm, cancellationToken).ConfigureAwait(false);
+
+			var result = await resultTask.ConfigureAwait(false);
+
+			if (!matches)
+				return typed is null ? PairingResult.Cancelled : PairingResult.WrongCode;
+
+			if (!result.Accepted)
+				return PairingResult.Rejected;
+
+			var trusted = new TrustedPeer(peer.Id, channel.RemoteFingerprint, peer.DisplayName, peer.MachineName, DateTimeOffset.Now);
+			_trustStore.Trust(trusted);
+			PeerPaired?.Invoke(this, trusted);
+			return PairingResult.Paired;
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			return PairingResult.Cancelled;
+		}
+		catch (Exception ex) when (ex is IOException or SocketException or InvalidDataException or OperationCanceledException or System.Security.Authentication.AuthenticationException)
+		{
+			return PairingResult.Failed;
+		}
+	}
+
+	private async Task<SecureChannel> ConnectAsync(TcpClient client, PeerInfo peer, bool requireTrust, CancellationToken cancellationToken)
+	{
+		await client.ConnectAsync(peer.EndPoint, cancellationToken).ConfigureAwait(false);
+		var channel = await _security.SecureClientStreamAsync(client.GetStream(), cancellationToken).ConfigureAwait(false);
+
+		if (requireTrust && _security.RequiresPairing && !_trustStore.IsTrusted(peer.Id, channel.RemoteFingerprint))
+		{
+			await channel.DisposeAsync().ConfigureAwait(false);
+			throw new PeerNotPairedException(peer);
+		}
+
+		return channel;
+	}
+
+	private static bool TryParseNonce(string? hex, out byte[] nonce)
+	{
+		nonce = [];
+		if (hex is null || hex.Length != PairingCode.NonceLength * 2)
+			return false;
+
+		try
+		{
+			nonce = Convert.FromHexString(hex);
+			return true;
+		}
+		catch (FormatException)
+		{
+			return false;
 		}
 	}
 
@@ -228,7 +362,8 @@ public sealed class LanNode : IAsyncDisposable
 
 		try
 		{
-			await using var stream = await _security.SecureServerStreamAsync(client.GetStream(), remoteAddress, cancellationToken).ConfigureAwait(false);
+			await using var channel = await _security.SecureServerStreamAsync(client.GetStream(), cancellationToken).ConfigureAwait(false);
+			var stream = channel.Stream;
 
 			FrameHeader header;
 			using (var firstFrameCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
@@ -239,6 +374,25 @@ public sealed class LanNode : IAsyncDisposable
 
 			if (header.Version != NetworkDefaults.ProtocolVersion || header.SenderId == Guid.Empty)
 				return;
+
+			if (header.Type == MessageType.PairRequest)
+			{
+				await HandlePairingAsync(channel, header, remoteAddress, cancellationToken).ConfigureAwait(false);
+				return;
+			}
+
+			if (_security.RequiresPairing && !_trustStore.IsTrusted(header.SenderId, channel.RemoteFingerprint))
+			{
+				if (header.Type == MessageType.TransferOffer)
+				{
+					var refusal = CreateHeader(MessageType.TransferReply);
+					refusal.TransferId = header.TransferId;
+					refusal.Text = "Not paired.";
+					await FrameCodec.WriteHeaderAsync(stream, refusal, cancellationToken).ConfigureAwait(false);
+				}
+
+				return;
+			}
 
 			switch (header.Type)
 			{
@@ -253,6 +407,81 @@ public sealed class LanNode : IAsyncDisposable
 		catch (Exception ex) when (ex is IOException or SocketException or InvalidDataException or OperationCanceledException or System.Text.Json.JsonException or System.Security.Authentication.AuthenticationException)
 		{
 			// A broken or hostile connection must not stop the node
+		}
+	}
+
+	private async Task HandlePairingAsync(SecureChannel channel, FrameHeader request, IPAddress remoteAddress, CancellationToken cancellationToken)
+	{
+		var stream = channel.Stream;
+		if (channel.LocalFingerprint is null || channel.RemoteFingerprint is null || request.Commitment is null)
+			return;
+
+		var nonce = PairingCode.CreateNonce();
+		var reply = CreateHeader(MessageType.PairNonce);
+		reply.Nonce = Convert.ToHexStringLower(nonce);
+		await FrameCodec.WriteHeaderAsync(stream, reply, cancellationToken).ConfigureAwait(false);
+
+		FrameHeader reveal;
+		using (var revealCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
+		{
+			revealCts.CancelAfter(TimeSpan.FromSeconds(30));
+			reveal = await FrameCodec.ReadHeaderAsync(stream, MessageType.PairNonce, revealCts.Token).ConfigureAwait(false);
+		}
+
+		if (!TryParseNonce(reveal.Nonce, out var initiatorNonce) || !PairingCode.MatchesCommitment(initiatorNonce, request.Commitment))
+			return;
+
+		var code = PairingCode.Compute(channel.RemoteFingerprint, channel.LocalFingerprint, initiatorNonce, nonce);
+		var pairingRequest = new PairingRequest(request.SenderId, request.SenderName ?? string.Empty, request.SenderMachine ?? string.Empty, remoteAddress, code);
+
+		var accepted = false;
+		var handler = PairingRequestHandler;
+		if (handler is not null)
+		{
+			using var decisionCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+			decisionCts.CancelAfter(OfferTimeout);
+			try
+			{
+				accepted = await handler(pairingRequest, decisionCts.Token).ConfigureAwait(false);
+			}
+			catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+			{
+				accepted = false;
+			}
+		}
+
+		var confirmed = false;
+		if (accepted)
+		{
+			using var confirmCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+			confirmCts.CancelAfter(OfferTimeout);
+			var confirm = await FrameCodec.ReadHeaderAsync(stream, MessageType.PairConfirm, confirmCts.Token).ConfigureAwait(false);
+			confirmed = confirm.Accepted;
+		}
+
+		var result = CreateHeader(MessageType.PairResult);
+		result.Accepted = accepted && confirmed;
+		await FrameCodec.WriteHeaderAsync(stream, result, cancellationToken).ConfigureAwait(false);
+
+		if (!accepted)
+		{
+			// Let the initiator send its confirmation before closing, so it reads the refusal instead of a reset
+			try
+			{
+				using var drainCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+				drainCts.CancelAfter(TimeSpan.FromSeconds(5));
+				await FrameCodec.ReadHeaderAsync(stream, MessageType.PairConfirm, drainCts.Token).ConfigureAwait(false);
+			}
+			catch (Exception ex) when (ex is IOException or InvalidDataException or OperationCanceledException)
+			{
+			}
+		}
+
+		if (result.Accepted)
+		{
+			var trusted = new TrustedPeer(request.SenderId, channel.RemoteFingerprint, pairingRequest.SenderName, pairingRequest.SenderMachine, DateTimeOffset.Now);
+			_trustStore.Trust(trusted);
+			PeerPaired?.Invoke(this, trusted);
 		}
 	}
 

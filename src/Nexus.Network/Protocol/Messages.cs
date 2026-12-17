@@ -13,6 +13,10 @@ public enum MessageType
 	FileStart = 4,
 	FileEnd = 5,
 	TransferEnd = 6,
+	PairRequest = 7,
+	PairNonce = 8,
+	PairConfirm = 9,
+	PairResult = 10,
 }
 
 /// <summary>
@@ -71,6 +75,12 @@ public sealed class FrameHeader
 
 	/// <summary>Lowercase hexadecimal SHA-256 of the file content.</summary>
 	public string? Sha256 { get; set; }
+
+	/// <summary>Pairing: hash of the initiator's nonce, sent before the nonce itself.</summary>
+	public string? Commitment { get; set; }
+
+	/// <summary>Pairing: random nonce, hexadecimal.</summary>
+	public string? Nonce { get; set; }
 }
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, UseStringEnumConverter = true)]
