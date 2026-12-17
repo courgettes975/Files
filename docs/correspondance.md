@@ -132,7 +132,7 @@ Les noms d'assemblies, namespaces (Files.*), identites WinRT et noms des exe/dll
 | 2b-1 | Utils/CommandLine + ParsedCommandType (analyse de la ligne de commande) | Nexus.Automation (Nexus.Automation.CommandLine) | OK |
 | 2b-2 | Services/SizeProvider sauf UserSizeProvider (calcul de taille des dossiers) | Nexus.Operations (Nexus.Operations.SizeProvider) | OK |
 | 2b-3 | QuickLook, Seer Pro, PowerToys Peek + IPreviewPopupProvider (apercu en fenetre) ; PreviewPopupService reste dans l'application | Nexus.Preview (Nexus.Preview.PopupProviders) | OK |
-| 2b-4 | Requetes Git en lecture seule (depot valide, branches, tete, nom d'origine) + BranchItem ; LibGit2Service garde dialogues et operations | Nexus.Git (Nexus.Git) | a verifier |
-| 2b-5 | TagTerm, TagQueryExpression (requetes par etiquettes) | Nexus.Search (Nexus.Search.Tags) | a verifier |
+| 2b-4 | Requetes Git en lecture seule (depot valide, branches, tete, nom d'origine) + BranchItem ; LibGit2Service garde dialogues et operations | Nexus.Git (Nexus.Git) | OK |
+| 2b-5 | TagTerm, TagQueryExpression (requetes par etiquettes) | Nexus.Search (Nexus.Search.Tags) | OK |
 
 Methode : on deplace d'abord le code sans dependance vers l'application (services, interfaces, modeles purs), puis on remplace les dependances restantes par des interfaces definies dans le module.
