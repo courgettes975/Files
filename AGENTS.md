@@ -268,3 +268,11 @@ These are marshaller-level semantics, not a guarantee about every cross-process 
 - [C#/WinRT Native AOT and trimming guidance](https://github.com/microsoft/CsWinRT/blob/2.3.1.260716.1/docs/aot-trimming.md)
 
 Recheck version-dependent details when upgrading C#/WinRT; do not turn an observation about one projection or transport into a universal WinRT rule.
+
+## RLE.Explorer
+
+This repository is RLE.Explorer, a fork of Files. Target layout and migration plan: `docs/correspondance.md`.
+
+- Keep the original copyright and SPDX headers (MIT or MPL-2.0) on files that come from Files.
+- New RLE modules live in `src/RLE.Explorer.<Module>/` with the `RLE.Explorer.<Module>` namespace.
+- Move code out of `Files.App` one module at a time, and verify the Windows build after each move.

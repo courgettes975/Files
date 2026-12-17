@@ -1,0 +1,12 @@
+RLE.Explorer est un fork de Files (https://github.com/files-community/Files).
+
+Copyright (c) 2018 - present Files Community
+Copyright (c) 2026 - present RLE.Explorer
+
+Le code est distribue sous deux licences, selon l'en-tete de chaque fichier :
+
+- MIT License : voir LICENSE-MIT (fichiers "Licensed under the MIT License").
+- Mozilla Public License 2.0 : voir LICENSE-MPL (fichiers "SPDX-License-Identifier: MPL-2.0").
+  Ces fichiers restent sous MPL-2.0, et leur code source modifie doit rester disponible.
+
+Les composants tiers sont listes dans .github/NOTICE.md.
