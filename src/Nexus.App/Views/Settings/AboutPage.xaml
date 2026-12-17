@@ -84,21 +84,6 @@
 				FontWeight="Medium"
 				Text="{helpers:ResourceString Name=OpenSource}" />
 
-			<!--  Translate  -->
-			<wctcontrols:SettingsCard
-				HorizontalAlignment="Stretch"
-				Command="{x:Bind ViewModel.OpenCrowdinCommand}"
-				Header="{helpers:ResourceString Name=ImproveTranslation}"
-				IsClickEnabled="True">
-				<wctcontrols:SettingsCard.HeaderIcon>
-					<FontIcon Glyph="&#xF2B7;" />
-				</wctcontrols:SettingsCard.HeaderIcon>
-
-				<wctcontrols:SettingsCard.ActionIcon>
-					<FontIcon Glyph="&#xE8A7;" />
-				</wctcontrols:SettingsCard.ActionIcon>
-			</wctcontrols:SettingsCard>
-
 			<!--  Third Party Licenses  -->
 			<wctcontrols:SettingsExpander Header="{helpers:ResourceString Name=ThirdPartyLibraries}">
 				<wctcontrols:SettingsExpander.HeaderIcon>
