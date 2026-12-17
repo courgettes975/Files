@@ -5122,4 +5122,151 @@
   <data name="LanTransferCancelled" xml:space="preserve">
     <value>Transfer cancelled.</value>
   </data>
+  <data name="RemoteConnections" xml:space="preserve">
+    <value>Remote connections</value>
+  </data>
+  <data name="OpenRemoteConnectionsDescription" xml:space="preserve">
+    <value>Open FTP, SFTP and WebDAV connections</value>
+  </data>
+  <data name="SendToRemote" xml:space="preserve">
+    <value>Send to a remote connection</value>
+  </data>
+  <data name="SendToRemoteDescription" xml:space="preserve">
+    <value>Send the selected items to a FTP, SFTP or WebDAV server</value>
+  </data>
+  <data name="RemoteNewConnection" xml:space="preserve">
+    <value>New connection</value>
+  </data>
+  <data name="RemoteEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="RemoteConnect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="RemoteDisconnect" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="RemoteWelcome" xml:space="preserve">
+    <value>Choose a saved connection and click Connect, or create a new one. Passwords are kept in the Windows credential store.</value>
+  </data>
+  <data name="RemoteConnectionName" xml:space="preserve">
+    <value>Name (optional)</value>
+  </data>
+  <data name="RemoteProtocol" xml:space="preserve">
+    <value>Protocol</value>
+  </data>
+  <data name="RemoteHost" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="RemotePort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="RemoteUserName" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="RemotePassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="RemoteStartFolder" xml:space="preserve">
+    <value>Start folder</value>
+  </data>
+  <data name="RemoteSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="RemoteUnencryptedWarning" xml:space="preserve">
+    <value>This protocol does not encrypt anything: the password and the files can be read on the network.</value>
+  </data>
+  <data name="RemoteInvalidHost" xml:space="preserve">
+    <value>Enter the name or address of the server.</value>
+  </data>
+  <data name="RemoteInvalidPort" xml:space="preserve">
+    <value>The port must be a number from 1 to 65535.</value>
+  </data>
+  <data name="RemoteDeleteConnectionConfirm" xml:space="preserve">
+    <value>Delete the connection "{0}"?</value>
+  </data>
+  <data name="RemoteConnecting" xml:space="preserve">
+    <value>Connecting to {0}...</value>
+  </data>
+  <data name="RemoteItemCount" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="RemoteDownloaded" xml:space="preserve">
+    <value>{0} items downloaded to {1}</value>
+  </data>
+  <data name="RemoteUploaded" xml:space="preserve">
+    <value>{0} items sent</value>
+  </data>
+  <data name="RemoteOneItemToUpload" xml:space="preserve">
+    <value>To send: {0}</value>
+  </data>
+  <data name="RemoteItemsToUpload" xml:space="preserve">
+    <value>To send: {0} items</value>
+  </data>
+  <data name="RemoteSendHere" xml:space="preserve">
+    <value>Send here</value>
+  </data>
+  <data name="RemoteNewFolder" xml:space="preserve">
+    <value>New folder</value>
+  </data>
+  <data name="RemoteNewFolderName" xml:space="preserve">
+    <value>New folder</value>
+  </data>
+  <data name="RemoteUploadFile" xml:space="preserve">
+    <value>Send a file</value>
+  </data>
+  <data name="RemoteDownload" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="RemoteDownloadTo" xml:space="preserve">
+    <value>Download to...</value>
+  </data>
+  <data name="RemoteUp" xml:space="preserve">
+    <value>Parent folder</value>
+  </data>
+  <data name="RemoteDeleteOneConfirm" xml:space="preserve">
+    <value>Delete "{0}" from the server? This cannot be undone.</value>
+  </data>
+  <data name="RemoteDeleteManyConfirm" xml:space="preserve">
+    <value>Delete {0} items from the server? This cannot be undone.</value>
+  </data>
+  <data name="RemoteCancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="RemoteTransferring" xml:space="preserve">
+    <value>{0} ({1} of {2})</value>
+  </data>
+  <data name="RemoteServerNotTrusted" xml:space="preserve">
+    <value>Connection stopped: the server was not trusted.</value>
+  </data>
+  <data name="RemoteLoginRefused" xml:space="preserve">
+    <value>The server refused the user name or the password.</value>
+  </data>
+  <data name="RemoteTimeout" xml:space="preserve">
+    <value>The server did not answer in time.</value>
+  </data>
+  <data name="RemoteError" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="RemoteTrustTitle" xml:space="preserve">
+    <value>Trust this server?</value>
+  </data>
+  <data name="RemoteTrustMessage" xml:space="preserve">
+    <value>No authority vouches for {0}. Check that this fingerprint is the server's before you continue:
+{1}</value>
+  </data>
+  <data name="RemoteTrustChangedMessage" xml:space="preserve">
+    <value>Warning: the key of {0} has changed since the last connection. Someone may be intercepting the connection.
+Previous: {1}
+New: {2}</value>
+  </data>
+  <data name="RemoteTrust" xml:space="preserve">
+    <value>Trust</value>
+  </data>
+  <data name="RemoteOpenDownloadFolder" xml:space="preserve">
+    <value>Open the download folder</value>
+  </data>
+  <data name="RemoteDropHint" xml:space="preserve">
+    <value>Send to the server</value>
+  </data>
 </root>
