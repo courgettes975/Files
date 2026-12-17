@@ -1,4 +1,5 @@
 using LibGit2Sharp;
+using Nexus.Git;
 using Microsoft.Extensions.Logging;
 using Sentry;
 using System.IO;
@@ -67,7 +68,7 @@ internal sealed partial class LibGit2Service // : IVersionControl
 			while (!string.IsNullOrWhiteSpace(current) && !current.Equals(root, StringComparison.OrdinalIgnoreCase))
 			{
 				var gitPath = Path.Combine(current, ".git");
-				if ((Directory.Exists(gitPath) || File.Exists(gitPath)) && IsRepoValid(current))
+				if ((Directory.Exists(gitPath) || File.Exists(gitPath)) && GitRepositoryQueries.IsRepoValid(current))
 					return current;
 
 				var parentDir = PathNormalization.GetParentDir(current);
@@ -88,23 +89,11 @@ internal sealed partial class LibGit2Service // : IVersionControl
 	}
 
 	public string GetOriginRepositoryName(string? path)
-	{
-		if (string.IsNullOrWhiteSpace(path) || !IsRepoValid(path))
-			return string.Empty;
-
-		using var repository = new Repository(path);
-		var repositoryUrl = repository.Network.Remotes.FirstOrDefault()?.Url;
-
-		if (string.IsNullOrEmpty(repositoryUrl))
-			return string.Empty;
-
-		var repositoryName = repositoryUrl.Split('/').Last();
-		return repositoryName[..repositoryName.LastIndexOf(".git")];
-	}
+		=> GitRepositoryQueries.GetOriginRepositoryName(path);
 
 	public async Task<BranchItem[]> GetBranchNames(string? path)
 	{
-		if (string.IsNullOrWhiteSpace(path) || !IsRepoValid(path))
+		if (string.IsNullOrWhiteSpace(path) || !GitRepositoryQueries.IsRepoValid(path))
 			return [];
 
 		var (result, returnValue) = await DoGitOperationAsync<(GitOperationResult, BranchItem[])>(() =>
@@ -113,15 +102,7 @@ internal sealed partial class LibGit2Service // : IVersionControl
 			var result = GitOperationResult.Success;
 			try
 			{
-				using var repository = new Repository(path);
-
-				branches = GetValidBranches(repository.Branches)
-					.OrderByDescending(b => b.Tip?.Committer.When)
-					.GroupBy(b => b.IsRemote)
-					.SelectMany(g => g.Take(MAX_NUMBER_OF_BRANCHES))
-					.OrderByDescending(b => b.IsCurrentRepositoryHead)
-					.Select(b => new BranchItem(b.FriendlyName, b.IsCurrentRepositoryHead, b.IsRemote, TryGetTrackingDetails(b)?.AheadBy ?? 0, TryGetTrackingDetails(b)?.BehindBy ?? 0))
-					.ToArray();
+				branches = GitRepositoryQueries.ReadBranches(path, MAX_NUMBER_OF_BRANCHES);
 			}
 			catch (Exception)
 			{
@@ -136,7 +117,7 @@ internal sealed partial class LibGit2Service // : IVersionControl
 
 	public async Task<BranchItem?> GetRepositoryHead(string? path)
 	{
-		if (string.IsNullOrWhiteSpace(path) || !IsRepoValid(path))
+		if (string.IsNullOrWhiteSpace(path) || !GitRepositoryQueries.IsRepoValid(path))
 			return null;
 
 		var (_, returnValue) = await DoGitOperationAsync<(GitOperationResult, BranchItem?)>(() =>
@@ -144,19 +125,7 @@ internal sealed partial class LibGit2Service // : IVersionControl
 			BranchItem? head = null;
 			try
 			{
-				using var repository = new Repository(path);
-				var branch = repository.Head;
-				if (branch?.Tip is not null)
-				{
-					var trackingDetails = TryGetTrackingDetails(branch);
-					head = new BranchItem(
-						branch.FriendlyName,
-						true,
-						branch.IsRemote,
-						trackingDetails?.AheadBy ?? 0,
-						trackingDetails?.BehindBy ?? 0
-					);
-				}
+				head = GitRepositoryQueries.ReadHead(path);
 			}
 			catch
 			{
@@ -174,27 +143,14 @@ internal sealed partial class LibGit2Service // : IVersionControl
 		if (string.IsNullOrWhiteSpace(path))
 			return Task.FromResult<string?>(null);
 
-		return Task.Run(() =>
-		{
-			try
-			{
-				using var repository = new Repository(path);
-				var branch = repository.Head;
-				return branch?.Tip is null ? null : branch.FriendlyName;
-			}
-			// The repository may have been removed or corrupted after discovery returned its path
-			catch (LibGit2SharpException)
-			{
-				return null;
-			}
-		});
+		return Task.Run(() => GitRepositoryQueries.ReadHeadName(path));
 	}
 
 	public async Task<bool> Checkout(string? repositoryPath, string? branch)
 	{
 		SentrySdk.Metrics.EmitCounter("Triggered git checkout", 1);
 
-		if (string.IsNullOrWhiteSpace(repositoryPath) || !IsRepoValid(repositoryPath))
+		if (string.IsNullOrWhiteSpace(repositoryPath) || !GitRepositoryQueries.IsRepoValid(repositoryPath))
 			return false;
 
 		using var repository = new Repository(repositoryPath);
@@ -341,7 +297,7 @@ internal sealed partial class LibGit2Service // : IVersionControl
 			string.IsNullOrWhiteSpace(activeBranch) ||
 			string.IsNullOrWhiteSpace(branchToDelete) ||
 			activeBranch.Equals(branchToDelete, StringComparison.OrdinalIgnoreCase) ||
-			!IsRepoValid(repositoryPath))
+			!GitRepositoryQueries.IsRepoValid(repositoryPath))
 		{
 			return;
 		}
@@ -373,16 +329,14 @@ internal sealed partial class LibGit2Service // : IVersionControl
 
 	public bool ValidateBranchNameForRepository(string branchName, string repositoryPath)
 	{
-		if (string.IsNullOrEmpty(branchName) || !IsRepoValid(repositoryPath))
+		if (string.IsNullOrEmpty(branchName) || !GitRepositoryQueries.IsRepoValid(repositoryPath))
 			return false;
 
 		var nameValidator = RegexHelpers.GitBranchName();
 		if (!nameValidator.IsMatch(branchName))
 			return false;
 
-		using var repository = new Repository(repositoryPath);
-		return !repository.Branches.Any(branch =>
-			branch.FriendlyName.Equals(branchName, StringComparison.OrdinalIgnoreCase));
+		return !GitRepositoryQueries.BranchExists(repositoryPath, branchName);
 	}
 
 	public async Task FetchOriginAsync(string? repositoryPath, bool reportProgress, CancellationToken cancellationToken)
@@ -495,40 +449,6 @@ internal sealed partial class LibGit2Service // : IVersionControl
 						GitFetchCompleted?.Invoke(this, EventArgs.Empty);
 				});
 			}
-		}
-	}
-
-	private static bool IsRepoValid(string path)
-	{
-		return SafetyExtensions.IgnoreExceptions(() => Repository.IsValid(path));
-	}
-
-	private static IEnumerable<Branch> GetValidBranches(BranchCollection branches)
-	{
-		foreach (var branch in branches)
-		{
-			try
-			{
-				_ = branch.IsCurrentRepositoryHead;
-			}
-			catch (LibGit2SharpException)
-			{
-				continue;
-			}
-
-			yield return branch;
-		}
-	}
-
-	private static BranchTrackingDetails? TryGetTrackingDetails(Branch branch)
-	{
-		try
-		{
-			return branch.TrackingDetails;
-		}
-		catch (LibGit2SharpException)
-		{
-			return null;
 		}
 	}
 

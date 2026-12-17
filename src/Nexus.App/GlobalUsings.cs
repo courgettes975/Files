@@ -63,7 +63,9 @@ global using global::Files.App.ViewModels.Dialogs;
 global using global::Files.App.ViewModels.Dialogs.AddItemDialog;
 global using global::Files.App.ViewModels.Dialogs.FileSystemDialog;
 global using global::Nexus.Automation.CommandLine;
+global using global::Nexus.Git;
 global using global::Nexus.Preview.PopupProviders;
+global using global::Nexus.Search.Tags;
 
 // Files.Storage
 
