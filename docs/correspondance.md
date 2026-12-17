@@ -88,3 +88,22 @@ Fonctions neuves, Files n'a rien d'equivalent.
 - Nom affiche : "NEXUS - Dev" dans Package.appxmanifest.
 - Inchange en phase 1 : identite de paquet (FilesDev, utilisee par Constants.Distributions et la recherche IA), projets Files.* et chaine "Files" des 49 fichiers de langue. A renommer en phase 2.
 - Depot GitHub : a renommer en NEXUS (Settings du depot).
+
+## 7. Feuille de route des fonctions (17/12/2026)
+
+Validees par Richard. A coder apres la phase 2 (extraction des modules).
+
+| # | Fonction | Module(s) | Base existante dans Files |
+|---|---|---|---|
+| 1 | Recherche instantanee (index local, recherche dans le contenu) | Nexus.Search | Recherche Windows Search (Utils/Storage/Search) |
+| 2 | Renommage en masse (motifs, numerotation, dates EXIF, apercu) | Nexus.Operations, UI | Renommage simple |
+| 3 | Doublons et analyse d'espace (carte des gros dossiers) | Nexus.Operations, Nexus.Preview | SizeProvider (taille des dossiers) |
+| 4 | Dossiers partages LAN avec synchronisation | Nexus.Network, Nexus.Security | Aucune (s'appuie sur decouverte/transfert LAN) |
+| 5 | Presse-papiers reseau entre postes NEXUS | Nexus.Network, Nexus.Security | Aucune |
+| 6 | Automatisations (regles sur dossiers surveilles) | Nexus.Automation | Surveillance de dossiers (watchers) |
+| 7 | Coffre chiffre protege par mot de passe | Nexus.Security | Aucune |
+| 8 | Historique et corbeille avancee (annuler toute operation, versions) | Nexus.Operations | Utils/Storage/History (annuler/retablir) |
+| 9 | Terminal integre dans le dossier courant | Nexus.Automation, UI | Action "Ouvrir dans le terminal" (externe) |
+| 10 | Connexions distantes FTP, SFTP, WebDAV | Nexus.Network, Nexus.Cloud | FTP via FluentFTP |
+
+Ordre propose : 10, 1, 2, 8, 3, 6, 9, puis les fonctions reseau 4 et 5 (apres transfert/chat LAN), et 7.
