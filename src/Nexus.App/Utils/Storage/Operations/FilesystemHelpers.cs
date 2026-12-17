@@ -153,12 +153,18 @@ namespace Files.App.Utils.Storage
 			var sw = new Stopwatch();
 			sw.Start();
 
+			var historyService = Ioc.Default.GetService<Files.App.Services.History.OperationHistoryService>();
+			if (permanently && historyService is not null)
+				await historyService.KeepBeforeDeleteAsync(source);
+
 			IStorageHistory? history = await filesystemOperations.DeleteItemsAsync((IList<IStorageItemWithPath>)source, banner.ProgressEventSource, permanently, token);
 			banner.Progress.ReportStatus(FileSystemStatusCode.Success);
 			await Task.Yield();
 
 			if (!permanently && registerHistory && history is not null)
 				App.HistoryWrapper.AddHistory(history);
+			else if (permanently && registerHistory && !token.IsCancellationRequested)
+				historyService?.RecordPermanentDelete(source);
 
 			// Execute removal tasks concurrently in background
 			var sourcePaths = source.Select(x => x.Path);

@@ -23,10 +23,19 @@ namespace Files.App.Utils.Storage
 					return ReturnResult.InProgress;
 				}
 				bool keepHistory = false;
+				var history = App.HistoryWrapper.GetCurrentHistory();
+				var journal = Ioc.Default.GetService<Files.App.Services.History.OperationHistoryService>();
 				try
 				{
-					ReturnResult result = await operations.Undo(App.HistoryWrapper.GetCurrentHistory());
+					// Already undone from the NEXUS history window.
+					if (journal?.IsUndone(history) == true)
+						return ReturnResult.Success;
+
+					ReturnResult result = await operations.Undo(history);
 					keepHistory = result is ReturnResult.Cancelled;
+					if (!keepHistory)
+						journal?.SetUndone(history, true);
+
 					return result;
 				}
 				finally
@@ -54,7 +63,12 @@ namespace Files.App.Utils.Storage
 				try
 				{
 					App.HistoryWrapper.IncreaseIndex();
-					return await operations.Redo(App.HistoryWrapper.GetCurrentHistory());
+					var history = App.HistoryWrapper.GetCurrentHistory();
+					var result = await operations.Redo(history);
+					if (result is ReturnResult.Success or ReturnResult.InProgress)
+						Ioc.Default.GetService<Files.App.Services.History.OperationHistoryService>()?.SetUndone(history, false);
+
+					return result;
 				}
 				finally
 				{

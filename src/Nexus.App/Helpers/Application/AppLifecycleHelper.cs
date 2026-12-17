@@ -123,6 +123,9 @@ namespace Files.App.Helpers
 
 				// Starts the LAN chat and transfers only if the user turned them on
 				await SafetyExtensions.IgnoreExceptions(Ioc.Default.GetRequiredService<Files.App.Services.Network.LanNetworkService>().StartIfEnabledAsync, App.Logger);
+
+				// Loads the operation journal in the background.
+				_ = Ioc.Default.GetRequiredService<Files.App.Services.History.OperationHistoryService>();
 			});
 
 			_ = Task.Run(async () =>
@@ -363,6 +366,7 @@ namespace Files.App.Helpers
 					.AddSingleton</*IVersionControlService,*/ LibGit2Service>()
 					.AddSingleton<Files.App.Services.Network.LanNetworkService>()
 					.AddSingleton<Files.App.Services.Remote.RemoteConnectionsService>()
+					.AddSingleton<Files.App.Services.History.OperationHistoryService>()
 					// ViewModels
 					.AddSingleton<MainPageViewModel>()
 					.AddSingleton<InfoPaneViewModel>()

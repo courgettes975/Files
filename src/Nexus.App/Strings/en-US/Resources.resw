@@ -5368,4 +5368,148 @@
   <data name="BulkRenameExists" xml:space="preserve">
     <value>An item with this name already exists</value>
   </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="OpenHistoryDescription" xml:space="preserve">
+    <value>Show every file operation done in NEXUS, undo any of them, and manage file versions</value>
+  </data>
+  <data name="SaveFileVersion" xml:space="preserve">
+    <value>Save a version</value>
+  </data>
+  <data name="SaveFileVersionDescription" xml:space="preserve">
+    <value>Keep a copy of the selected files as they are now, to restore them later</value>
+  </data>
+  <data name="HistoryOperations" xml:space="preserve">
+    <value>Operations</value>
+  </data>
+  <data name="HistoryVersions" xml:space="preserve">
+    <value>Versions</value>
+  </data>
+  <data name="HistorySearch" xml:space="preserve">
+    <value>Search a name or a folder</value>
+  </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>Clear the history</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>The list of operations will be erased. Files are not changed.</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>No operation yet.</value>
+  </data>
+  <data name="HistoryFilterAll" xml:space="preserve">
+    <value>All operations</value>
+  </data>
+  <data name="HistoryFilterCopyMove" xml:space="preserve">
+    <value>Copies and moves</value>
+  </data>
+  <data name="HistoryFilterRename" xml:space="preserve">
+    <value>Renames</value>
+  </data>
+  <data name="HistoryFilterDelete" xml:space="preserve">
+    <value>Deletions</value>
+  </data>
+  <data name="HistoryFilterCreate" xml:space="preserve">
+    <value>Creations</value>
+  </data>
+  <data name="HistoryKindCreate" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="HistoryKindCreateLink" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="HistoryKindRename" xml:space="preserve">
+    <value>Renamed</value>
+  </data>
+  <data name="HistoryKindCopy" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="HistoryKindMove" xml:space="preserve">
+    <value>Moved</value>
+  </data>
+  <data name="HistoryKindExtract" xml:space="preserve">
+    <value>Extracted</value>
+  </data>
+  <data name="HistoryKindRecycle" xml:space="preserve">
+    <value>Recycle bin</value>
+  </data>
+  <data name="HistoryKindRestore" xml:space="preserve">
+    <value>Restored</value>
+  </data>
+  <data name="HistoryKindDelete" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="HistoryAndOthers" xml:space="preserve">
+    <value>{0} and {1} others</value>
+  </data>
+  <data name="HistoryOpenLocation" xml:space="preserve">
+    <value>Open the folder</value>
+  </data>
+  <data name="HistoryUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="HistoryUndoDone" xml:space="preserve">
+    <value>Undone: {0}</value>
+  </data>
+  <data name="HistoryUndoFailed" xml:space="preserve">
+    <value>This operation could not be undone.</value>
+  </data>
+  <data name="HistoryStatusUndone" xml:space="preserve">
+    <value>Already undone</value>
+  </data>
+  <data name="HistoryStatusPermanent" xml:space="preserve">
+    <value>Cannot be undone. A kept copy may be in Versions.</value>
+  </data>
+  <data name="HistoryStatusNoUndo" xml:space="preserve">
+    <value>Cannot be undone</value>
+  </data>
+  <data name="HistoryStatusMissing" xml:space="preserve">
+    <value>The items are no longer there</value>
+  </data>
+  <data name="HistoryStatusTaken" xml:space="preserve">
+    <value>The original name is used by another item</value>
+  </data>
+  <data name="HistoryVersionsHelp" xml:space="preserve">
+    <value>Versions are copies of files kept by NEXUS: right-click a file and choose Save a version. They are kept 90 days, 20 per file, 2 GB in all.</value>
+  </data>
+  <data name="HistoryKeepDeleted" xml:space="preserve">
+    <value>Keep a copy of files deleted for good (up to 50 MB each)</value>
+  </data>
+  <data name="HistoryNoVersions" xml:space="preserve">
+    <value>No version kept yet.</value>
+  </data>
+  <data name="HistoryFileDeleted" xml:space="preserve">
+    <value>The file no longer exists</value>
+  </data>
+  <data name="HistoryVersionCount" xml:space="preserve">
+    <value>{0} versions, last on {1}</value>
+  </data>
+  <data name="HistoryVersionDetails" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="HistoryReasonManual" xml:space="preserve">
+    <value>saved by hand</value>
+  </data>
+  <data name="HistoryReasonDelete" xml:space="preserve">
+    <value>before deletion</value>
+  </data>
+  <data name="HistoryReasonRestore" xml:space="preserve">
+    <value>before a restore</value>
+  </data>
+  <data name="HistoryOpenVersion" xml:space="preserve">
+    <value>Open a copy of this version</value>
+  </data>
+  <data name="HistoryRestore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="HistoryDeleteVersion" xml:space="preserve">
+    <value>Delete this version</value>
+  </data>
+  <data name="HistoryVersionRestored" xml:space="preserve">
+    <value>{0} restored. The previous content was kept as a version.</value>
+  </data>
+  <data name="HistoryVersionFailed" xml:space="preserve">
+    <value>Failed: {0}</value>
+  </data>
 </root>

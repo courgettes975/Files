@@ -182,3 +182,19 @@ Fonction 2 de la feuille de route.
 - Apercu en direct avec les conflits (nom invalide, doublon, element deja present). Le renommage se fait en deux temps par noms temporaires, avec retour arriere en cas d'echec, et il peut etre annule.
 - App : fenetre "Renommage avance" (`Views/BulkRename`), commande `OpenBulkRename` (Ctrl+Maj+F2 et clic droit). Le renommage simple (F2) et l'ancienne boite de dialogue restent inchanges.
 - Tests : `tests/UnitTests/Nexus.Operations.Tests` (12 tests).
+
+## 14. Historique avance et versions (17/12/2026)
+
+Fonction 8 de la feuille de route.
+
+| Element | Role |
+|---|---|
+| Nexus.Operations/History/OperationJournal | Journal de toutes les operations faites dans NEXUS (creation, renommage, copie, deplacement, corbeille, restauration, suppression definitive), une ligne JSON par operation dans LocalFolder\History\journal.jsonl ; 2000 operations et 180 jours au plus |
+| JournalUndo | Dit si une operation peut encore etre annulee en regardant le disque (elements disparus, nom d'origine pris, deja annulee) |
+| VersionStore | Copies de fichiers dans LocalFolder\Versions ; 20 par fichier, 90 jours, 2 Go au total ; une restauration garde d'abord le contenu actuel |
+
+Dans l'app : fenetre "Historique" (Ctrl+Maj+H, ou clic droit dans un dossier) avec deux onglets. Operations : recherche, filtre, annuler n'importe quelle operation (pas seulement la derniere), ouvrir le dossier. Versions : restaurer, ouvrir une copie, supprimer. Clic droit sur des fichiers : "Enregistrer une version". Option (desactivee par defaut) pour garder une copie des fichiers supprimes definitivement, 50 Mo maximum chacun.
+
+Le journal est alimente depuis StorageHistoryWrapper.AddHistory (meme source que Ctrl+Z) ; Ctrl+Z et Ctrl+Y mettent a jour l'etat "annulee".
+
+Tests : 7 tests de plus dans tests/UnitTests/Nexus.Operations.Tests.
