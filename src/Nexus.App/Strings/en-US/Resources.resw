@@ -5590,4 +5590,109 @@
   <data name="DiskSpaceNoTab" xml:space="preserve">
     <value>Open a folder tab in NEXUS first.</value>
   </data>
+  <data name="AutomationTitle" xml:space="preserve">
+    <value>Automations</value>
+  </data>
+  <data name="OpenAutomationDescription" xml:space="preserve">
+    <value>Rules that sort, move, copy, rename or clean files that arrive in a folder</value>
+  </data>
+  <data name="AutomationNew" xml:space="preserve">
+    <value>New rule</value>
+  </data>
+  <data name="AutomationActivity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="AutomationName" xml:space="preserve">
+    <value>Name of the rule</value>
+  </data>
+  <data name="AutomationEnabled" xml:space="preserve">
+    <value>Rule on</value>
+  </data>
+  <data name="AutomationWhen" xml:space="preserve">
+    <value>When a file arrives</value>
+  </data>
+  <data name="AutomationFolder" xml:space="preserve">
+    <value>In the folder</value>
+  </data>
+  <data name="AutomationSubfolders" xml:space="preserve">
+    <value>Also in its sub-folders</value>
+  </data>
+  <data name="AutomationPatterns" xml:space="preserve">
+    <value>Names (patterns separated by ;, empty for all files)</value>
+  </data>
+  <data name="AutomationMinSize" xml:space="preserve">
+    <value>At least (MB)</value>
+  </data>
+  <data name="AutomationOlderThan" xml:space="preserve">
+    <value>Not changed for (days)</value>
+  </data>
+  <data name="AutomationThen" xml:space="preserve">
+    <value>Then</value>
+  </data>
+  <data name="AutomationActionMove" xml:space="preserve">
+    <value>Move to a folder</value>
+  </data>
+  <data name="AutomationActionCopy" xml:space="preserve">
+    <value>Copy to a folder</value>
+  </data>
+  <data name="AutomationActionRename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="AutomationActionSortByDate" xml:space="preserve">
+    <value>Sort into folders by date</value>
+  </data>
+  <data name="AutomationActionSortByType" xml:space="preserve">
+    <value>Sort into folders by type</value>
+  </data>
+  <data name="AutomationActionRecycle" xml:space="preserve">
+    <value>Send to the recycle bin</value>
+  </data>
+  <data name="AutomationDestination" xml:space="preserve">
+    <value>Destination folder</value>
+  </data>
+  <data name="AutomationDestinationHint" xml:space="preserve">
+    <value>Empty: the watched folder</value>
+  </data>
+  <data name="AutomationRenamePattern" xml:space="preserve">
+    <value>New name: {name}, {ext}, {date:yyyy-MM-dd}, {today:yyyy-MM-dd}</value>
+  </data>
+  <data name="AutomationDateFormat" xml:space="preserve">
+    <value>Sub-folders (yyyy\MM gives 2026\12)</value>
+  </data>
+  <data name="AutomationHelp" xml:space="preserve">
+    <value>Files are handled once they have stopped changing for 2 seconds. Files being downloaded, hidden files and Office lock files are ignored. An existing file is never replaced: the new one gets a name such as name (2).</value>
+  </data>
+  <data name="AutomationSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="AutomationRunNow" xml:space="preserve">
+    <value>Apply now to the files already there</value>
+  </data>
+  <data name="AutomationDelete" xml:space="preserve">
+    <value>Delete the rule</value>
+  </data>
+  <data name="AutomationSaved" xml:space="preserve">
+    <value>Rule saved.</value>
+  </data>
+  <data name="AutomationRunning" xml:space="preserve">
+    <value>Applying the rule...</value>
+  </data>
+  <data name="AutomationRunDone" xml:space="preserve">
+    <value>{0} files handled.</value>
+  </data>
+  <data name="AutomationFolderMissing" xml:space="preserve">
+    <value>Choose a watched folder that exists.</value>
+  </data>
+  <data name="AutomationDestinationMissing" xml:space="preserve">
+    <value>Choose a destination folder.</value>
+  </data>
+  <data name="AutomationLogDone" xml:space="preserve">
+    <value>{0}: {1} &gt; {2}</value>
+  </data>
+  <data name="AutomationLogRecycled" xml:space="preserve">
+    <value>{0}: {1} sent to the recycle bin</value>
+  </data>
+  <data name="AutomationLogFailed" xml:space="preserve">
+    <value>{0}: failed on {1} ({2})</value>
+  </data>
 </root>

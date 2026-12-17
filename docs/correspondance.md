@@ -212,3 +212,18 @@ Fonction 3 de la feuille de route.
 Dans l'app : fenetre "Espace disque" (clic droit dans un dossier) avec trois onglets : Dossiers (carte et liste, double-clic pour descendre, fil d'Ariane pour remonter), Plus gros fichiers, Doublons. Les doublons coches vont a la corbeille par les operations normales de l'app (confirmation, Ctrl+Z, historique) ; une copie de chaque groupe est toujours gardee.
 
 Tests : 4 tests de plus dans tests/UnitTests/Nexus.Operations.Tests.
+
+## 16. Automatisations (17/12/2026)
+
+Fonction 6 de la feuille de route.
+
+| Element | Role |
+|---|---|
+| Nexus.Automation/Rules/AutomationRule | Regle : dossier surveille (et sous-dossiers), modeles de noms, taille minimale, age minimal ; action : deplacer, copier, renommer, ranger par date, ranger par type, corbeille |
+| RuleMatcher | Conditions, dossier cible, nouveau nom ; ignore les fichiers en cours de telechargement, caches et verrous Office ; ne retraite jamais un fichier deja range ou renomme |
+| AutomationEngine | Un FileSystemWatcher par dossier ; un fichier est traite quand il ne change plus depuis 2 s et n'est plus verrouille ; "appliquer maintenant" pour les fichiers deja presents ; ne remplace jamais un fichier ("nom (2).ext") |
+| RuleStore | rules.json dans LocalFolder\Automation |
+
+Dans l'app : fenetre "Automatisations" (clic droit dans un dossier) : liste des regles, editeur, journal d'activite. Les regles tournent des le lancement de NEXUS. La corbeille passe par FileOperationsHelpers.
+
+Tests : tests/UnitTests/Nexus.Automation.Tests (6 tests, net10.0, tournent aussi sous Linux).
