@@ -380,6 +380,7 @@ namespace Files.App.Helpers
 					.AddSingleton<Files.App.Services.History.OperationHistoryService>()
 					.AddSingleton<Files.App.Services.Automation.AutomationService>()
 					.AddSingleton<Files.App.Services.Sync.FolderSyncService>()
+					.AddSingleton<Files.App.Services.Notes.FileNotesService>()
 					// ViewModels
 					.AddSingleton<MainPageViewModel>()
 					.AddSingleton<InfoPaneViewModel>()

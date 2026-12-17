@@ -6253,4 +6253,28 @@
   <data name="BackupRestoreCopy" xml:space="preserve">
     <value>Restaurer une copie</value>
   </data>
+  <data name="EditNote" xml:space="preserve">
+    <value>Note...</value>
+  </data>
+  <data name="EditNoteDescription" xml:space="preserve">
+    <value>Écrire une note sur ce fichier ou dossier</value>
+  </data>
+  <data name="EditNotePlaceholder" xml:space="preserve">
+    <value>Votre note. Elle reste avec l'élément s'il est renommé ou déplacé sur le même disque.</value>
+  </data>
+  <data name="TagsNotesTitle" xml:space="preserve">
+    <value>Étiquettes et notes</value>
+  </data>
+  <data name="TagsNotesDescription" xml:space="preserve">
+    <value>Lister les éléments avec une étiquette de couleur ou une note, filtrés par étiquettes et par texte</value>
+  </data>
+  <data name="TagsNotesSearch" xml:space="preserve">
+    <value>Rechercher dans les noms et les notes</value>
+  </data>
+  <data name="TagsNotesOnlyIn" xml:space="preserve">
+    <value>Seulement dans</value>
+  </data>
+  <data name="TagsNotesCount" xml:space="preserve">
+    <value>{0, plural, one {# élément} other {# éléments}}. Double-cliquez pour ouvrir son dossier.</value>
+  </data>
 </root>
