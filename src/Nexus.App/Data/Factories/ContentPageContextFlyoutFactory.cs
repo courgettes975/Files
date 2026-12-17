@@ -321,6 +321,22 @@ namespace Files.App.Data.Factories
 						},
 					]
 				},
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.CopyToOtherPane)
+				{
+					IsVisible = itemsSelected && Commands.CopyToOtherPane.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.MoveToOtherPane)
+				{
+					IsVisible = itemsSelected && Commands.MoveToOtherPane.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.SwapPanes)
+				{
+					IsVisible = !itemsSelected && Commands.SwapPanes.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.ComparePanes)
+				{
+					IsVisible = !itemsSelected && Commands.ComparePanes.IsExecutable,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenInOtherPane)
 				{
 					IsVisible = UserSettingsService.GeneralSettingsService.ShowOpenInNewPane && itemsSelected && areAllItemsFolders && !currentInstanceViewModel.IsPageTypeRecycleBin && Commands.OpenInOtherPane.IsExecutable

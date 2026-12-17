@@ -6391,4 +6391,28 @@
   <data name="DashboardBackupKind" xml:space="preserve">
     <value>Backup</value>
   </data>
+  <data name="CopyToOtherPane" xml:space="preserve">
+    <value>Copy to other pane</value>
+  </data>
+  <data name="CopyToOtherPaneDescription" xml:space="preserve">
+    <value>Copy the selected items to the folder of the other pane</value>
+  </data>
+  <data name="MoveToOtherPane" xml:space="preserve">
+    <value>Move to other pane</value>
+  </data>
+  <data name="MoveToOtherPaneDescription" xml:space="preserve">
+    <value>Move the selected items to the folder of the other pane</value>
+  </data>
+  <data name="SwapPanes" xml:space="preserve">
+    <value>Swap panes</value>
+  </data>
+  <data name="SwapPanesDescription" xml:space="preserve">
+    <value>Exchange the folders of the two panes</value>
+  </data>
+  <data name="ComparePanes" xml:space="preserve">
+    <value>Compare panes</value>
+  </data>
+  <data name="ComparePanesDescription" xml:space="preserve">
+    <value>Compare the folders of the two panes</value>
+  </data>
 </root>
