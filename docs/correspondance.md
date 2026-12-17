@@ -1,0 +1,109 @@
+# Correspondance Files -> NEXUS
+
+Source : files-community/Files (branche main, 17/12/2026), WinUI 3 / .NET, environ 1 200 fichiers C#.
+
+## 1. Projets actuels de Files
+
+| Projet Files | Role |
+|---|---|
+| src/Files.App | Application WinUI 3 (monolithe : vues, viewmodels, actions, services, utils) |
+| src/Files.App.Controls | Controles XAML (Omnibar, BreadcrumbBar, Sidebar, Toolbar, ThemedIcon...) |
+| src/Files.App.Server | Serveur WinRT hors process (cloud, shell, cache, tags, tray) |
+| src/Files.Storage | Interop Win32/COM/Shell (CsWin32), stockage |
+| src/Files.Shared | Helpers, extensions, modeles communs |
+| src/Files.SourceGenerators | Generateurs de code Roslyn |
+| src/Files.App.BackgroundTasks | Taches de fond UWP |
+| src/Files.App.Launcher / OpenDialog / SaveDialog | C++ natif (lanceur, remplacement des dialogues Windows) |
+| tests/Files.App.UITests | Tests UI |
+| tests/Files.InteractionTests | Tests d'interaction (WinAppDriver) |
+
+## 2. Table de correspondance proposee
+
+| Module NEXUS | Contenu repris de Files |
+|---|---|
+| Nexus.App | Files.App : App.xaml, MainWindow, Program, Package.appxmanifest, Assets + BackgroundTasks + Launcher |
+| Nexus.Core | Files.Shared + Files.SourceGenerators + Files.App/Data (contrats, modeles, enums) + Helpers generiques |
+| Nexus.UI | Files.App.Controls + Files.App/Views, UserControls, Dialogs, Styles, Converters, ViewModels |
+| Nexus.Navigation | Files.App/Actions/Navigation, Actions/Sidebar, Views/Shells, historique (Utils/Storage/History) |
+| Nexus.FileSystem | Files.Storage + Files.App/Utils/Storage (Enumerators, Items, Collection) + Services/Storage |
+| Nexus.Operations | Files.App/Utils/Storage/Operations + Actions/FileSystem + Utils/StatusCenter |
+| Nexus.Search | Files.App/Utils/Storage/Search |
+| Nexus.Preview | Files.App/Services/PreviewPopupProviders + panneau de previsualisation |
+| Nexus.Archives | StorageArchiveService, ArchiveEntryHelpers, 7z.dll (7z64, 7zArm64) |
+| Nexus.Cloud | Files.App/Utils/Cloud + Files.App.Server/Cloud |
+| Nexus.Network | StorageNetworkService (lecteurs reseau, FTP via FluentFTP) |
+| Nexus.Git | Files.App/Utils/Git + Services/Git + Actions/Git |
+| Nexus.Automation | Utils/CommandLine + Files.App.Server (Contracts, Services) + OpenDialog/SaveDialog |
+| Nexus.Plugins | Rien d'equivalent dans Files : module neuf |
+| Nexus.Security | StorageSecurityService + Utils/Signatures (signatures numeriques) |
+| Nexus.Settings | Files.App/Services/Settings + ViewModels/Settings + Views/Settings + Files.App.Server/Settings |
+| Nexus.Localization | Files.App/Strings (49 langues, .resw) + crowdin.yml |
+
+| Dossier NEXUS | Contenu |
+|---|---|
+| tests/UITests | tests/Files.App.UITests |
+| tests/IntegrationTests | tests/Files.InteractionTests |
+| tests/UnitTests, tests/PerformanceTests | Neufs (Files n'en a pas) |
+| resources/ | Files.App/Assets |
+| scripts/ | .github/scripts, builds |
+| installers/ | Packaging MSIX (Package.appxmanifest, .wapproj) |
+| docs/ | AGENTS.md, CONTRIBUTING, NOTICE |
+
+## 3. Points d'attention
+
+- Licence : Files n'est plus 100 % MIT. Environ 900 fichiers sont MIT et environ 290 fichiers (les plus recents) portent l'en-tete SPDX MPL-2.0. La MPL impose de garder ces fichiers sous MPL et leur source publique s'ils sont modifies et distribues. Il faut conserver LICENSE-MIT, LICENSE-MPL, NOTICE et les en-tetes.
+- Files.App est un monolithe tres couple (namespace global, injection de dependances centrale). Le decouper en 17 assemblies est un gros chantier : a faire par etapes.
+- Les projets C++ (Launcher, OpenDialog, SaveDialog) et le serveur WinRT doivent rester des projets separes.
+- Le build exige Windows + Visual Studio (WinUI 3, MSIX) : il se fait sur votre PC, pas dans le cloud.
+
+## 4. Plan recommande
+
+1. Fork renomme NEXUS, solution renommee Nexus.slnx, aucun code deplace.
+2. Renommer les projets existants selon la table (App, UI, Core, FileSystem...) et creer les projets vides pour les autres modules.
+3. Extraire module par module depuis Files.App, en verifiant le build a chaque etape (dans l'ordre : Localization, Settings, Git, Archives, Search, puis le reste).
+
+## 5. Ajouts demandes (17/12/2026)
+
+### Transfert de fichiers et chat sur le reseau local (Nexus.Network)
+
+Fonctions neuves, Files n'a rien d'equivalent.
+
+- Decouverte des postes : annonce UDP multicast/broadcast sur le LAN (nom du poste, utilisateur, port), liste des postes visibles dans la barre laterale.
+- Transfert : envoi par TCP (glisser-deposer sur un poste ou clic droit "Envoyer a"), acceptation/refus cote destinataire, barre de progression dans le StatusCenter existant, verification par hash SHA-256.
+- Chat : messages texte entre postes, historique local, notification Windows (toast) a la reception, meme si la fenetre est reduite (icone de la zone de notification, deja presente dans Files.App.Server/Tray).
+- Securite (Nexus.Security) : chiffrement TLS entre postes, appairage par code ou liste de postes approuves, regle du pare-feu Windows a ouvrir a l'installation.
+- Sous-modules proposes : Nexus.Network/Discovery, /Transfer, /Chat ; l'UI (panneau de chat, liste des postes) dans Nexus.UI.
+
+### Version installee et version portable
+
+- Files est aujourd'hui uniquement empaquete en MSIX (EnableMsixTooling) et 19 fichiers utilisent Package.Current (identite de paquet).
+- Installee : MSIX (actuel) ou installateur classique (Inno Setup / WiX) dans installers/.
+- Portable : build non empaquete (WindowsPackageType=None, WindowsAppSDKSelfContained=true) dans un .zip, reglages stockes a cote de l'exe (dossier Data) au lieu du profil Windows.
+- Travail a prevoir : remplacer les appels a Package.Current par un service qui marche dans les deux modes (version, chemins, notifications), et un mode de stockage des reglages au choix dans Nexus.Settings.
+- Limites du mode portable : pas d'integration "Explorateur par defaut", pas de remplacement des dialogues Ouvrir/Enregistrer, regle de pare-feu a accepter au premier lancement.
+
+## 6. Nom du produit : NEXUS (17/12/2026)
+
+- Modules et namespaces : Nexus.<Module> (src/Nexus.*).
+- Nom affiche : "NEXUS - Dev" dans Package.appxmanifest.
+- Inchange en phase 1 : identite de paquet (FilesDev, utilisee par Constants.Distributions et la recherche IA), projets Files.* et chaine "Files" des 49 fichiers de langue. A renommer en phase 2.
+- Depot GitHub : a renommer en NEXUS (Settings du depot).
+
+## 7. Feuille de route des fonctions (17/12/2026)
+
+Validees par Richard. A coder apres la phase 2 (extraction des modules).
+
+| # | Fonction | Module(s) | Base existante dans Files |
+|---|---|---|---|
+| 1 | Recherche instantanee (index local, recherche dans le contenu) | Nexus.Search | Recherche Windows Search (Utils/Storage/Search) |
+| 2 | Renommage en masse (motifs, numerotation, dates EXIF, apercu) | Nexus.Operations, UI | Renommage simple |
+| 3 | Doublons et analyse d'espace (carte des gros dossiers) | Nexus.Operations, Nexus.Preview | SizeProvider (taille des dossiers) |
+| 4 | Dossiers partages LAN avec synchronisation | Nexus.Network, Nexus.Security | Aucune (s'appuie sur decouverte/transfert LAN) |
+| 5 | Presse-papiers reseau entre postes NEXUS | Nexus.Network, Nexus.Security | Aucune |
+| 6 | Automatisations (regles sur dossiers surveilles) | Nexus.Automation | Surveillance de dossiers (watchers) |
+| 7 | Coffre chiffre protege par mot de passe | Nexus.Security | Aucune |
+| 8 | Historique et corbeille avancee (annuler toute operation, versions) | Nexus.Operations | Utils/Storage/History (annuler/retablir) |
+| 9 | Terminal integre dans le dossier courant | Nexus.Automation, UI | Action "Ouvrir dans le terminal" (externe) |
+| 10 | Connexions distantes FTP, SFTP, WebDAV | Nexus.Network, Nexus.Cloud | FTP via FluentFTP |
+
+Ordre propose : 10, 1, 2, 8, 3, 6, 9, puis les fonctions reseau 4 et 5 (apres transfert/chat LAN), et 7.
