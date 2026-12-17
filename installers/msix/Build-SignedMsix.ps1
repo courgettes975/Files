@@ -66,7 +66,8 @@ finally
     Move-Item $backup $manifest -Force
 }
 
-$packages = Get-ChildItem $OutputDir -Recurse -Include *.msix
+# Only the app package: the Windows App SDK packages under Dependencies are already signed by Microsoft.
+$packages = Get-ChildItem $OutputDir -Recurse -Filter *.msix | Where-Object { $_.FullName -notmatch '\\Dependencies\\' }
 if (-not $packages) { throw "No .msix produced in $OutputDir." }
 
 foreach ($package in $packages)
