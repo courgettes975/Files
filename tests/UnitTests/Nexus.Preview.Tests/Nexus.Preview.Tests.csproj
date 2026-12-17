@@ -1,0 +1,25 @@
+<!--  Copyright (c) NEXUS. Licensed under the MIT License.  -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>$(TargetFrameworkVersion)</TargetFramework>
+        <RootNamespace>Nexus.Preview.Tests</RootNamespace>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <IsPackable>false</IsPackable>
+        <Configurations>Debug;Release</Configurations>
+        <Platforms>x86;x64;arm64</Platforms>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MSTest.TestAdapter" />
+        <PackageReference Include="MSTest.TestFramework" />
+    </ItemGroup>
+
+    <!-- Nexus.Preview targets Windows; its CAD readers are plain .NET, so they are compiled here to run on any OS. -->
+    <ItemGroup>
+        <Compile Include="..\..\..\src\Nexus.Preview\Cad\*.cs" Link="Cad\%(Filename)%(Extension)" />
+    </ItemGroup>
+
+</Project>

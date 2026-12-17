@@ -425,3 +425,19 @@ Fonction 8 de la feuille de route 2. Files a deja deux volets (Ctrl+Maj+V ou Ctr
 | Comparer les volets | - | Ouvre la comparaison de dossiers (section 23) sur les deux volets |
 
 Aussi dans le clic droit quand deux volets sont ouverts. F5 reste "Actualiser" comme dans Files.
+
+## 31. Visionneuse etendue (17/12/2026)
+
+Fonction 3 de la feuille de route 2, dans le volet d'apercu (Alt+P).
+
+| Format | Apercu |
+|---|---|
+| STL, OBJ, PLY, glTF, GLB, 3MF | Modele 3D interactif (rotation, zoom, dimensions et nombre de triangles) : three.js 0.187 dans WebView2, Assets/Viewer3D (viewer.js = viewer.src.js regroupe par esbuild, licence MIT dans three-LICENSE.txt) |
+| IFC (2x3, 4) | Resume lu sans geometrie : schema, projet, site, batiment, logiciel, auteur, niveaux avec altitude, nombre d'elements par type (IfcWall, IfcDoor...) ; Nexus.Preview/Cad/IfcSummary |
+| DWG | Version AutoCAD et vignette integree au fichier (PNG ou BMP) ; si DWG TrueView est installe, son gestionnaire d'apercu est utilise ; Nexus.Preview/Cad/DwgInfo |
+| PDF | Pages rendues par Windows.Data.Pdf quand aucun gestionnaire d'apercu PDF (Edge, Acrobat) n'est installe |
+| Video, audio | Lecteur deja present dans Files (MediaPreview) |
+
+Tests : tests/UnitTests/Nexus.Preview.Tests/CadTests.cs (2 tests ; le projet compile les sources de Nexus.Preview/Cad, Linux OK).
+
+Pour regenerer viewer.js : npm i three@0.187.0 esbuild, puis esbuild viewer.src.js --bundle --minify --format=iife --target=es2020 --outfile=viewer.js.
