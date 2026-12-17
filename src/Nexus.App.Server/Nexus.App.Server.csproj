@@ -21,6 +21,8 @@
         <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
         <RuntimeIdentifier>win-$(Platform)</RuntimeIdentifier>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <!--  Shell extensions load in this process; many (e.g. .NET Framework ones) are not CET compatible  -->
+        <CETCompat>false</CETCompat>
         <CsWinRTComponent>true</CsWinRTComponent>
         <CsWinRTWindowsMetadata>$(TargetWindowsVersion)</CsWinRTWindowsMetadata>
         <ApplicationManifest>app.manifest</ApplicationManifest>

@@ -23,6 +23,12 @@ namespace Files.App.Services.Settings
 			set => Set(value);
 		}
 
+		public bool ShowDefaultExplorerPrompt
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
 		public bool ShowDataStreamsAreHiddenPrompt
 		{
 			get => Get(true);

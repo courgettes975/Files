@@ -5,6 +5,7 @@ using CommunityToolkit.WinUI;
 using Files.App.Actions;
 using Files.App.Controls;
 using Files.App.Utils.Serialization.Implementation;
+using Files.App.ViewModels.Settings;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Input;
@@ -113,6 +114,31 @@ namespace Files.App.Views
 
 			if (result == ContentDialogResult.Secondary)
 				UserSettingsService.ApplicationSettingsService.ShowRunningAsAdminPrompt = false;
+		}
+
+		// Asked once, on the first launch after installation
+		private async Task DefaultExplorerPromptAsync()
+		{
+			UserSettingsService.ApplicationSettingsService.ShowDefaultExplorerPrompt = false;
+
+			var advanced = new AdvancedViewModel();
+			if (advanced.IsSetAsDefaultFileManager)
+				return;
+
+			var prompt = new ContentDialog
+			{
+				Title = Strings.DefaultExplorerPromptTitle.ToLocalized(),
+				Content = Strings.DefaultExplorerPromptContent.ToLocalized(),
+				PrimaryButtonText = Strings.Yes.ToLocalized(),
+				SecondaryButtonText = Strings.No.ToLocalized(),
+				DefaultButton = ContentDialogButton.Primary
+			};
+
+			if (await SetContentDialogRoot(prompt).TryShowAsync() != ContentDialogResult.Primary)
+				return;
+
+			advanced.IsSetAsDefaultFileManager = true;
+			await ((AsyncRelayCommand)advanced.SetAsDefaultExplorerCommand).ExecuteAsync(null);
 		}
 
 		// The settings are checked again once the file has stopped changing and the app has loaded it
@@ -525,6 +551,11 @@ namespace Files.App.Views
 			)
 			{
 				DispatcherQueue.TryEnqueue(async () => await AppRunningAsAdminPromptAsync());
+			}
+			else if (AppLifecycleHelper.AppEnvironment is not AppEnvironment.Dev &&
+				UserSettingsService.ApplicationSettingsService.ShowDefaultExplorerPrompt)
+			{
+				DispatcherQueue.TryEnqueue(async () => await SafetyExtensions.IgnoreExceptions(DefaultExplorerPromptAsync, App.Logger));
 			}
 		}
 

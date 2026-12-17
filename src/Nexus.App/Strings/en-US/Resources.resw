@@ -6007,4 +6007,10 @@
   <data name="AddToVaultDescription" xml:space="preserve">
     <value>Encrypt the selected items into the vault</value>
   </data>
+  <data name="DefaultExplorerPromptTitle" xml:space="preserve">
+    <value>Set NEXUS as the default file manager?</value>
+  </data>
+  <data name="DefaultExplorerPromptContent" xml:space="preserve">
+    <value>Folders opened from Windows (desktop, shortcuts, Win+E) will open in NEXUS. Windows will ask for administrator permission. You can change this later in Settings &gt; Advanced.</value>
+  </data>
 </root>

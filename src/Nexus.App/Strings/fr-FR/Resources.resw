@@ -6001,4 +6001,10 @@
   <data name="AddToVaultDescription" xml:space="preserve">
     <value>Chiffrer les éléments sélectionnés dans le coffre</value>
   </data>
+  <data name="DefaultExplorerPromptTitle" xml:space="preserve">
+    <value>Définir NEXUS comme explorateur par défaut ?</value>
+  </data>
+  <data name="DefaultExplorerPromptContent" xml:space="preserve">
+    <value>Les dossiers ouverts depuis Windows (bureau, raccourcis, Win+E) s'ouvriront dans NEXUS. Windows demandera l'autorisation administrateur. Vous pourrez changer ce choix dans Paramètres &gt; Avancé.</value>
+  </data>
 </root>
