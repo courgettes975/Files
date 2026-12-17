@@ -9,3 +9,4 @@ global using global::System.Threading.Tasks;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using Nexus.Operations.History;
 global using Nexus.Operations.Rename;
+global using Nexus.Operations.Space;

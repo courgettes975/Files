@@ -212,3 +212,17 @@ Dans l'app : fenetre "Historique" (Ctrl+Maj+H, ou clic droit dans un dossier) av
 Le journal est alimente depuis StorageHistoryWrapper.AddHistory (meme source que Ctrl+Z) ; Ctrl+Z et Ctrl+Y mettent a jour l'etat "annulee".
 
 Tests : 7 tests de plus dans tests/UnitTests/Nexus.Operations.Tests.
+
+## 15. Espace disque et doublons (17/12/2026)
+
+Fonction 3 de la feuille de route.
+
+| Element | Role |
+|---|---|
+| Nexus.Operations/Space/SpaceScanner | Mesure la taille de chaque dossier et fichier sous un dossier, sans suivre les liens ni les jonctions ; liste des plus gros fichiers |
+| Treemap | Carte des dossiers (treemap "squarified") : rectangles proportionnels aux tailles |
+| DuplicateFinder | Doublons par contenu : meme taille, puis meme debut et fin (2 x 64 Ko), puis meme SHA-256 ; choix des copies a enlever (garder la plus recente ou la plus ancienne) |
+
+Dans l'app : fenetre "Espace disque" (clic droit dans un dossier) avec trois onglets : Dossiers (carte et liste, double-clic pour descendre, fil d'Ariane pour remonter), Plus gros fichiers, Doublons. Les doublons coches vont a la corbeille par les operations normales de l'app (confirmation, Ctrl+Z, historique) ; une copie de chaque groupe est toujours gardee.
+
+Tests : 4 tests de plus dans tests/UnitTests/Nexus.Operations.Tests.
