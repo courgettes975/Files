@@ -177,8 +177,10 @@
         <ProjectReference Include="..\Nexus.FileSystem\Nexus.FileSystem.csproj" />
         <ProjectReference Include="..\Nexus.Core\Nexus.Core.csproj" />
         <ProjectReference Include="..\Nexus.Automation\Nexus.Automation.csproj" />
+        <ProjectReference Include="..\Nexus.Git\Nexus.Git.csproj" />
         <ProjectReference Include="..\Nexus.Operations\Nexus.Operations.csproj" />
         <ProjectReference Include="..\Nexus.Preview\Nexus.Preview.csproj" />
+        <ProjectReference Include="..\Nexus.Search\Nexus.Search.csproj" />
         <ProjectReference Include="..\Nexus.SourceGenerators\Nexus.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     </ItemGroup>
 

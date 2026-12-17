@@ -1,0 +1,9 @@
+// Copyright (c) NEXUS
+// Licensed under the MIT License.
+
+global using global::System;
+global using global::System.Collections.Generic;
+global using global::System.Diagnostics;
+global using global::System.Linq;
+global using global::System.Threading;
+global using global::System.Threading.Tasks;
