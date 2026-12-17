@@ -332,6 +332,24 @@ namespace Files.App.ViewModels.UserControls
 				return new MediaPreview(model);
 			}
 
+			var isLocalFile = !item.IsFtpItem && contentPageContext.PageType != ContentPageTypes.ZipFolder;
+			if (isLocalFile && Model3DPreviewViewModel.IsModelFile(ext))
+			{
+				var model = new Model3DPreviewViewModel(item);
+				await model.LoadAsync();
+
+				return new Model3DPreview(model);
+			}
+
+			// IFC: NEXUS summary first; DWG: an installed viewer (DWG TrueView) wins below.
+			if (isLocalFile && ext == ".ifc")
+			{
+				var model = new CadPreviewViewModel(item);
+				await model.LoadAsync();
+
+				return new CadPreview(model);
+			}
+
 			if (FileExtensionHelpers.IsMarkdownFile(ext))
 			{
 				var model = new MarkdownPreviewViewModel(item);
@@ -391,6 +409,23 @@ namespace Files.App.ViewModels.UserControls
 
 					return new ShellPreview(model);
 				}
+			}
+
+			if (isLocalFile && ext == ".dwg")
+			{
+				var model = new CadPreviewViewModel(item);
+				await model.LoadAsync();
+
+				return new CadPreview(model);
+			}
+
+			// Without a PDF preview handler (Edge, Acrobat), pages are rendered by Windows.Data.Pdf.
+			if (FileExtensionHelpers.IsPdfFile(ext))
+			{
+				var model = new PDFPreviewViewModel(item);
+				await model.LoadAsync();
+
+				return new PDFPreview(model);
 			}
 
 			if (FileExtensionHelpers.IsRichTextFile(ext))

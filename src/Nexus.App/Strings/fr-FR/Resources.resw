@@ -6409,4 +6409,31 @@
   <data name="ComparePanesDescription" xml:space="preserve">
     <value>Comparer les dossiers des deux volets</value>
   </data>
+  <data name="CadDwgVersion" xml:space="preserve">
+    <value>Version AutoCAD</value>
+  </data>
+  <data name="CadSchema" xml:space="preserve">
+    <value>Schéma IFC</value>
+  </data>
+  <data name="CadProject" xml:space="preserve">
+    <value>Projet</value>
+  </data>
+  <data name="CadSite" xml:space="preserve">
+    <value>Site</value>
+  </data>
+  <data name="CadBuilding" xml:space="preserve">
+    <value>Bâtiment</value>
+  </data>
+  <data name="CadApplication" xml:space="preserve">
+    <value>Logiciel</value>
+  </data>
+  <data name="CadAuthor" xml:space="preserve">
+    <value>Auteur</value>
+  </data>
+  <data name="CadStoreys" xml:space="preserve">
+    <value>Niveaux</value>
+  </data>
+  <data name="CadEntities" xml:space="preserve">
+    <value>Entités IFC</value>
+  </data>
 </root>
