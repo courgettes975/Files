@@ -150,4 +150,6 @@ Code neuf dans src/Nexus.Network, sans dependance a l'application, teste par tes
 | Security/TlsConnectionSecurity, NodeCertificate | TLS mutuel avec un certificat auto-signe par poste (ECDSA P-256, garde par l'app) |
 | Security/PairingCode, ITrustStore | Appairage (choix de Richard) : le poste appele affiche un code a 6 chiffres, l'appelant le saisit. Code calcule a partir des deux certificats et de nonces avec engagement (protection contre l'interception). Postes appaires memorises par identifiant + empreinte du certificat ; chat et transfert refuses sinon |
 
-Reste a faire : integration dans l'app (liste des postes, envoi, panneau de chat, notifications Windows, regle de pare-feu).
+Integration dans l'app : service `LanNetworkService` (demarre au lancement si le reseau est active), fenetre "Reseau local" (postes, appairage, discussion, envoi avec progression), entrees "Envoyer a un poste du reseau" et "Reseau local" dans le clic droit, notifications Windows. Profil dans LocalFolder\Network, fichiers recus dans Telechargements\NEXUS.
+
+Reste a faire : historique de discussion sur disque, regle de pare-feu a l'installation, glisser-deposer vers un poste.
