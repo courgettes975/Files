@@ -36,7 +36,7 @@ namespace Files.App.Actions
 		public async Task ExecuteAsync(object? parameter = null)
 		{
 			// Only real files and folders.
-			var paths = context.SelectedItems.Select(item => item.ItemPath).OfType<string>().Where(path => path.Length > 0 && Path.Exists(path)).ToList();
+			var paths = context.SelectedItems.Select(item => item.ItemPath).OfType<string>().Where(path => path.Length > 0 && SystemIO.Path.Exists(path)).ToList();
 			if (paths.Count == 0)
 				return;
 
