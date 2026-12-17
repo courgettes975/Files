@@ -33,7 +33,7 @@ namespace Files.App.Actions
 		public Task ExecuteAsync(object? parameter = null)
 		{
 			// Only real files and folders: not library, recycle bin or archive entries.
-			var paths = context.SelectedItems.Select(item => item.ItemPath).Where(path => !string.IsNullOrEmpty(path) && System.IO.Path.Exists(path)).ToList();
+			var paths = context.SelectedItems.Select(item => item.ItemPath).OfType<string>().Where(path => path.Length > 0 && System.IO.Path.Exists(path)).ToList();
 			if (paths.Count > 0)
 				VaultWindow.Show(paths);
 
