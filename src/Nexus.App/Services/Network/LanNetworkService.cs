@@ -49,7 +49,7 @@ namespace Files.App.Services.Network
 			=> Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "NEXUS");
 
 		private static string ProfileFolder
-			=> Path.Combine(ApplicationData.Current.LocalFolder.Path, "Network");
+			=> Path.Combine(AppStorage.LocalFolderPath, "Network");
 
 		private static DispatcherQueue Dispatcher
 			=> MainWindow.Instance.DispatcherQueue;

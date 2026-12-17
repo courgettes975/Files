@@ -14,7 +14,7 @@ namespace Files.Storage
 	public sealed class FileTagRegistryStore
 	{
 		private static string? _FileTagsKey;
-		private string? FileTagsKey => _FileTagsKey ??= SafetyExtensions.IgnoreExceptions(() => @$"Software\Files Community\{Package.Current.Id.Name}\v1\FileTags");
+		private string? FileTagsKey => _FileTagsKey ??= SafetyExtensions.IgnoreExceptions(() => @$"Software\Files Community\{AppStorage.PackageName}\v1\FileTags");
 
 		public bool IsAvailable => FileTagsKey is not null;
 

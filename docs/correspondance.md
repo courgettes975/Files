@@ -298,3 +298,15 @@ Fonction 7 de la feuille de route. Code dans Nexus.Security/Vault (net10.0, sans
 Dans l'app : fenetre "Coffre chiffre" (clic droit dans un dossier) : creer ou deverrouiller un coffre, ajouter des fichiers (bouton ou glisser-deposer), ouvrir (copie temporaire supprimee au verrouillage), extraire, renommer, supprimer, changer le mot de passe. Verrouillage automatique apres 10 minutes sans activite et a la fermeture. Clic droit sur des elements : "Ajouter au coffre chiffre" (les originaux ne sont pas modifies).
 
 Tests : tests/UnitTests/Nexus.Security.Tests (16 tests, tournent aussi sous Linux).
+
+## 21. Version portable, etape 1 : donnees et reglages (17/12/2026)
+
+Files.Storage.AppStorage remplace les appels directs a ApplicationData.Current et Package.Current :
+
+| Version installee (MSIX) | Version portable (sans identite de paquet) |
+|---|---|
+| ApplicationData.Current.LocalFolder, LocalCacheFolder, RoamingFolder | Data\Local, Data\Cache, Data\Roaming a cote de l'exe |
+| LocalSettings | Data\settings.json (PortableSettings : types conserves, partage entre processus par un mutex nomme) |
+| Package.Current.Id (nom, famille, version), InstalledPath | "NEXUS.Portable", version de l'assembly, dossier de l'exe |
+
+La detection est automatique (Package.Current leve une exception sans identite de paquet). Limites connues a ce stade : etiquettes et dispositions restent dans HKCU\Software\Files Community\NEXUS.Portable ; la recherche en langage naturel (fonction a acces limite) est desactivee en portable. Etapes suivantes : serveur interne sans manifeste, puis build autonome signe.

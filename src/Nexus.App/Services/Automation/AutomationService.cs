@@ -22,7 +22,7 @@ namespace Files.App.Services.Automation
 
 		public AutomationService()
 		{
-			_store = new RuleStore(Path.Combine(ApplicationData.Current.LocalFolder.Path, "Automation"));
+			_store = new RuleStore(Path.Combine(AppStorage.LocalFolderPath, "Automation"));
 			_engine = new AutomationEngine(Recycle);
 			_engine.Applied += Engine_Applied;
 		}

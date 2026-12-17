@@ -24,7 +24,7 @@ namespace Files.App.Services.History
 
 		public OperationHistoryService()
 		{
-			var root = ApplicationData.Current.LocalFolder.Path;
+			var root = AppStorage.LocalFolderPath;
 			Journal = new OperationJournal(Path.Combine(root, "History", "journal.jsonl"));
 			Versions = new VersionStore(Path.Combine(root, "Versions"));
 			_ = Task.Run(() =>
@@ -48,8 +48,8 @@ namespace Files.App.Services.History
 		/// <summary>Keep a copy of the files deleted for good, so they can be brought back. Off by default.</summary>
 		public bool KeepDeletedFiles
 		{
-			get => ApplicationData.Current.LocalSettings.Values[KeepDeletedSetting] is true;
-			set => ApplicationData.Current.LocalSettings.Values[KeepDeletedSetting] = value;
+			get => AppStorage.LocalSettings[KeepDeletedSetting] is true;
+			set => AppStorage.LocalSettings[KeepDeletedSetting] = value;
 		}
 
 		/// <summary>Adds an operation that the app registered for undo.</summary>

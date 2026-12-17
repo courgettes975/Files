@@ -46,7 +46,7 @@ namespace Files.App.Views.Terminal
 			// The picker shows plain names; the index maps back to the shell
 			_shells = TerminalShell.Detect();
 			ShellPicker.ItemsSource = _shells.Select(s => s.Name).ToList();
-			var saved = ApplicationData.Current.LocalSettings.Values[ShellSetting] as string;
+			var saved = AppStorage.LocalSettings[ShellSetting] as string;
 			_shell = _shells.FirstOrDefault(s => s.Id == saved) ?? _shells.FirstOrDefault();
 			ShellPicker.SelectedIndex = _shell is null ? -1 : IndexOf(_shell);
 		}
@@ -242,7 +242,7 @@ namespace Files.App.Views.Terminal
 			var shell = _shells[index];
 
 			_shell = shell;
-			ApplicationData.Current.LocalSettings.Values[ShellSetting] = shell.Id;
+			AppStorage.LocalSettings[ShellSetting] = shell.Id;
 			if (_webReady)
 				StartSession();
 		}

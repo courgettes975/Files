@@ -85,14 +85,14 @@ internal static class UpdateCatalog
 
 	private static async Task<bool> CheckReleaseNotesAsync()
 	{
-		var version = Package.Current.Id.Version;
+		var version = AppStorage.PackageVersion;
 		using var response = await client.GetAsync($"https://files.community/blog/posts/v{version.Major}-{version.Minor}-{version.Build}?minimal", HttpCompletionOption.ResponseHeadersRead);
 		return response.IsSuccessStatusCode;
 	}
 
 	private static async Task<bool> CheckSideloadAsync()
 	{
-		var name = Package.Current.Id.Name;
+		var name = AppStorage.PackageName;
 		var url = name switch
 		{
 			"Files" => "https://cdn.files.community/files/stable/Files.Package.appinstaller",
@@ -105,7 +105,7 @@ internal static class UpdateCatalog
 		var document = await XDocument.LoadAsync(stream, LoadOptions.None, stopping.Token);
 		var root = document.Root;
 		var bundle = root?.Element(root.Name.Namespace + "MainBundle");
-		var installed = Package.Current.Id.Version;
+		var installed = AppStorage.PackageVersion;
 		return bundle?.Attribute("Name")?.Value == name &&
 			Version.TryParse(root?.Attribute("Version")?.Value, out var available) &&
 			available > new Version(installed.Major, installed.Minor, installed.Build, installed.Revision);

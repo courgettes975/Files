@@ -32,7 +32,7 @@ namespace Files.App
 		/// </summary>
 		public static string ConsumeLaunchCwd()
 		{
-			var values = ApplicationData.Current.LocalSettings.Values;
+			var values = AppStorage.LocalSettings;
 			var cwd = values.TryGetValue(LaunchCwdKey, out var raw) ? raw as string : null;
 			if (cwd is not null)
 				values.Remove(LaunchCwdKey);
@@ -51,9 +51,9 @@ namespace Files.App
 			Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 			WinRT.ComWrappersSupport.InitializeComWrappers();
 
-			ApplicationData.Current.LocalSettings.Values[LaunchCwdKey] = Environment.CurrentDirectory;
+			AppStorage.LocalSettings[LaunchCwdKey] = Environment.CurrentDirectory;
 
-			var OpenTabInExistingInstance = ApplicationData.Current.LocalSettings.Values.Get("OpenTabInExistingInstance", true);
+			var OpenTabInExistingInstance = AppStorage.LocalSettings.Get("OpenTabInExistingInstance", true);
 
 			AppActivationArguments activatedArgs;
 			try

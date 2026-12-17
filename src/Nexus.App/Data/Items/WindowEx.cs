@@ -34,7 +34,8 @@ namespace Files.App.Data.Items
 		private readonly nint _oldWndProc;
 		private readonly WNDPROC _newWndProc;
 
-		private readonly ApplicationDataContainer _applicationDataContainer = ApplicationData.Current.LocalSettings;
+		// Null in the portable version, which keeps the placement in AppStorage.LocalSettings.
+		private readonly ApplicationDataContainer? _applicationDataContainer = AppStorage.IsPortable ? null : ApplicationData.Current.LocalSettings;
 
 		/// <summary>
 		/// Gets hWnd of this <see cref="Window"/>.
@@ -162,7 +163,7 @@ namespace Files.App.Data.Items
 
 			var values = GetDataStore(out _, true);
 
-			if (_applicationDataContainer.Containers.ContainsKey("WinUIEx"))
+			if (_applicationDataContainer?.Containers.ContainsKey("WinUIEx") is true)
 				_applicationDataContainer.DeleteContainer("WinUIEx");
 
 			values["MainWindowPlacementData"] = Convert.ToBase64String(data.ToArray());
@@ -231,10 +232,13 @@ namespace Files.App.Data.Items
 			}
 		}
 
-		private IPropertySet GetDataStore(out bool oldDataExists, bool useNewStore = true)
+		private IDictionary<string, object> GetDataStore(out bool oldDataExists, bool useNewStore = true)
 		{
-			IPropertySet values;
+			IDictionary<string, object> values;
 			oldDataExists = false;
+
+			if (_applicationDataContainer is null)
+				return AppStorage.LocalSettings;
 
 			if (_applicationDataContainer.Containers.TryGetValue("Files", out var dataContainer))
 			{

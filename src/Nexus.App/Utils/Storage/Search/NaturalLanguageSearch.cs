@@ -174,6 +174,10 @@ namespace Files.App.Utils.Storage
 
 		private static bool TryUnlockFeature()
 		{
+			// Limited access features need package identity.
+			if (AppStorage.IsPortable)
+				return false;
+
 			var packageId = Package.Current.Id;
 			var publisherId = packageId.FamilyName[(packageId.FamilyName.IndexOf('_') + 1)..];
 			var access = LimitedAccessFeatures.TryUnlockFeature(
