@@ -7,3 +7,4 @@
 - Arborescence NEXUS : 13 projets de modules vides dans src/Nexus.*, dossiers tests/, plugins/, resources/, docs/, scripts/, installers/.
 - docs/correspondance.md : table de correspondance Files -> modules NEXUS et plan.
 - Nom du produit : NEXUS (nom affiche dans le manifeste, modules renommes en Nexus.*).
+- Logo NEXUS : icone de l'exe (Logo.ico) et tuiles MSIX (Dev, Preview, Release) regenerees ; sources dans resources/logo/.
