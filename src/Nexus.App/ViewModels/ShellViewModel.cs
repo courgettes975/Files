@@ -1,7 +1,7 @@
 // Copyright (c) Files Community
 // Licensed under the MIT License.
 
-using Files.App.Services.SizeProvider;
+using Nexus.Operations.SizeProvider;
 using Files.Shared.Helpers;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
@@ -836,7 +836,7 @@ namespace Files.App.ViewModels
 			}
 		}
 
-		private async void FolderSizeProvider_SizeChanged(object? sender, Services.SizeProvider.SizeChangedEventArgs e)
+		private async void FolderSizeProvider_SizeChanged(object? sender, Nexus.Operations.SizeProvider.SizeChangedEventArgs e)
 		{
 			try
 			{

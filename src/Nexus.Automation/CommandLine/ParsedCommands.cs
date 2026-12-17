@@ -1,7 +1,9 @@
 // Copyright (c) Files Community
 // Licensed under the MIT License.
 
-namespace Files.App.Utils.CommandLine
+using System.Collections.Generic;
+
+namespace Nexus.Automation.CommandLine
 {
 	/// <summary>
 	/// Represents a collection of parsed command.

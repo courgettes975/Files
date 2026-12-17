@@ -6,7 +6,7 @@ using System.IO;
 using Windows.Win32;
 using Windows.Win32.Storage.FileSystem;
 
-namespace Files.App.Services.SizeProvider
+namespace Nexus.Operations.SizeProvider
 {
 	public sealed partial class CachedSizeProvider : ISizeProvider
 	{
@@ -65,7 +65,7 @@ namespace Files.App.Services.SizeProvider
 						bool isDirectory = ((FileAttributes)findData.dwFileAttributes & FileAttributes.Directory) is FileAttributes.Directory;
 						if (!isDirectory)
 						{
-							size += (ulong)findData.GetSize();
+							size += ((ulong)findData.nFileSizeHigh << 32) | findData.nFileSizeLow;
 						}
 						else
 						{

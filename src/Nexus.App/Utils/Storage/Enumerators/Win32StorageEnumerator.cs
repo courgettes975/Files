@@ -1,7 +1,7 @@
 // Copyright (c) Files Community
 // Licensed under the MIT License.
 
-using Files.App.Services.SizeProvider;
+using Nexus.Operations.SizeProvider;
 using Files.Shared.Helpers;
 using System.IO;
 using Windows.Storage;

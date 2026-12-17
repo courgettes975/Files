@@ -124,3 +124,13 @@ Ordre propose : 10, 1, 2, 8, 3, 6, 9, puis les fonctions reseau 4 et 5 (apres tr
 | tests/Files.InteractionTests | tests/IntegrationTests/Nexus.IntegrationTests |
 
 Les noms d'assemblies, namespaces (Files.*), identites WinRT et noms des exe/dll restent ceux de Files : les changer touche plus de 1 200 fichiers et le contrat du serveur WinRT, a faire plus tard si besoin. Prochaine etape (2b) : extraire les modules de Nexus.App un par un, avec un build apres chaque module.
+
+## 9. Phase 2b : extraction des modules (suivi)
+
+| Etape | Code deplace | Module | Build x64 |
+|---|---|---|---|
+| 2b-1 | Utils/CommandLine + ParsedCommandType (analyse de la ligne de commande) | Nexus.Automation (Nexus.Automation.CommandLine) | OK |
+| 2b-2 | Services/SizeProvider sauf UserSizeProvider (calcul de taille des dossiers) | Nexus.Operations (Nexus.Operations.SizeProvider) | OK |
+| 2b-3 | QuickLook, Seer Pro, PowerToys Peek + IPreviewPopupProvider (apercu en fenetre) ; PreviewPopupService reste dans l'application | Nexus.Preview (Nexus.Preview.PopupProviders) | OK |
+
+Methode : on deplace d'abord le code sans dependance vers l'application (services, interfaces, modeles purs), puis on remplace les dependances restantes par des interfaces definies dans le module.
