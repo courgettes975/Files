@@ -6097,4 +6097,100 @@
   <data name="CompareStatusTypeMismatch" xml:space="preserve">
     <value>File and folder</value>
   </data>
+  <data name="SyncFolders" xml:space="preserve">
+    <value>Synchronize folders</value>
+  </data>
+  <data name="SyncFoldersDescription" xml:space="preserve">
+    <value>Mirror or update a folder to another folder, a drive or a PC on the network, on demand or on a schedule</value>
+  </data>
+  <data name="SyncTitle" xml:space="preserve">
+    <value>Folder synchronization</value>
+  </data>
+  <data name="SyncNew" xml:space="preserve">
+    <value>New synchronization</value>
+  </data>
+  <data name="SyncName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="SyncLeft" xml:space="preserve">
+    <value>Source folder</value>
+  </data>
+  <data name="SyncRight" xml:space="preserve">
+    <value>Destination folder</value>
+  </data>
+  <data name="SyncRightPlaceholder" xml:space="preserve">
+    <value>Folder, drive or network path (\\PC\share\folder)</value>
+  </data>
+  <data name="SyncMode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="SyncSchedule" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="SyncModeMirror" xml:space="preserve">
+    <value>Mirror</value>
+  </data>
+  <data name="SyncModeUpdate" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="SyncModeTwoWay" xml:space="preserve">
+    <value>Two-way</value>
+  </data>
+  <data name="SyncModeMirrorHint" xml:space="preserve">
+    <value>The destination becomes an exact copy of the source. Items only in the destination are moved to its .nexus-sync-trash folder, never erased.</value>
+  </data>
+  <data name="SyncModeUpdateHint" xml:space="preserve">
+    <value>New and newer files are copied from the source to the destination. Nothing is deleted.</value>
+  </data>
+  <data name="SyncModeTwoWayHint" xml:space="preserve">
+    <value>New and newer files are copied both ways. Nothing is deleted, so a file deleted on one side comes back from the other.</value>
+  </data>
+  <data name="SyncOnDemand" xml:space="preserve">
+    <value>On demand</value>
+  </data>
+  <data name="SyncEveryMinutes" xml:space="preserve">
+    <value>Every {0} minutes</value>
+  </data>
+  <data name="SyncEveryHours" xml:space="preserve">
+    <value>{0, plural, one {Every hour} other {Every # hours}}</value>
+  </data>
+  <data name="SyncRun" xml:space="preserve">
+    <value>Synchronize</value>
+  </data>
+  <data name="SyncPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="SyncDeleteConfirm" xml:space="preserve">
+    <value>Delete this synchronization? The folders are not touched.</value>
+  </data>
+  <data name="SyncInvalidFolders" xml:space="preserve">
+    <value>Choose an existing source folder and a different destination folder.</value>
+  </data>
+  <data name="SyncSaved" xml:space="preserve">
+    <value>Saved. Automatic runs happen while NEXUS is open.</value>
+  </data>
+  <data name="SyncNothingToDo" xml:space="preserve">
+    <value>The folders are already synchronized.</value>
+  </data>
+  <data name="SyncPlanned" xml:space="preserve">
+    <value>{0, plural, one {# change to make} other {# changes to make}}</value>
+  </data>
+  <data name="SyncCancelled" xml:space="preserve">
+    <value>Synchronization cancelled.</value>
+  </data>
+  <data name="SyncResultSummary" xml:space="preserve">
+    <value>{0} copied, {1} moved to the sync trash, {2} conflicts, {3} errors</value>
+  </data>
+  <data name="SyncActionCopyToRight" xml:space="preserve">
+    <value>Copy to destination</value>
+  </data>
+  <data name="SyncActionCopyToLeft" xml:space="preserve">
+    <value>Copy to source</value>
+  </data>
+  <data name="SyncActionDeleteRight" xml:space="preserve">
+    <value>Move to sync trash</value>
+  </data>
+  <data name="SyncActionConflict" xml:space="preserve">
+    <value>Conflict, left as is</value>
+  </data>
 </root>
