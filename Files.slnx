@@ -140,7 +140,7 @@
       <Platform Solution="*|x64" Project="x64" />
       <Platform Solution="*|x86" Project="x86" />
     </Project>
-    <Project Path="tests/UnitTests/Nexus.Operations.Tests/Nexus.Operations.Tests.csproj">
+    <Project Path="tests/UnitTests/Nexus.Search.Tests/Nexus.Search.Tests.csproj">
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
       <Platform Solution="*|x86" Project="x86" />
@@ -151,6 +151,11 @@
       <Platform Solution="*|x86" Project="x86" />
     </Project>
     <Project Path="tests/UnitTests/Nexus.Network.Tests/Nexus.Network.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+    </Project>
+    <Project Path="tests/UnitTests/Nexus.Operations.Tests/Nexus.Operations.Tests.csproj">
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
       <Platform Solution="*|x86" Project="x86" />
