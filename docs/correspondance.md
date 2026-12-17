@@ -285,3 +285,16 @@ Fonction 5 de la feuille de route. Reservee aux postes appaires (TLS + code).
 Dans la fenetre "Reseau local" : bouton presse-papiers a cote du chat (envoi vers le poste choisi), cases "Recevoir le presse-papiers des autres postes" (active par defaut) et "Partager automatiquement mon presse-papiers" (desactive par defaut, envoie chaque copie aux postes appaires en ligne).
 
 Tests : tests/UnitTests/Nexus.Network.Tests/ClipboardTests.cs (4 tests, tournent aussi sous Linux).
+
+## 20. Coffre chiffre (17/12/2026)
+
+Fonction 7 de la feuille de route. Code dans Nexus.Security/Vault (net10.0, sans dependance a l'app).
+
+| Element | Role |
+|---|---|
+| VaultCrypto | Mot de passe > cle par PBKDF2-SHA256 (600 000 iterations) ; cle maitre aleatoire enveloppee par AES-256-GCM ; une cle par fichier (HKDF) ; fichiers chiffres par blocs de 64 Ko, chaque bloc authentifie avec son numero et un drapeau "dernier" (modification, troncature ou echange de fichiers detectes) |
+| EncryptedVault | Dossier du coffre : vault.json (sans secret), index.nxv (noms, tailles, dates, chiffre), data/<id>.nxv. Ajout de fichiers ou dossiers, extraction (date conservee), renommage, suppression, changement de mot de passe sans rechiffrer les fichiers |
+
+Dans l'app : fenetre "Coffre chiffre" (clic droit dans un dossier) : creer ou deverrouiller un coffre, ajouter des fichiers (bouton ou glisser-deposer), ouvrir (copie temporaire supprimee au verrouillage), extraire, renommer, supprimer, changer le mot de passe. Verrouillage automatique apres 10 minutes sans activite et a la fermeture. Clic droit sur des elements : "Ajouter au coffre chiffre" (les originaux ne sont pas modifies).
+
+Tests : tests/UnitTests/Nexus.Security.Tests (16 tests, tournent aussi sous Linux).

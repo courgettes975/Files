@@ -460,6 +460,14 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = !itemsSelected,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.AddToVault)
+				{
+					IsVisible = itemsSelected,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenVault)
+				{
+					IsVisible = !itemsSelected,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(ModifiableCommands.DeleteItem)
 				{
 					IsVisible = itemsSelected,

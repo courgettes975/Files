@@ -5893,4 +5893,118 @@
   <data name="SendClipboardToLan" xml:space="preserve">
     <value>Send the clipboard to a paired computer</value>
   </data>
+  <data name="VaultTitle" xml:space="preserve">
+    <value>Encrypted vault</value>
+  </data>
+  <data name="VaultIntro" xml:space="preserve">
+    <value>A vault is a folder where files are stored encrypted with AES-256. Names, sizes and contents can only be read with the password.</value>
+  </data>
+  <data name="VaultFolder" xml:space="preserve">
+    <value>Vault folder</value>
+  </data>
+  <data name="VaultNewHint" xml:space="preserve">
+    <value>No vault in this folder: a new vault will be created. The folder must be empty.</value>
+  </data>
+  <data name="VaultPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="VaultConfirmPassword" xml:space="preserve">
+    <value>Confirm the password</value>
+  </data>
+  <data name="VaultWarning" xml:space="preserve">
+    <value>There is no way to recover a forgotten password. Files opened from the vault are decrypted in a temporary folder that is deleted when the vault locks.</value>
+  </data>
+  <data name="VaultCreate" xml:space="preserve">
+    <value>Create the vault</value>
+  </data>
+  <data name="VaultUnlock" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="VaultAddFile" xml:space="preserve">
+    <value>Add a file</value>
+  </data>
+  <data name="VaultAddFolder" xml:space="preserve">
+    <value>Add a folder</value>
+  </data>
+  <data name="VaultExtract" xml:space="preserve">
+    <value>Extract to a folder</value>
+  </data>
+  <data name="VaultRemove" xml:space="preserve">
+    <value>Delete from the vault</value>
+  </data>
+  <data name="VaultRemoveConfirm" xml:space="preserve">
+    <value>The selected files will be deleted from the vault for good.</value>
+  </data>
+  <data name="VaultChangePassword" xml:space="preserve">
+    <value>Change the password</value>
+  </data>
+  <data name="VaultCurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="VaultNewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="VaultLock" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="VaultFilter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="VaultDropHint" xml:space="preserve">
+    <value>Encrypt into the vault</value>
+  </data>
+  <data name="VaultPendingItems" xml:space="preserve">
+    <value>{0} item(s) will be added once the vault is unlocked.</value>
+  </data>
+  <data name="VaultPasswordEmpty" xml:space="preserve">
+    <value>Type a password.</value>
+  </data>
+  <data name="VaultPasswordMismatch" xml:space="preserve">
+    <value>The two passwords differ.</value>
+  </data>
+  <data name="VaultUnlocking" xml:space="preserve">
+    <value>Checking the password...</value>
+  </data>
+  <data name="VaultUnlocked" xml:space="preserve">
+    <value>Vault unlocked: {0} file(s). It locks itself after 10 minutes without activity.</value>
+  </data>
+  <data name="VaultWrongPassword" xml:space="preserve">
+    <value>Wrong password.</value>
+  </data>
+  <data name="VaultError" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="VaultLocked" xml:space="preserve">
+    <value>Vault locked.</value>
+  </data>
+  <data name="VaultAdding" xml:space="preserve">
+    <value>Encrypting {0}...</value>
+  </data>
+  <data name="VaultAdded" xml:space="preserve">
+    <value>{0} file(s) added. The originals were not changed.</value>
+  </data>
+  <data name="VaultExtracting" xml:space="preserve">
+    <value>Decrypting {0}...</value>
+  </data>
+  <data name="VaultExtracted" xml:space="preserve">
+    <value>{0} file(s) extracted to {1}.</value>
+  </data>
+  <data name="VaultOpenedTemp" xml:space="preserve">
+    <value>Opened from a temporary copy, deleted when the vault locks. Changes are not saved in the vault.</value>
+  </data>
+  <data name="VaultRemoved" xml:space="preserve">
+    <value>{0} file(s) deleted from the vault.</value>
+  </data>
+  <data name="VaultPasswordChanged" xml:space="preserve">
+    <value>Password changed.</value>
+  </data>
+  <data name="OpenVaultDescription" xml:space="preserve">
+    <value>Open the encrypted vault</value>
+  </data>
+  <data name="AddToVault" xml:space="preserve">
+    <value>Add to the encrypted vault</value>
+  </data>
+  <data name="AddToVaultDescription" xml:space="preserve">
+    <value>Encrypt the selected items into the vault</value>
+  </data>
 </root>
