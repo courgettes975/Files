@@ -34,7 +34,7 @@ namespace Files.App.Actions
 
 		public Task ExecuteAsync(object? parameter = null)
 		{
-			LanNetworkWindow.Show(context.SelectedItems.Select(item => item.ItemPath).ToList());
+			LanNetworkWindow.Show(context.SelectedItems.Select(item => item.ItemPath).OfType<string>().ToList());
 			return Task.CompletedTask;
 		}
 
