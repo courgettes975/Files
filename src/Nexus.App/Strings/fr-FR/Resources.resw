@@ -5638,4 +5638,109 @@
   <data name="DiskSpaceNoTab" xml:space="preserve">
     <value>Ouvrez d'abord un onglet de dossier dans NEXUS.</value>
   </data>
+  <data name="AutomationTitle" xml:space="preserve">
+    <value>Automatisations</value>
+  </data>
+  <data name="OpenAutomationDescription" xml:space="preserve">
+    <value>Règles qui trient, déplacent, copient, renomment ou nettoient les fichiers qui arrivent dans un dossier</value>
+  </data>
+  <data name="AutomationNew" xml:space="preserve">
+    <value>Nouvelle règle</value>
+  </data>
+  <data name="AutomationActivity" xml:space="preserve">
+    <value>Activité</value>
+  </data>
+  <data name="AutomationName" xml:space="preserve">
+    <value>Nom de la règle</value>
+  </data>
+  <data name="AutomationEnabled" xml:space="preserve">
+    <value>Règle active</value>
+  </data>
+  <data name="AutomationWhen" xml:space="preserve">
+    <value>Quand un fichier arrive</value>
+  </data>
+  <data name="AutomationFolder" xml:space="preserve">
+    <value>Dans le dossier</value>
+  </data>
+  <data name="AutomationSubfolders" xml:space="preserve">
+    <value>Aussi dans ses sous-dossiers</value>
+  </data>
+  <data name="AutomationPatterns" xml:space="preserve">
+    <value>Noms (modèles séparés par ;, vide pour tous les fichiers)</value>
+  </data>
+  <data name="AutomationMinSize" xml:space="preserve">
+    <value>Au moins (Mo)</value>
+  </data>
+  <data name="AutomationOlderThan" xml:space="preserve">
+    <value>Non modifié depuis (jours)</value>
+  </data>
+  <data name="AutomationThen" xml:space="preserve">
+    <value>Alors</value>
+  </data>
+  <data name="AutomationActionMove" xml:space="preserve">
+    <value>Déplacer vers un dossier</value>
+  </data>
+  <data name="AutomationActionCopy" xml:space="preserve">
+    <value>Copier vers un dossier</value>
+  </data>
+  <data name="AutomationActionRename" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="AutomationActionSortByDate" xml:space="preserve">
+    <value>Ranger dans des dossiers par date</value>
+  </data>
+  <data name="AutomationActionSortByType" xml:space="preserve">
+    <value>Ranger dans des dossiers par type</value>
+  </data>
+  <data name="AutomationActionRecycle" xml:space="preserve">
+    <value>Mettre à la corbeille</value>
+  </data>
+  <data name="AutomationDestination" xml:space="preserve">
+    <value>Dossier de destination</value>
+  </data>
+  <data name="AutomationDestinationHint" xml:space="preserve">
+    <value>Vide : le dossier surveillé</value>
+  </data>
+  <data name="AutomationRenamePattern" xml:space="preserve">
+    <value>Nouveau nom : {name}, {ext}, {date:yyyy-MM-dd}, {today:yyyy-MM-dd}</value>
+  </data>
+  <data name="AutomationDateFormat" xml:space="preserve">
+    <value>Sous-dossiers (yyyy\MM donne 2026\12)</value>
+  </data>
+  <data name="AutomationHelp" xml:space="preserve">
+    <value>Les fichiers sont traités quand ils ne changent plus depuis 2 secondes. Les fichiers en cours de téléchargement, cachés et les fichiers de verrouillage Office sont ignorés. Un fichier existant n'est jamais remplacé : le nouveau reçoit un nom comme nom (2).</value>
+  </data>
+  <data name="AutomationSave" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="AutomationRunNow" xml:space="preserve">
+    <value>Appliquer maintenant aux fichiers déjà présents</value>
+  </data>
+  <data name="AutomationDelete" xml:space="preserve">
+    <value>Supprimer la règle</value>
+  </data>
+  <data name="AutomationSaved" xml:space="preserve">
+    <value>Règle enregistrée.</value>
+  </data>
+  <data name="AutomationRunning" xml:space="preserve">
+    <value>Application de la règle...</value>
+  </data>
+  <data name="AutomationRunDone" xml:space="preserve">
+    <value>{0} fichiers traités.</value>
+  </data>
+  <data name="AutomationFolderMissing" xml:space="preserve">
+    <value>Choisissez un dossier surveillé qui existe.</value>
+  </data>
+  <data name="AutomationDestinationMissing" xml:space="preserve">
+    <value>Choisissez un dossier de destination.</value>
+  </data>
+  <data name="AutomationLogDone" xml:space="preserve">
+    <value>{0} : {1} &gt; {2}</value>
+  </data>
+  <data name="AutomationLogRecycled" xml:space="preserve">
+    <value>{0} : {1} mis à la corbeille</value>
+  </data>
+  <data name="AutomationLogFailed" xml:space="preserve">
+    <value>{0} : échec sur {1} ({2})</value>
+  </data>
 </root>

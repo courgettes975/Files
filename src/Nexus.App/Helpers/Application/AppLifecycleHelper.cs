@@ -129,6 +129,10 @@ namespace Files.App.Helpers
 
 				// Loads the operation journal in the background.
 				_ = Ioc.Default.GetRequiredService<Files.App.Services.History.OperationHistoryService>();
+
+				// Starts watching the folders of the automation rules; its lists are bound to the UI.
+				MainWindow.Instance.DispatcherQueue.TryEnqueue(() =>
+					SafetyExtensions.IgnoreExceptions(() => Ioc.Default.GetRequiredService<Files.App.Services.Automation.AutomationService>().Start(), App.Logger));
 			});
 
 			_ = Task.Run(async () =>
@@ -371,6 +375,7 @@ namespace Files.App.Helpers
 					.AddSingleton<Files.App.Services.Remote.RemoteConnectionsService>()
 					.AddSingleton<Files.App.Services.InstantSearch.InstantSearchService>()
 					.AddSingleton<Files.App.Services.History.OperationHistoryService>()
+					.AddSingleton<Files.App.Services.Automation.AutomationService>()
 					// ViewModels
 					.AddSingleton<MainPageViewModel>()
 					.AddSingleton<InfoPaneViewModel>()
