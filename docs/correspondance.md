@@ -136,3 +136,18 @@ Les noms d'assemblies, namespaces (Files.*), identites WinRT et noms des exe/dll
 | 2b-5 | TagTerm, TagQueryExpression (requetes par etiquettes) | Nexus.Search (Nexus.Search.Tags) | OK |
 
 Methode : on deplace d'abord le code sans dependance vers l'application (services, interfaces, modeles purs), puis on remplace les dependances restantes par des interfaces definies dans le module.
+
+## 10. Module reseau : noyau (17/12/2026)
+
+Code neuf dans src/Nexus.Network, sans dependance a l'application, teste par tests/UnitTests/Nexus.Network.Tests.
+
+| Partie | Role |
+|---|---|
+| Discovery/PeerDiscovery | Annonce UDP en broadcast (port 47800, toutes les 3 s), liste des postes, poste perdu apres 10 s sans annonce |
+| Protocol/FrameCodec, Messages | Trames TCP : longueur sur 4 octets + en-tete JSON (generation de source, compatible AOT), contenu brut des fichiers ensuite |
+| Transfer/LanNode | Ecoute TCP (port 47801). Une connexion = un message de chat ou un transfert. Offre, acceptation par l'utilisateur (5 min max), envoi des fichiers, SHA-256 par fichier, confirmation finale |
+| Transfer/TransferPaths | Dossiers envoyes avec leur nom, chemins recus verifies (pas de "..", pas de chemin absolu), fichier existant jamais ecrase ("nom (2).ext") |
+| Security/TlsConnectionSecurity, NodeCertificate | TLS mutuel avec un certificat auto-signe par poste (ECDSA P-256, garde par l'app) |
+| Security/PairingCode, ITrustStore | Appairage (choix de Richard) : le poste appele affiche un code a 6 chiffres, l'appelant le saisit. Code calcule a partir des deux certificats et de nonces avec engagement (protection contre l'interception). Postes appaires memorises par identifiant + empreinte du certificat ; chat et transfert refuses sinon |
+
+Reste a faire : integration dans l'app (liste des postes, envoi, panneau de chat, notifications Windows, regle de pare-feu).
