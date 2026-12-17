@@ -120,7 +120,7 @@ internal static class JumpListCatalog
 			PInvoke.SetCurrentProcessExplicitAppUserModelID($"{AppStorage.PackageFamilyName}!App").ThrowOnFailure();
 			if (!JumpList.IsSupported())
 				return;
-			using var lease = await Task.Run(() => FileWriteLease.Acquire(Path.Combine(Windows.Storage.AppStorage.LocalFolderPath, "jump-list")));
+			using var lease = await Task.Run(() => FileWriteLease.Acquire(Path.Combine(AppStorage.LocalFolderPath, "jump-list")));
 			var list = await JumpList.LoadCurrentAsync();
 			list.SystemGroupKind = JumpListSystemGroupKind.None;
 			action(list);
