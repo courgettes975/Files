@@ -241,3 +241,18 @@ Fonction 6 de la feuille de route.
 Dans l'app : fenetre "Automatisations" (clic droit dans un dossier) : liste des regles, editeur, journal d'activite. Les regles tournent des le lancement de NEXUS. La corbeille passe par FileOperationsHelpers.
 
 Tests : tests/UnitTests/Nexus.Automation.Tests (6 tests, net10.0, tournent aussi sous Linux).
+
+## 17. Terminal integre (17/12/2026)
+
+Fonction 9 de la feuille de route.
+
+| Element | Role |
+|---|---|
+| Nexus.App/Utils/Terminal/PseudoConsoleSession | Lance un interpreteur dans une pseudo-console Windows (ConPTY, CsWin32), dans le dossier choisi ; entree, sortie UTF-8, redimensionnement, fin du processus |
+| TerminalShell | Interpreteurs detectes : PowerShell 7, Windows PowerShell, invite de commandes, WSL, Git Bash |
+| Assets/Terminal | xterm.js 6.0.0 et addon-fit 0.11.0 (MIT, xterm-LICENSE.txt), page index.html et pont terminal.js |
+| Views/Terminal | Fenetre "Terminal integre" : WebView2 (hote virtuel terminal.nexus), choix de l'interpreteur (memorise), relancer, nouvelle fenetre |
+
+Ouverture : Alt+Maj+T ou clic droit dans un dossier (ou sur un dossier). Ctrl+C copie quand du texte est selectionne, Ctrl+V colle. Quand l'interpreteur se termine, Entree le relance. Le terminal externe (Ctrl+`) reste disponible.
+
+Tests : tests/UnitTests/Nexus.Terminal.Tests (4 tests, Windows : sortie, dossier de depart, saisie, arret).

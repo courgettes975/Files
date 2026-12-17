@@ -1,0 +1,27 @@
+<!--  Copyright (c) NEXUS. Licensed under the MIT License.  -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>$(WindowsTargetFramework)</TargetFramework>
+        <RootNamespace>Nexus.Terminal.Tests</RootNamespace>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <IsPackable>false</IsPackable>
+        <Configurations>Debug;Release</Configurations>
+        <Platforms>x86;x64;arm64</Platforms>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MSTest.TestAdapter" />
+        <PackageReference Include="MSTest.TestFramework" />
+        <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- The session class of the app, tested on its own -->
+        <Compile Include="..\..\..\src\Nexus.App\Utils\Terminal\PseudoConsoleSession.cs" Link="PseudoConsoleSession.cs" />
+        <AdditionalFiles Include="NativeMethods.txt" />
+    </ItemGroup>
+
+</Project>
