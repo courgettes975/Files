@@ -363,3 +363,16 @@ Destination : disque externe, pCloud Drive (lecteur P:) ou chemin reseau ; refus
 Dans l'app : clic droit dans un dossier ou sur un dossier, "Sauvegarde versionnee" (fenetre : liste des sauvegardes, versions, "Restaurer la version dans..."). Clic droit sur un fichier, "Versions precedentes" : versions trouvees dans les sauvegardes NEXUS, restauration en copie a cote du fichier. Sauvegardes automatiques par FolderSyncService (meme planificateur que la synchronisation).
 
 Tests : tests/UnitTests/Nexus.Sync.Tests/BackupTests.cs (4 tests, tournent aussi sous Linux).
+
+## 26. Etiquettes de couleur et notes (17/12/2026)
+
+Fonction 4 de la feuille de route 2. Les etiquettes de couleur existent deja dans Files (FileTagsManager, flux NTFS ":files"). NEXUS ajoute les notes et une fenetre de filtres.
+
+| Element | Role |
+|---|---|
+| Nexus.Search/Notes/NoteIndex | Index des notes (notes.json dans LocalFolder\Notes), suit les renommages, retire les notes d'elements disparus ; Filter fusionne elements etiquetes et notes, filtre par etiquettes (toutes requises), texte (nom ou note, sans casse ni accents) et dossier |
+| FileNotesService (app) | Note ecrite aussi dans le flux NTFS ":nexus.note" de l'element (suit les deplacements sur le meme disque), date et lecture seule conservees ; sur FAT ou cloud, index seul |
+
+Dans l'app : clic droit sur un element, "Note..." ; clic droit dans un dossier, "Etiquettes et notes" (filtres par etiquette, recherche, limite au dossier courant ; double-clic ouvre le dossier dans un nouvel onglet).
+
+Tests : tests/UnitTests/Nexus.Search.Tests/NoteIndexTests.cs (3 tests, tournent aussi sous Linux).

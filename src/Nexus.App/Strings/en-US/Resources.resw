@@ -6259,4 +6259,28 @@
   <data name="BackupRestoreCopy" xml:space="preserve">
     <value>Restore as a copy</value>
   </data>
+  <data name="EditNote" xml:space="preserve">
+    <value>Note...</value>
+  </data>
+  <data name="EditNoteDescription" xml:space="preserve">
+    <value>Write a note on this file or folder</value>
+  </data>
+  <data name="EditNotePlaceholder" xml:space="preserve">
+    <value>Your note. It stays with the item when it is renamed or moved on the same drive.</value>
+  </data>
+  <data name="TagsNotesTitle" xml:space="preserve">
+    <value>Tags and notes</value>
+  </data>
+  <data name="TagsNotesDescription" xml:space="preserve">
+    <value>List the items with a color tag or a note, filtered by tags and text</value>
+  </data>
+  <data name="TagsNotesSearch" xml:space="preserve">
+    <value>Search in names and notes</value>
+  </data>
+  <data name="TagsNotesOnlyIn" xml:space="preserve">
+    <value>Only in</value>
+  </data>
+  <data name="TagsNotesCount" xml:space="preserve">
+    <value>{0, plural, one {# item} other {# items}}. Double-click to open its folder.</value>
+  </data>
 </root>

@@ -484,6 +484,14 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = itemsSelected && Commands.FileVersions.IsExecutable,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.EditNote)
+				{
+					IsVisible = itemsSelected && Commands.EditNote.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenTagsNotes)
+				{
+					IsVisible = !itemsSelected,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(Commands.SecureDelete)
 				{
 					IsVisible = itemsSelected && Commands.SecureDelete.IsExecutable,
