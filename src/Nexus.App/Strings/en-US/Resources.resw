@@ -5272,4 +5272,58 @@
   <data name="RemoteTrustNew" xml:space="preserve">
     <value>New: {0}</value>
   </data>
+  <data name="InstantSearch" xml:space="preserve">
+    <value>Instant search</value>
+  </data>
+  <data name="OpenInstantSearchDescription" xml:space="preserve">
+    <value>Find files and folders by name or content as you type</value>
+  </data>
+  <data name="InstantSearchPlaceholder" xml:space="preserve">
+    <value>Type part of a name, or a phrase to find in files</value>
+  </data>
+  <data name="InstantSearchNames" xml:space="preserve">
+    <value>Names</value>
+  </data>
+  <data name="InstantSearchContent" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="InstantSearchSyntax" xml:space="preserve">
+    <value>Filters: ext:pdf or *.pdf, type:folder, type:file, part\of\a\path. In content mode, press Enter to search.</value>
+  </data>
+  <data name="InstantSearchOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="InstantSearchOpenLocation" xml:space="preserve">
+    <value>Open the location</value>
+  </data>
+  <data name="InstantSearchCopyPath" xml:space="preserve">
+    <value>Copy the path</value>
+  </data>
+  <data name="InstantSearchFolders" xml:space="preserve">
+    <value>Indexed folders</value>
+  </data>
+  <data name="InstantSearchAddFolder" xml:space="preserve">
+    <value>Add a folder</value>
+  </data>
+  <data name="InstantSearchRemoveFolder" xml:space="preserve">
+    <value>Stop indexing this folder</value>
+  </data>
+  <data name="InstantSearchRebuild" xml:space="preserve">
+    <value>Index again</value>
+  </data>
+  <data name="InstantSearchIndexing" xml:space="preserve">
+    <value>Indexing...</value>
+  </data>
+  <data name="InstantSearchIndexStatus" xml:space="preserve">
+    <value>{0} items indexed, updated {1}</value>
+  </data>
+  <data name="InstantSearchResultCount" xml:space="preserve">
+    <value>{0} results</value>
+  </data>
+  <data name="InstantSearchTooManyResults" xml:space="preserve">
+    <value>First {0} results: type more to narrow the search</value>
+  </data>
+  <data name="InstantSearchCannotOpen" xml:space="preserve">
+    <value>Cannot open {0}: it may have been moved or deleted.</value>
+  </data>
 </root>
