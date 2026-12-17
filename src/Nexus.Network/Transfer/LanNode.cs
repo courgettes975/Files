@@ -115,6 +115,11 @@ public sealed class LanNode : IAsyncDisposable
 		var header = CreateHeader(MessageType.Chat);
 		header.Text = text;
 		await FrameCodec.WriteHeaderAsync(channel.Stream, header, cancellationToken).ConfigureAwait(false);
+
+		// Wait for the acknowledgment: closing at once can reset the connection before the peer reads the message
+		using var ackCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		ackCts.CancelAfter(TimeSpan.FromSeconds(15));
+		await FrameCodec.ReadHeaderAsync(channel.Stream, MessageType.ChatAck, ackCts.Token).ConfigureAwait(false);
 	}
 
 	/// <summary>Sends files and folders to a peer, once its user accepts them.</summary>
@@ -397,7 +402,8 @@ public sealed class LanNode : IAsyncDisposable
 			switch (header.Type)
 			{
 				case MessageType.Chat:
-					HandleChat(header, remoteAddress);
+					if (HandleChat(header, remoteAddress))
+						await FrameCodec.WriteHeaderAsync(stream, CreateHeader(MessageType.ChatAck), cancellationToken).ConfigureAwait(false);
 					break;
 				case MessageType.TransferOffer:
 					await ReceiveTransferAsync(stream, header, remoteAddress, cancellationToken).ConfigureAwait(false);
@@ -485,10 +491,10 @@ public sealed class LanNode : IAsyncDisposable
 		}
 	}
 
-	private void HandleChat(FrameHeader header, IPAddress remoteAddress)
+	private bool HandleChat(FrameHeader header, IPAddress remoteAddress)
 	{
 		if (string.IsNullOrWhiteSpace(header.Text) || header.Text.Length > MaxChatLength)
-			return;
+			return false;
 
 		ChatReceived?.Invoke(this, new ChatMessage(
 			header.SenderId,
@@ -497,6 +503,8 @@ public sealed class LanNode : IAsyncDisposable
 			remoteAddress,
 			header.Text,
 			DateTimeOffset.Now));
+
+		return true;
 	}
 
 	private async Task ReceiveTransferAsync(Stream stream, FrameHeader offer, IPAddress remoteAddress, CancellationToken cancellationToken)

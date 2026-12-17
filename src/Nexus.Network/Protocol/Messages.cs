@@ -17,6 +17,7 @@ public enum MessageType
 	PairNonce = 8,
 	PairConfirm = 9,
 	PairResult = 10,
+	ChatAck = 11,
 }
 
 /// <summary>
