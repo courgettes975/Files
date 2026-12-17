@@ -348,3 +348,18 @@ Fonction 1 de la feuille de route 2. Code dans Nexus.Sync/Sync (net10.0), sur la
 Dans l'app : clic droit dans un dossier ou sur un dossier, "Synchroniser des dossiers". Fenetre avec la liste des synchronisations, l'editeur, l'apercu des changements et la progression. Synchronisation automatique toutes les 15 min a 24 h, tant que NEXUS est ouvert (FolderSyncService). Entre deux PC : chemin reseau \\PC\partage (partage Windows).
 
 Tests : tests/UnitTests/Nexus.Sync.Tests/SyncTests.cs (5 tests, tournent aussi sous Linux).
+
+## 25. Sauvegarde versionnee (17/12/2026)
+
+Fonction 5 de la feuille de route 2. Code dans Nexus.Sync/Versioning (net10.0).
+
+| Element | Role |
+|---|---|
+| VersionedBackup | Chaque sauvegarde cree un dossier date (aaaa-mm-jj_hh-mm-ss) avec la liste complete des fichiers (manifest.json) et seulement les fichiers modifies (data\) ; dossier ecrit en ".partial" puis renomme, donc une sauvegarde interrompue ne compte pas ; pas de nouvelle version sans changement ; au-dela du nombre de versions gardees, la plus ancienne est fusionnee dans la suivante ; restauration d'une version entiere, d'un dossier ou d'un fichier |
+| BackupJobStore | backups.json dans LocalFolder\Sync |
+
+Destination : disque externe, pCloud Drive (lecteur P:) ou chemin reseau ; refusee si elle est dans le dossier sauvegarde.
+
+Dans l'app : clic droit dans un dossier ou sur un dossier, "Sauvegarde versionnee" (fenetre : liste des sauvegardes, versions, "Restaurer la version dans..."). Clic droit sur un fichier, "Versions precedentes" : versions trouvees dans les sauvegardes NEXUS, restauration en copie a cote du fichier. Sauvegardes automatiques par FolderSyncService (meme planificateur que la synchronisation).
+
+Tests : tests/UnitTests/Nexus.Sync.Tests/BackupTests.cs (4 tests, tournent aussi sous Linux).

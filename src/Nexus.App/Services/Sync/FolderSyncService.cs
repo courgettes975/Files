@@ -2,13 +2,14 @@
 // Licensed under the MIT License.
 
 using Microsoft.Extensions.Logging;
+using Nexus.Sync.Versioning;
 using Nexus.Sync.Sync;
 using System.IO;
 
 namespace Files.App.Services.Sync
 {
 	/// <summary>
-	/// Keeps the folder synchronisation jobs and runs the scheduled ones while NEXUS is open.
+	/// Keeps the folder synchronisation and backup jobs and runs the scheduled ones while NEXUS is open.
 	/// </summary>
 	public sealed class FolderSyncService : IDisposable
 	{
@@ -21,9 +22,12 @@ namespace Files.App.Services.Sync
 		public FolderSyncService()
 		{
 			Store = new SyncJobStore(Path.Combine(AppStorage.LocalFolderPath, "Sync", "jobs.json"));
+			Backups = new BackupJobStore(Path.Combine(AppStorage.LocalFolderPath, "Sync", "backups.json"));
 		}
 
 		public SyncJobStore Store { get; }
+
+		public BackupJobStore Backups { get; }
 
 		/// <summary>Starts the scheduler once.</summary>
 		public void Start()
@@ -56,6 +60,39 @@ namespace Files.App.Services.Sync
 			}
 		}
 
+		/// <summary>Runs one backup (one job at a time, syncs included) and saves its result.</summary>
+		public async Task<BackupResult> RunBackupAsync(BackupJob job, IProgress<SyncProgress>? progress = null, CancellationToken cancellationToken = default)
+		{
+			await _running.WaitAsync(cancellationToken);
+			try
+			{
+				var result = await VersionedBackup.RunAsync(job.Source, job.Destination, job.KeepVersions, progress, cancellationToken);
+				SaveBackup(job, Describe(result));
+				return result;
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+				SaveBackup(job, ex.Message);
+				throw;
+			}
+			finally
+			{
+				_running.Release();
+			}
+		}
+
+		public static string Describe(BackupResult result)
+			=> result.VersionId is null
+				? Strings.BackupNoChange.GetLocalizedResource()
+				: Strings.BackupResultSummary.GetLocalizedFormatResource(result.Changed, result.Unchanged, result.Failures.Count);
+
+		private void SaveBackup(BackupJob job, string text)
+		{
+			var current = Backups.Jobs.FirstOrDefault(x => x.Id == job.Id);
+			if (current is not null)
+				Backups.Save(current with { LastRunUtc = DateTime.UtcNow, LastResult = text });
+		}
+
 		public static string Describe(SyncResult result)
 			=> Strings.SyncResultSummary.GetLocalizedFormatResource(result.Copied, result.Deleted, result.Conflicts.Count, result.Failures.Count);
 
@@ -74,7 +111,7 @@ namespace Files.App.Services.Sync
 				using var timer = new PeriodicTimer(CheckInterval);
 				while (await timer.WaitForNextTickAsync(cancellationToken))
 				{
-					foreach (var job in Store.Jobs.Where(job => job.IsDue(DateTime.UtcNow)))
+					foreach (var job in Store.Jobs.Where(j => j.IsDue(DateTime.UtcNow)))
 					{
 						try
 						{
@@ -83,6 +120,18 @@ namespace Files.App.Services.Sync
 						catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
 						{
 							App.Logger.LogInformation(ex, "Scheduled folder synchronisation {Name} failed", job.Name);
+						}
+					}
+
+					foreach (var job in Backups.Jobs.Where(j => j.IsDue(DateTime.UtcNow)))
+					{
+						try
+						{
+							await RunBackupAsync(job, null, cancellationToken);
+						}
+						catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+						{
+							App.Logger.LogInformation(ex, "Scheduled backup {Name} failed", job.Name);
 						}
 					}
 				}

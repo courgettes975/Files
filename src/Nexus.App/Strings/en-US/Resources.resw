@@ -6193,4 +6193,70 @@
   <data name="SyncActionConflict" xml:space="preserve">
     <value>Conflict, left as is</value>
   </data>
+  <data name="BackupFolder" xml:space="preserve">
+    <value>Versioned backup</value>
+  </data>
+  <data name="BackupFolderDescription" xml:space="preserve">
+    <value>Back up a folder to a drive, pCloud Drive or the network, keeping previous versions</value>
+  </data>
+  <data name="BackupTitle" xml:space="preserve">
+    <value>Versioned backup</value>
+  </data>
+  <data name="BackupNew" xml:space="preserve">
+    <value>New backup</value>
+  </data>
+  <data name="BackupSource" xml:space="preserve">
+    <value>Folder to back up</value>
+  </data>
+  <data name="BackupDestination" xml:space="preserve">
+    <value>Backup folder</value>
+  </data>
+  <data name="BackupDestinationPlaceholder" xml:space="preserve">
+    <value>External drive, pCloud Drive (P:\...) or network path</value>
+  </data>
+  <data name="BackupKeepVersions" xml:space="preserve">
+    <value>Versions kept</value>
+  </data>
+  <data name="BackupHint" xml:space="preserve">
+    <value>Each run stores only the files changed since the previous version. Every version can be restored whole. Automatic runs happen while NEXUS is open.</value>
+  </data>
+  <data name="BackupRun" xml:space="preserve">
+    <value>Back up now</value>
+  </data>
+  <data name="BackupRestoreTo" xml:space="preserve">
+    <value>Restore version to...</value>
+  </data>
+  <data name="BackupDeleteConfirm" xml:space="preserve">
+    <value>Delete this backup job? The backup folder and its versions are kept.</value>
+  </data>
+  <data name="BackupVersions" xml:space="preserve">
+    <value>Versions</value>
+  </data>
+  <data name="BackupVersionDetail" xml:space="preserve">
+    <value>{0, plural, one {# file} other {# files}}, {1}, {2} changed</value>
+  </data>
+  <data name="BackupInvalidFolders" xml:space="preserve">
+    <value>Choose an existing folder to back up and a backup folder outside of it.</value>
+  </data>
+  <data name="BackupNoChange" xml:space="preserve">
+    <value>No change since the last version.</value>
+  </data>
+  <data name="BackupResultSummary" xml:space="preserve">
+    <value>New version: {0} changed, {1} unchanged, {2} errors</value>
+  </data>
+  <data name="BackupRestored" xml:space="preserve">
+    <value>{0, plural, one {# file restored} other {# files restored}} to {1}</value>
+  </data>
+  <data name="BackupFileVersions" xml:space="preserve">
+    <value>Previous versions</value>
+  </data>
+  <data name="BackupFileVersionsDescription" xml:space="preserve">
+    <value>Show the versions of this file kept by the NEXUS backups</value>
+  </data>
+  <data name="BackupNoFileVersion" xml:space="preserve">
+    <value>No NEXUS backup holds a version of this file.</value>
+  </data>
+  <data name="BackupRestoreCopy" xml:space="preserve">
+    <value>Restore as a copy</value>
+  </data>
 </root>
