@@ -412,3 +412,16 @@ Fonction 10 de la feuille de route 2. Fenetre "Tableau de bord" (Ctrl+Alt+D ou c
 | DashboardPage / DashboardWindow | Quatre cartes ; boutons vers "Reseau local", "Synchroniser des dossiers" et "Espace disque" |
 
 Tests : tests/UnitTests/Nexus.Network.Tests/SystemStatusTests.cs (3 tests, Linux OK).
+
+## 30. Double panneau facon Total Commander (17/12/2026)
+
+Fonction 8 de la feuille de route 2. Files a deja deux volets (Ctrl+Maj+V ou Ctrl+Maj+H, passage de l'un a l'autre Ctrl+Maj+Fleche, reglage "toujours ouvrir en double volet"). NEXUS ajoute les commandes de Total Commander, dans Actions/DualPane :
+
+| Commande | Raccourci | Role |
+|---|---|---|
+| Copier vers l'autre volet | Maj+F5 | Copie la selection dans le dossier de l'autre volet (dialogue de confirmation et conflits habituels, annulable par Ctrl+Z) |
+| Deplacer vers l'autre volet | Maj+F6 | Meme chose en deplacement |
+| Inverser les volets | Ctrl+U | Echange les dossiers des deux volets |
+| Comparer les volets | - | Ouvre la comparaison de dossiers (section 23) sur les deux volets |
+
+Aussi dans le clic droit quand deux volets sont ouverts. F5 reste "Actualiser" comme dans Files.
