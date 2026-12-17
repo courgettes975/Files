@@ -13,4 +13,17 @@
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     </PropertyGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="Nexus.Cloud.Tests" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="FluentFTP" />
+        <PackageReference Include="SSH.NET" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Nexus.Network\Nexus.Network.csproj" />
+    </ItemGroup>
+
 </Project>
