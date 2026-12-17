@@ -444,6 +444,10 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = !itemsSelected,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenIntegratedTerminal)
+				{
+					IsVisible = !itemsSelected || (selectedItems.Count == 1 && areAllItemsFolders),
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(ModifiableCommands.DeleteItem)
 				{
 					IsVisible = itemsSelected,

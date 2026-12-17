@@ -5689,4 +5689,31 @@
   <data name="AutomationLogFailed" xml:space="preserve">
     <value>{0} : échec sur {1} ({2})</value>
   </data>
+  <data name="TerminalTitle" xml:space="preserve">
+    <value>Terminal intégré</value>
+  </data>
+  <data name="OpenIntegratedTerminalDescription" xml:space="preserve">
+    <value>Ouvrir un terminal dans NEXUS sur le dossier courant</value>
+  </data>
+  <data name="TerminalShell" xml:space="preserve">
+    <value>Interpréteur</value>
+  </data>
+  <data name="TerminalShellCmd" xml:space="preserve">
+    <value>Invite de commandes</value>
+  </data>
+  <data name="TerminalRestart" xml:space="preserve">
+    <value>Relancer l'interpréteur</value>
+  </data>
+  <data name="TerminalNewWindow" xml:space="preserve">
+    <value>Nouveau terminal</value>
+  </data>
+  <data name="TerminalExited" xml:space="preserve">
+    <value>[Processus terminé avec le code {0}. Appuyez sur Entrée pour relancer.]</value>
+  </data>
+  <data name="TerminalWindowTitle" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="TerminalWebViewError" xml:space="preserve">
+    <value>Le terminal a besoin du runtime WebView2, qui n'a pas pu démarrer.</value>
+  </data>
 </root>
