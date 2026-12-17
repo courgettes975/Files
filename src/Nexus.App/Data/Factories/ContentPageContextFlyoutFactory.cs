@@ -428,6 +428,10 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = !itemsSelected,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenInstantSearch)
+				{
+					IsVisible = !itemsSelected,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(Commands.SaveFileVersion)
 				{
 					IsVisible = itemsSelected && Commands.SaveFileVersion.IsExecutable,
