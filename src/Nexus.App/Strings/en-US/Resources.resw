@@ -6025,4 +6025,76 @@
   <data name="SecureDeleteConfirmContent" xml:space="preserve">
     <value>{0, plural, one {# item} other {# items}} will be overwritten then deleted. They will not go to the Recycle Bin and cannot be recovered. On SSDs and synced cloud folders, the drive may still keep old copies.</value>
   </data>
+  <data name="CompareItems" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CompareItemsDescription" xml:space="preserve">
+    <value>Compare two folders or two files side by side</value>
+  </data>
+  <data name="CompareTitle" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CompareLeft" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="CompareRight" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="CompareSwap" xml:space="preserve">
+    <value>Swap sides</value>
+  </data>
+  <data name="CompareRun" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CompareBackToFolders" xml:space="preserve">
+    <value>Back to folders</value>
+  </data>
+  <data name="CompareOnlyDifferences" xml:space="preserve">
+    <value>Only differences</value>
+  </data>
+  <data name="CompareContent" xml:space="preserve">
+    <value>Compare contents</value>
+  </data>
+  <data name="CompareIgnoreWhitespace" xml:space="preserve">
+    <value>Ignore spaces</value>
+  </data>
+  <data name="CompareRunning" xml:space="preserve">
+    <value>Comparing...</value>
+  </data>
+  <data name="CompareInvalidPaths" xml:space="preserve">
+    <value>Choose two existing folders or two existing files.</value>
+  </data>
+  <data name="CompareSummary" xml:space="preserve">
+    <value>{0, plural, one {# item} other {# items}}, {1, plural, one {# difference} other {# differences}}. Double-click a file present on both sides to compare it.</value>
+  </data>
+  <data name="CompareIdenticalFiles" xml:space="preserve">
+    <value>The files are identical.</value>
+  </data>
+  <data name="CompareDifferentFiles" xml:space="preserve">
+    <value>The files are different.</value>
+  </data>
+  <data name="CompareChangedLines" xml:space="preserve">
+    <value>{0, plural, one {# line differs} other {# lines differ}}</value>
+  </data>
+  <data name="CompareStatusSame" xml:space="preserve">
+    <value>Identical</value>
+  </data>
+  <data name="CompareStatusLeftOnly" xml:space="preserve">
+    <value>Only on the left</value>
+  </data>
+  <data name="CompareStatusRightOnly" xml:space="preserve">
+    <value>Only on the right</value>
+  </data>
+  <data name="CompareStatusDifferent" xml:space="preserve">
+    <value>Different</value>
+  </data>
+  <data name="CompareStatusLeftNewer" xml:space="preserve">
+    <value>Newer on the left</value>
+  </data>
+  <data name="CompareStatusRightNewer" xml:space="preserve">
+    <value>Newer on the right</value>
+  </data>
+  <data name="CompareStatusTypeMismatch" xml:space="preserve">
+    <value>File and folder</value>
+  </data>
 </root>

@@ -468,6 +468,10 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = !itemsSelected,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.CompareItems)
+				{
+					IsVisible = itemsSelected && Commands.CompareItems.IsExecutable,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(Commands.SecureDelete)
 				{
 					IsVisible = itemsSelected && Commands.SecureDelete.IsExecutable,
