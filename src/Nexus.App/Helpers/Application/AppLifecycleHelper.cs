@@ -362,6 +362,7 @@ namespace Files.App.Helpers
 					.AddSingleton<IWindowsCompatibilityService, WindowsCompatibilityService>()
 					.AddSingleton</*IVersionControlService,*/ LibGit2Service>()
 					.AddSingleton<Files.App.Services.Network.LanNetworkService>()
+					.AddSingleton<Files.App.Services.Remote.RemoteConnectionsService>()
 					// ViewModels
 					.AddSingleton<MainPageViewModel>()
 					.AddSingleton<InfoPaneViewModel>()

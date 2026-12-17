@@ -416,6 +416,14 @@ namespace Files.App.Data.Factories
 				{
 					IsVisible = !itemsSelected,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.SendToRemote)
+				{
+					IsVisible = itemsSelected && Commands.SendToRemote.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenRemoteConnections)
+				{
+					IsVisible = !itemsSelected,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(ModifiableCommands.DeleteItem)
 				{
 					IsVisible = itemsSelected,
