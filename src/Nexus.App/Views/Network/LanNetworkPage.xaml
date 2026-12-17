@@ -146,12 +146,13 @@
 						</DataTemplate>
 					</ListView.ItemTemplate>
 				</ListView>
-				<StackPanel
-					Grid.Row="2"
-					Orientation="Horizontal"
-					Spacing="8">
-					<Button Command="{x:Bind ViewModel.OpenReceiveFolderCommand}" Content="{helpers:ResourceString Name=LanOpenReceiveFolder}" />
-					<Button Command="{x:Bind ViewModel.DisableCommand}" Content="{helpers:ResourceString Name=LanDisable}" />
+				<StackPanel Grid.Row="2" Spacing="4">
+					<CheckBox Content="{helpers:ResourceString Name=LanReceiveClipboard}" IsChecked="{x:Bind ViewModel.Service.ReceiveClipboard, Mode=TwoWay}" />
+					<CheckBox Content="{helpers:ResourceString Name=LanAutoShareClipboard}" IsChecked="{x:Bind ViewModel.Service.AutoShareClipboard, Mode=TwoWay}" />
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<Button Command="{x:Bind ViewModel.OpenReceiveFolderCommand}" Content="{helpers:ResourceString Name=LanOpenReceiveFolder}" />
+						<Button Command="{x:Bind ViewModel.DisableCommand}" Content="{helpers:ResourceString Name=LanDisable}" />
+					</StackPanel>
 				</StackPanel>
 			</Grid>
 
@@ -279,6 +280,7 @@
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="*" />
 						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="Auto" />
 					</Grid.ColumnDefinitions>
 					<TextBox
 						x:Name="MessageTextBox"
@@ -291,6 +293,14 @@
 						Command="{x:Bind ViewModel.SendMessageCommand}"
 						Content="{helpers:ResourceString Name=LanSendMessage}"
 						IsEnabled="{x:Bind ViewModel.CanChat, Mode=OneWay}" />
+					<Button
+						Grid.Column="2"
+						AutomationProperties.Name="{helpers:ResourceString Name=LanSendClipboard}"
+						Command="{x:Bind ViewModel.SendClipboardCommand}"
+						IsEnabled="{x:Bind ViewModel.CanChat, Mode=OneWay}"
+						ToolTipService.ToolTip="{helpers:ResourceString Name=LanSendClipboard}">
+						<FontIcon FontSize="14" Glyph="&#xE77F;" />
+					</Button>
 				</Grid>
 			</Grid>
 		</Grid>

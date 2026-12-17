@@ -33,6 +33,7 @@ namespace Files.App.ViewModels.Network
 			CancelPairingCommand = new RelayCommand(() => _pairingCode?.TrySetResult(null));
 			ForgetCommand = new RelayCommand(Forget);
 			SendMessageCommand = new AsyncRelayCommand(SendMessageAsync);
+			SendClipboardCommand = new AsyncRelayCommand(SendClipboardAsync);
 			SendFilesCommand = new AsyncRelayCommand(SendFilesAsync);
 			CancelTransferCommand = new RelayCommand(() => _transferCancellation?.Cancel());
 			OpenReceiveFolderCommand = new AsyncRelayCommand(OpenReceiveFolderAsync);
@@ -168,6 +169,8 @@ namespace Files.App.ViewModels.Network
 
 		public ICommand SendMessageCommand { get; }
 
+		public ICommand SendClipboardCommand { get; }
+
 		public ICommand SendFilesCommand { get; }
 
 		public ICommand CancelTransferCommand { get; }
@@ -260,6 +263,21 @@ namespace Files.App.ViewModels.Network
 				await Service.SendChatAsync(peer, MessageText.Trim());
 				MessageText = string.Empty;
 				StatusText = string.Empty;
+			}
+			catch (Exception ex)
+			{
+				StatusText = string.Format(Strings.LanSendFailed.GetLocalizedResource(), ex.Message);
+			}
+		}
+
+		private async Task SendClipboardAsync()
+		{
+			if (SelectedPeer is not { } peer)
+				return;
+
+			try
+			{
+				StatusText = await Service.SendClipboardAsync(peer, CancellationToken.None);
 			}
 			catch (Exception ex)
 			{

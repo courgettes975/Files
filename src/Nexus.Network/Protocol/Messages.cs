@@ -23,6 +23,8 @@ public enum MessageType
 	ShareBrowse = 14,
 	ShareEntries = 15,
 	ShareFileRequest = 16,
+	ClipboardPush = 17,
+	ClipboardAck = 18,
 }
 
 /// <summary>
@@ -129,6 +131,9 @@ public sealed class FrameHeader
 	public List<ShareInfo>? Shares { get; set; }
 
 	public List<ShareEntry>? Entries { get; set; }
+
+	/// <summary>Clipboard: format of the bytes that follow the header ("image/png"), or null for text only.</summary>
+	public string? ContentType { get; set; }
 }
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, UseStringEnumConverter = true)]

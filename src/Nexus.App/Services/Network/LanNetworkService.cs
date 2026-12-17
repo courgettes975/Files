@@ -82,6 +82,8 @@ namespace Files.App.Services.Network
 					ShareProvider = Shares,
 				};
 				node.ChatReceived += Node_ChatReceived;
+				if (ReceiveClipboard)
+					node.ClipboardReceived += Node_ClipboardReceived;
 				node.TransferReceived += Node_TransferReceived;
 				node.PeerPaired += Node_PeerPaired;
 
@@ -106,6 +108,7 @@ namespace Files.App.Services.Network
 				_discovery = discovery;
 				_profile.IsEnabled = true;
 				StartAutoSync();
+				Dispatcher.TryEnqueue(ApplyAutoShareClipboard);
 
 				var trustedPeers = _profile.TrustStore.GetAll();
 				Dispatcher.TryEnqueue(() =>
@@ -136,6 +139,7 @@ namespace Files.App.Services.Network
 
 				_discovery = null;
 				_node = null;
+				Dispatcher.TryEnqueue(ApplyAutoShareClipboard);
 				if (_profile is not null)
 					_profile.IsEnabled = false;
 
