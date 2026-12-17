@@ -137,8 +137,8 @@ namespace Files.App.Server
 		{
 			var assetFolder = appEnvironment.Contains("preview", StringComparison.Ordinal) ? "Preview"
 				: appEnvironment.Contains("stable", StringComparison.Ordinal) ? "Release" : "Dev";
-			_Icon = new(System.IO.Path.Combine(Package.Current.InstalledPath, "Assets", "AppTiles", assetFolder, "Logo.ico"));
-			_Tooltip = $"{Package.Current.DisplayName}{(Environment.IsPrivilegedProcess ? $" ({resources.GetString("FilesRunningAsAdmin")})" : string.Empty)}";
+			_Icon = new(System.IO.Path.Combine(AppStorage.InstalledPath, "Assets", "AppTiles", assetFolder, "Logo.ico"));
+			_Tooltip = $"{AppStorage.DisplayName}{(Environment.IsPrivilegedProcess ? $" ({resources.GetString("FilesRunningAsAdmin")})" : string.Empty)}";
 			_taskbarRestartMessageId = PInvoke.RegisterWindowMessage("TaskbarCreated");
 
 			Id = (appEnvironment, Environment.IsPrivilegedProcess) switch

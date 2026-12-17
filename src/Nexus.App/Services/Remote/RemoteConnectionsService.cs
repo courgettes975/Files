@@ -21,7 +21,7 @@ namespace Files.App.Services.Remote
 
 		public RemoteConnectionsService()
 		{
-			_store = new RemoteConnectionStore(Path.Combine(ApplicationData.Current.LocalFolder.Path, "Remote"));
+			_store = new RemoteConnectionStore(Path.Combine(AppStorage.LocalFolderPath, "Remote"));
 			Connections = new(_store.Connections);
 		}
 

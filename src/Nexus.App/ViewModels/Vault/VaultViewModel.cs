@@ -46,7 +46,7 @@ namespace Files.App.ViewModels.Vault
 		public VaultViewModel()
 		{
 			_autoLock.Tick += (_, _) => Lock();
-			if (ApplicationData.Current.LocalSettings.Values[LastFolderKey] is string last)
+			if (AppStorage.LocalSettings[LastFolderKey] is string last)
 				_VaultFolder = last;
 		}
 
@@ -158,7 +158,7 @@ namespace Files.App.ViewModels.Vault
 			try
 			{
 				_vault = await Task.Run(() => create ? EncryptedVault.Create(folder, password) : EncryptedVault.Open(folder, password));
-				ApplicationData.Current.LocalSettings.Values[LastFolderKey] = folder;
+				AppStorage.LocalSettings[LastFolderKey] = folder;
 				IsUnlocked = true;
 				CleanTempFolders();
 				Refresh();

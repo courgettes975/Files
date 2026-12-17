@@ -21,7 +21,7 @@ namespace Files.App.Services.InstantSearch
 
 		public InstantSearchService()
 		{
-			Index = new FileIndex(Path.Combine(ApplicationData.Current.LocalFolder.Path, "Search", "index.bin"));
+			Index = new FileIndex(Path.Combine(AppStorage.LocalFolderPath, "Search", "index.bin"));
 		}
 
 		public FileIndex Index { get; }

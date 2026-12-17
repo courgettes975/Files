@@ -25,10 +25,10 @@ namespace Files.App.Services.Network
 		/// <summary>Whether paired computers may replace the clipboard of this computer.</summary>
 		public bool ReceiveClipboard
 		{
-			get => ApplicationData.Current.LocalSettings.Values[ReceiveClipboardSetting] is not false;
+			get => AppStorage.LocalSettings[ReceiveClipboardSetting] is not false;
 			set
 			{
-				ApplicationData.Current.LocalSettings.Values[ReceiveClipboardSetting] = value;
+				AppStorage.LocalSettings[ReceiveClipboardSetting] = value;
 				if (_node is { } node)
 				{
 					node.ClipboardReceived -= Node_ClipboardReceived;
@@ -43,10 +43,10 @@ namespace Files.App.Services.Network
 		/// <summary>Whether text and images copied on this computer go to every paired computer online.</summary>
 		public bool AutoShareClipboard
 		{
-			get => ApplicationData.Current.LocalSettings.Values[AutoShareClipboardSetting] is true;
+			get => AppStorage.LocalSettings[AutoShareClipboardSetting] is true;
 			set
 			{
-				ApplicationData.Current.LocalSettings.Values[AutoShareClipboardSetting] = value;
+				AppStorage.LocalSettings[AutoShareClipboardSetting] = value;
 				ApplyAutoShareClipboard();
 				OnPropertyChanged();
 			}

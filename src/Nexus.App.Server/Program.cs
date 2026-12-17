@@ -15,7 +15,7 @@ class Program
 {
 	internal static readonly TaskCompletionSource<bool> ExitSignal = new(TaskCreationOptions.RunContinuationsAsynchronously);
 	private static readonly CancellationTokenSource cancellationTokenSource = new();
-	private static readonly FileLoggerProvider logProvider = new(Path.Combine(ApplicationData.Current.LocalFolder.Path, $"debug_server_{(Environment.IsPrivilegedProcess ? "privileged" : "unprivileged")}.log"));
+	private static readonly FileLoggerProvider logProvider = new(Path.Combine(AppStorage.LocalFolderPath, $"debug_server_{(Environment.IsPrivilegedProcess ? "privileged" : "unprivileged")}.log"));
 	internal static readonly ILogger Logger = logProvider.CreateLogger(nameof(Program));
 
 	static Type[] GetActivatableTypes() =>
