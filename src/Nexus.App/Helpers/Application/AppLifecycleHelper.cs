@@ -126,6 +126,9 @@ namespace Files.App.Helpers
 
 				// Loads the instant search index, then refreshes it in the background
 				_ = SafetyExtensions.IgnoreExceptions(Ioc.Default.GetRequiredService<Files.App.Services.InstantSearch.InstantSearchService>().StartAsync, App.Logger);
+
+				// Loads the operation journal in the background.
+				_ = Ioc.Default.GetRequiredService<Files.App.Services.History.OperationHistoryService>();
 			});
 
 			_ = Task.Run(async () =>
@@ -367,6 +370,7 @@ namespace Files.App.Helpers
 					.AddSingleton<Files.App.Services.Network.LanNetworkService>()
 					.AddSingleton<Files.App.Services.Remote.RemoteConnectionsService>()
 					.AddSingleton<Files.App.Services.InstantSearch.InstantSearchService>()
+					.AddSingleton<Files.App.Services.History.OperationHistoryService>()
 					// ViewModels
 					.AddSingleton<MainPageViewModel>()
 					.AddSingleton<InfoPaneViewModel>()

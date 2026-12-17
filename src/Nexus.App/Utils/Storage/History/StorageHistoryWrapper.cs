@@ -21,6 +21,7 @@ namespace Files.App.Utils.Storage
 				++index;
 				histories.Insert(index, history);
 				histories.RemoveRange(index + 1, histories.Count - index - 1);
+				Ioc.Default.GetService<Files.App.Services.History.OperationHistoryService>()?.Record(history);
 			}
 		}
 

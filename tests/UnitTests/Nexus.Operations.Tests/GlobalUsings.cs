@@ -7,4 +7,5 @@ global using global::System.IO;
 global using global::System.Linq;
 global using global::System.Threading.Tasks;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
+global using Nexus.Operations.History;
 global using Nexus.Operations.Rename;
