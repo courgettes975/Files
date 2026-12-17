@@ -1,7 +1,7 @@
 // Copyright (c) Files Community
 // SPDX-License-Identifier: MPL-2.0
 
-namespace Files.App.Data.Enums
+namespace Nexus.Automation.CommandLine
 {
 	/// <summary>
 	/// Defines constants that specify parsed command line item type on Windows.

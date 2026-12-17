@@ -1,7 +1,10 @@
 // Copyright (c) Files Community
 // Licensed under the MIT License.
 
-namespace Files.App.Utils.CommandLine
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Nexus.Automation.CommandLine
 {
 	/// <summary>
 	/// Represents a parsed command node on Windows.

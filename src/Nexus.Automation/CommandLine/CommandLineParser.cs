@@ -1,16 +1,20 @@
 // Copyright (c) Files Community
 // Licensed under the MIT License.
 
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
+using System.Linq;
 
-namespace Files.App.Utils.CommandLine
+namespace Nexus.Automation.CommandLine
 {
 	/// <summary>
 	/// Provides static helper for parsing of command line arguments on Windows.
 	/// </summary>
 	public sealed class CommandLineParser
 	{
-		internal const string PowerShellFileSystemPrefix = @"Microsoft.PowerShell.Core\FileSystem::";
+		public const string PowerShellFileSystemPrefix = @"Microsoft.PowerShell.Core\FileSystem::";
 
 		/// <summary>
 		/// Parses raw command line string.
