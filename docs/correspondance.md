@@ -154,6 +154,24 @@ Integration dans l'app : service `LanNetworkService` (demarre au lancement si le
 
 Reste a faire : historique de discussion sur disque, regle de pare-feu a l'installation, glisser-deposer vers un poste.
 
+## 11. Fonction 10 : connexions distantes FTP, SFTP, WebDAV (17/12/2026)
+
+| Element | Role |
+|---|---|
+| Nexus.Cloud/Remote/IRemoteFileSystem | Interface commune : lister, telecharger, envoyer, creer un dossier, renommer, supprimer |
+| FtpRemoteFileSystem | FTP et FTPS (TLS explicite) via FluentFTP |
+| SftpRemoteFileSystem | SFTP via SSH.NET (licence MIT), mot de passe ou saisie interactive |
+| WebDavRemoteFileSystem | WebDAV HTTP/HTTPS (PROPFIND, GET, PUT, MKCOL, MOVE, DELETE), authentification Basic ou Digest |
+| RemoteTrustGate | Cle SSH ou certificat non garanti par une autorite : empreinte SHA-256 montree a l'utilisateur, memorisee s'il l'accepte, alerte si elle change |
+| RemoteTransfer | Copie de fichiers et dossiers dans les deux sens, avec progression ; ne remplace jamais un fichier existant ("nom (2).ext") |
+| RemoteConnectionStore | connections.json dans LocalFolder\Remote, sans mot de passe |
+
+Dans l'app : fenetre "Connexions distantes" (clic droit dans un dossier) et "Envoyer vers une connexion distante" (clic droit sur des fichiers). Mots de passe dans le coffre d'identifiants Windows (PasswordVault). Glisser-deposer de fichiers vers la fenetre pour les envoyer, double-clic pour ouvrir un dossier ou un fichier.
+
+Tests : tests/UnitTests/Nexus.Cloud.Tests (serveur WebDAV de test en memoire). FTP, FTPS et SFTP verifies a la main contre de vrais serveurs (pyftpdlib, OpenSSH).
+
+Reste a faire : cles SSH privees, ouverture des connexions SFTP/WebDAV dans un onglet de l'explorateur.
+
 ## 12. Fonction 1 : recherche instantanee (17/12/2026)
 
 | Element | Role |
