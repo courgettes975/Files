@@ -79,6 +79,7 @@ namespace Files.App.Services.Network
 				{
 					TransferRequestHandler = OnTransferRequestedAsync,
 					PairingRequestHandler = OnPairingRequestedAsync,
+					ShareProvider = Shares,
 				};
 				node.ChatReceived += Node_ChatReceived;
 				node.TransferReceived += Node_TransferReceived;
@@ -104,6 +105,7 @@ namespace Files.App.Services.Network
 				_node = node;
 				_discovery = discovery;
 				_profile.IsEnabled = true;
+				StartAutoSync();
 
 				var trustedPeers = _profile.TrustStore.GetAll();
 				Dispatcher.TryEnqueue(() =>
@@ -126,6 +128,7 @@ namespace Files.App.Services.Network
 			await _startLock.WaitAsync();
 			try
 			{
+				StopAutoSync();
 				if (_discovery is not null)
 					await _discovery.DisposeAsync();
 				if (_node is not null)
@@ -200,6 +203,7 @@ namespace Files.App.Services.Network
 
 		private void Discovery_PeerFound(object? sender, PeerInfo peer)
 		{
+			_onlinePeers[peer.Id] = peer;
 			Dispatcher.TryEnqueue(() =>
 			{
 				var item = GetOrAddPeer(peer.Id, peer.DisplayName, peer.MachineName);
@@ -214,6 +218,7 @@ namespace Files.App.Services.Network
 
 		private void Discovery_PeerLost(object? sender, PeerInfo peer)
 		{
+			_onlinePeers.TryRemove(peer.Id, out _);
 			Dispatcher.TryEnqueue(() =>
 			{
 				var item = Peers.FirstOrDefault(p => p.Id == peer.Id);

@@ -5770,4 +5770,97 @@
   <data name="TerminalWebViewError" xml:space="preserve">
     <value>Le terminal a besoin du runtime WebView2, qui n'a pas pu démarrer.</value>
   </data>
+  <data name="SharesTitle" xml:space="preserve">
+    <value>Dossiers partagés</value>
+  </data>
+  <data name="OpenSharedFoldersDescription" xml:space="preserve">
+    <value>Partager des dossiers avec les postes appairés du réseau local, ouvrir les leurs et garder des copies synchronisées</value>
+  </data>
+  <data name="ShareFolderOnLan" xml:space="preserve">
+    <value>Partager sur le réseau local</value>
+  </data>
+  <data name="ShareFolderOnLanDescription" xml:space="preserve">
+    <value>Permettre aux postes appairés du réseau local d'ouvrir et de copier ce dossier (lecture seule)</value>
+  </data>
+  <data name="SharesMine" xml:space="preserve">
+    <value>Mes dossiers partagés</value>
+  </data>
+  <data name="SharesMineHelp" xml:space="preserve">
+    <value>Les postes appairés peuvent ouvrir et copier ces dossiers, jamais les modifier. Le réseau local doit être activé dans la fenêtre Réseau local.</value>
+  </data>
+  <data name="SharesAdd" xml:space="preserve">
+    <value>Partager un dossier</value>
+  </data>
+  <data name="SharesStop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="SharesNetwork" xml:space="preserve">
+    <value>Sur le réseau</value>
+  </data>
+  <data name="SharesPeer" xml:space="preserve">
+    <value>Poste</value>
+  </data>
+  <data name="SharesFolder" xml:space="preserve">
+    <value>Dossier partagé</value>
+  </data>
+  <data name="SharesRefresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="SharesUp" xml:space="preserve">
+    <value>Dossier parent</value>
+  </data>
+  <data name="SharesDownload" xml:space="preserve">
+    <value>Copier dans Téléchargements</value>
+  </data>
+  <data name="SharesSubscribe" xml:space="preserve">
+    <value>Garder une copie synchronisée</value>
+  </data>
+  <data name="SharesSyncs" xml:space="preserve">
+    <value>Copies synchronisées</value>
+  </data>
+  <data name="SharesSyncsHelp" xml:space="preserve">
+    <value>Ces dossiers reçoivent les fichiers nouveaux et modifiés du dossier partagé d'un poste, toutes les 15 minutes quand il est en ligne. Rien n'est jamais supprimé ici. Si un fichier a changé des deux côtés, le vôtre est gardé et le sien est enregistré à côté.</value>
+  </data>
+  <data name="SharesAuto" xml:space="preserve">
+    <value>Automatique</value>
+  </data>
+  <data name="SharesSyncNow" xml:space="preserve">
+    <value>Synchroniser</value>
+  </data>
+  <data name="SharesLastSync" xml:space="preserve">
+    <value>Dernière synchronisation : {0}</value>
+  </data>
+  <data name="SharesNeverSynced" xml:space="preserve">
+    <value>Jamais synchronisé</value>
+  </data>
+  <data name="SharesShared" xml:space="preserve">
+    <value>{0} est partagé avec les postes appairés.</value>
+  </data>
+  <data name="SharesNetworkOff" xml:space="preserve">
+    <value>Le réseau local est désactivé. Activez-le dans la fenêtre Réseau local.</value>
+  </data>
+  <data name="SharesNoPeer" xml:space="preserve">
+    <value>Aucun poste appairé n'est en ligne.</value>
+  </data>
+  <data name="SharesPeerHasNone" xml:space="preserve">
+    <value>{0} ne partage aucun dossier avec vous.</value>
+  </data>
+  <data name="SharesDownloading" xml:space="preserve">
+    <value>Copie de {0}...</value>
+  </data>
+  <data name="SharesDownloaded" xml:space="preserve">
+    <value>{0} fichiers copiés dans {1}</value>
+  </data>
+  <data name="SharesSyncDone" xml:space="preserve">
+    <value>Synchronisé : {0} fichiers copiés, {1} conflits</value>
+  </data>
+  <data name="SharesSyncFailed" xml:space="preserve">
+    <value>{0} fichiers copiés, {1} en échec : {2}</value>
+  </data>
+  <data name="SharesCancelled" xml:space="preserve">
+    <value>Annulé</value>
+  </data>
+  <data name="SharesSelectFirst" xml:space="preserve">
+    <value>Sélectionnez d'abord des fichiers ou des dossiers.</value>
+  </data>
 </root>
