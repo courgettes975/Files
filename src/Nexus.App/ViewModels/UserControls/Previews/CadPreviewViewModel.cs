@@ -32,14 +32,17 @@ namespace Files.App.ViewModels.Previews
 		{
 			var details = new List<FileProperty>();
 			var token = LoadCancelledTokenSource.Token;
+			if (Item.ItemPath is not { Length: > 0 } path)
+				return details;
+
 			try
 			{
-				if (Item.FileExtension.Equals(".ifc", StringComparison.OrdinalIgnoreCase))
+				if (string.Equals(Item.FileExtension, ".ifc", StringComparison.OrdinalIgnoreCase))
 				{
-					if (await Task.Run(() => IfcSummary.Read(Item.ItemPath, token), token) is { } ifc)
+					if (await Task.Run(() => IfcSummary.Read(path, token), token) is { } ifc)
 						AddIfc(ifc, details);
 				}
-				else if (await Task.Run(() => DwgInfo.Read(Item.ItemPath), token) is { } dwg)
+				else if (await Task.Run(() => DwgInfo.Read(path), token) is { } dwg)
 				{
 					Add(Strings.CadDwgVersion.GetLocalizedResource(), $"AutoCAD {dwg.Release} ({dwg.VersionCode})", "CadDwgVersion", details);
 					if (dwg.Thumbnail is { } bytes)

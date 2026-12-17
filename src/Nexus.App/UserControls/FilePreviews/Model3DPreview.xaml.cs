@@ -28,7 +28,7 @@ namespace Files.App.UserControls.FilePreviews
 			try
 			{
 				await WebViewControl.EnsureCoreWebView2Async(await WebViewEnvironment.GetAsync());
-				if (WebViewControl.CoreWebView2 is not { } core || System.IO.Path.GetDirectoryName(ViewModel.Item.ItemPath) is not { } folder)
+				if (WebViewControl.CoreWebView2 is not { } core || ViewModel.Item.ItemPath is not { Length: > 0 } path || System.IO.Path.GetDirectoryName(path) is not { } folder)
 					return;
 
 				core.Settings.AreDevToolsEnabled = false;
@@ -40,7 +40,7 @@ namespace Files.App.UserControls.FilePreviews
 				core.SetVirtualHostNameToFolderMapping(ModelHost, folder, CoreWebView2HostResourceAccessKind.Allow);
 
 				var theme = ActualTheme == ElementTheme.Light ? "light" : "dark";
-				WebViewControl.Source = new Uri($"https://{ViewerHost}/index.html?theme={theme}&file={Uri.EscapeDataString(ViewModel.Item.Name)}");
+				WebViewControl.Source = new Uri($"https://{ViewerHost}/index.html?theme={theme}&file={Uri.EscapeDataString(System.IO.Path.GetFileName(path))}");
 			}
 			catch (Exception ex)
 			{
