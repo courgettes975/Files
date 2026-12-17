@@ -5320,4 +5320,100 @@
   <data name="InstantSearchCannotOpen" xml:space="preserve">
     <value>Impossible d'ouvrir {0} : il a peut-être été déplacé ou supprimé.</value>
   </data>
+  <data name="BulkRenameTitle" xml:space="preserve">
+    <value>Renommage avancé</value>
+  </data>
+  <data name="OpenBulkRenameDescription" xml:space="preserve">
+    <value>Renommer les éléments sélectionnés avec un modèle, un compteur, des dates et rechercher-remplacer</value>
+  </data>
+  <data name="BulkRenamePattern" xml:space="preserve">
+    <value>Modèle de nom</value>
+  </data>
+  <data name="BulkRenameTokensHelp" xml:space="preserve">
+    <value>{name} nom actuel, {n:3} compteur sur 3 chiffres, {date:yyyy-MM-dd} date de modification, {exif:yyyy-MM-dd} date de prise de vue, {parent} nom du dossier</value>
+  </data>
+  <data name="BulkRenameFind" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="BulkRenameReplace" xml:space="preserve">
+    <value>Remplacer par</value>
+  </data>
+  <data name="BulkRenameUseRegex" xml:space="preserve">
+    <value>Expression régulière</value>
+  </data>
+  <data name="BulkRenameMatchCase" xml:space="preserve">
+    <value>Respecter la casse</value>
+  </data>
+  <data name="BulkRenameCase" xml:space="preserve">
+    <value>Casse</value>
+  </data>
+  <data name="BulkRenameCaseKeep" xml:space="preserve">
+    <value>Conserver</value>
+  </data>
+  <data name="BulkRenameCaseLower" xml:space="preserve">
+    <value>minuscules</value>
+  </data>
+  <data name="BulkRenameCaseUpper" xml:space="preserve">
+    <value>MAJUSCULES</value>
+  </data>
+  <data name="BulkRenameCaseTitle" xml:space="preserve">
+    <value>Première Lettre De Chaque Mot</value>
+  </data>
+  <data name="BulkRenameCaseSentence" xml:space="preserve">
+    <value>Première lettre de la phrase</value>
+  </data>
+  <data name="BulkRenameLowerExtension" xml:space="preserve">
+    <value>Extension en minuscules</value>
+  </data>
+  <data name="BulkRenameCounterStart" xml:space="preserve">
+    <value>Début du compteur</value>
+  </data>
+  <data name="BulkRenameCounterStep" xml:space="preserve">
+    <value>Pas du compteur</value>
+  </data>
+  <data name="BulkRenameSort" xml:space="preserve">
+    <value>Ordre</value>
+  </data>
+  <data name="BulkRenameSortName" xml:space="preserve">
+    <value>Par nom</value>
+  </data>
+  <data name="BulkRenameSortDate" xml:space="preserve">
+    <value>Par date de modification</value>
+  </data>
+  <data name="BulkRenameOldName" xml:space="preserve">
+    <value>Nom actuel</value>
+  </data>
+  <data name="BulkRenameNewName" xml:space="preserve">
+    <value>Nouveau nom</value>
+  </data>
+  <data name="BulkRenameApply" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="BulkRenameUndo" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="BulkRenameSummary" xml:space="preserve">
+    <value>{0} prêts sur {1}, {2} problèmes</value>
+  </data>
+  <data name="BulkRenameInvalidRegex" xml:space="preserve">
+    <value>L'expression régulière n'est pas valide.</value>
+  </data>
+  <data name="BulkRenameDone" xml:space="preserve">
+    <value>{0} éléments renommés.</value>
+  </data>
+  <data name="BulkRenameUndone" xml:space="preserve">
+    <value>{0} éléments restaurés.</value>
+  </data>
+  <data name="BulkRenameFailed" xml:space="preserve">
+    <value>Échec du renommage, rien n'a été modifié : {0}</value>
+  </data>
+  <data name="BulkRenameInvalid" xml:space="preserve">
+    <value>Nom non valide</value>
+  </data>
+  <data name="BulkRenameDuplicate" xml:space="preserve">
+    <value>Même nom qu'un autre élément</value>
+  </data>
+  <data name="BulkRenameExists" xml:space="preserve">
+    <value>Un élément de ce nom existe déjà</value>
+  </data>
 </root>

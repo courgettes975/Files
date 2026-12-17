@@ -5326,4 +5326,100 @@
   <data name="InstantSearchCannotOpen" xml:space="preserve">
     <value>Cannot open {0}: it may have been moved or deleted.</value>
   </data>
+  <data name="BulkRenameTitle" xml:space="preserve">
+    <value>Advanced rename</value>
+  </data>
+  <data name="OpenBulkRenameDescription" xml:space="preserve">
+    <value>Rename the selected items with a pattern, a counter, dates and find and replace</value>
+  </data>
+  <data name="BulkRenamePattern" xml:space="preserve">
+    <value>Name pattern</value>
+  </data>
+  <data name="BulkRenameTokensHelp" xml:space="preserve">
+    <value>{name} current name, {n:3} counter on 3 digits, {date:yyyy-MM-dd} modified date, {exif:yyyy-MM-dd} photo date, {parent} folder name</value>
+  </data>
+  <data name="BulkRenameFind" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="BulkRenameReplace" xml:space="preserve">
+    <value>Replace with</value>
+  </data>
+  <data name="BulkRenameUseRegex" xml:space="preserve">
+    <value>Regular expression</value>
+  </data>
+  <data name="BulkRenameMatchCase" xml:space="preserve">
+    <value>Match case</value>
+  </data>
+  <data name="BulkRenameCase" xml:space="preserve">
+    <value>Case</value>
+  </data>
+  <data name="BulkRenameCaseKeep" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="BulkRenameCaseLower" xml:space="preserve">
+    <value>lowercase</value>
+  </data>
+  <data name="BulkRenameCaseUpper" xml:space="preserve">
+    <value>UPPERCASE</value>
+  </data>
+  <data name="BulkRenameCaseTitle" xml:space="preserve">
+    <value>Title Case</value>
+  </data>
+  <data name="BulkRenameCaseSentence" xml:space="preserve">
+    <value>Sentence case</value>
+  </data>
+  <data name="BulkRenameLowerExtension" xml:space="preserve">
+    <value>Lowercase extension</value>
+  </data>
+  <data name="BulkRenameCounterStart" xml:space="preserve">
+    <value>Counter start</value>
+  </data>
+  <data name="BulkRenameCounterStep" xml:space="preserve">
+    <value>Counter step</value>
+  </data>
+  <data name="BulkRenameSort" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="BulkRenameSortName" xml:space="preserve">
+    <value>By name</value>
+  </data>
+  <data name="BulkRenameSortDate" xml:space="preserve">
+    <value>By modified date</value>
+  </data>
+  <data name="BulkRenameOldName" xml:space="preserve">
+    <value>Current name</value>
+  </data>
+  <data name="BulkRenameNewName" xml:space="preserve">
+    <value>New name</value>
+  </data>
+  <data name="BulkRenameApply" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="BulkRenameUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="BulkRenameSummary" xml:space="preserve">
+    <value>{0} ready of {1}, {2} problems</value>
+  </data>
+  <data name="BulkRenameInvalidRegex" xml:space="preserve">
+    <value>The regular expression is not valid.</value>
+  </data>
+  <data name="BulkRenameDone" xml:space="preserve">
+    <value>{0} items renamed.</value>
+  </data>
+  <data name="BulkRenameUndone" xml:space="preserve">
+    <value>{0} items restored.</value>
+  </data>
+  <data name="BulkRenameFailed" xml:space="preserve">
+    <value>Rename failed, nothing was changed: {0}</value>
+  </data>
+  <data name="BulkRenameInvalid" xml:space="preserve">
+    <value>Invalid name</value>
+  </data>
+  <data name="BulkRenameDuplicate" xml:space="preserve">
+    <value>Same name as another item</value>
+  </data>
+  <data name="BulkRenameExists" xml:space="preserve">
+    <value>An item with this name already exists</value>
+  </data>
 </root>

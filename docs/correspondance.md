@@ -185,3 +185,14 @@ Mesure (Linux, 115 000 fichiers) : indexation 1,9 s, 21 Mo de memoire, recherche
 Dans l'app : fenetre "Recherche instantanee" (Ctrl+Alt+F, ou clic droit dans un dossier). Dossiers indexes par defaut : Bureau, Documents, Telechargements, Images, Musique, Videos, OneDrive ; modifiables dans la fenetre.
 
 Reste a faire : integrer les resultats a la barre de recherche de l'explorateur, index du contenu (aujourd'hui lu a la demande).
+
+## 13. Renommage en masse (17/12/2026)
+
+Fonction 2 de la feuille de route.
+
+- Moteur : `src/Nexus.Operations/Rename/` (RenamePlanner, RenameExecutor, ExifDate). Aucune dependance a l'app.
+- Modele de nom : `{name}`, `{n:3}` (compteur), `{date:format}` (date de modification), `{exif:format}` (date de prise de vue JPEG), `{parent}`.
+- Rechercher-remplacer en texte ou en expression reguliere, casse, extension en minuscules, compteur (debut et pas), ordre par nom ou par date.
+- Apercu en direct avec les conflits (nom invalide, doublon, element deja present). Le renommage se fait en deux temps par noms temporaires, avec retour arriere en cas d'echec, et il peut etre annule.
+- App : fenetre "Renommage avance" (`Views/BulkRename`), commande `OpenBulkRename` (Ctrl+Maj+F2 et clic droit). Le renommage simple (F2) et l'ancienne boite de dialogue restent inchanges.
+- Tests : `tests/UnitTests/Nexus.Operations.Tests` (12 tests).
