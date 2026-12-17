@@ -33,10 +33,10 @@ jobs:
       WORKING_DIR:                '${{ github.workspace }}' # D:\a\Files\Files\
       ARTIFACTS_STAGING_DIR:      '${{ github.workspace }}\artifacts'
       APPX_PACKAGE_DIR:           '${{ github.workspace }}\artifacts\AppxPackages\'
-      APP_PROJECT_PATH:           'src\Files.App\Files.App.csproj'
-      PACKAGE_MANIFEST_PATH:      'src\Files.App\Package.appxmanifest'
-      LAUNCHER_PROJECT_PATH:      'src\Files.App.Launcher\Files.App.Launcher.vcxproj'
-      TEST_PROJECT_PATH:          'tests\Files.InteractionTests\Files.InteractionTests.csproj'
+      APP_PROJECT_PATH:           'src\Nexus.App\Nexus.App.csproj'
+      PACKAGE_MANIFEST_PATH:      'src\Nexus.App\Package.appxmanifest'
+      LAUNCHER_PROJECT_PATH:      'src\Nexus.App.Launcher\Nexus.App.Launcher.vcxproj'
+      TEST_PROJECT_PATH:          'tests\Nexus.IntegrationTests\Nexus.IntegrationTests.csproj'
       APP_INSTALLER_SIDELOAD_URL: 'https://cdn.files.community/files/preview/'
 
     steps:
@@ -109,7 +109,7 @@ jobs:
         endpoint: https://eus.codesigning.azure.net/
         signing-account-name: ${{ secrets.SIGNING_ACCOUNT_NAME }}
         certificate-profile-name: ${{ secrets.SIGNING_PROFILE_NAME }}
-        files-folder: ${{ github.workspace }}\src\Files.App\Assets\FilesOpenDialog
+        files-folder: ${{ github.workspace }}\src\Nexus.App\Assets\FilesOpenDialog
         files-folder-filter: "*.exe"
         files-folder-recurse: false
         file-digest: SHA256
@@ -152,7 +152,7 @@ jobs:
       run: |
         if (-not $env:SENTRY_AUTH_TOKEN) { Write-Host 'SENTRY_AUTH_TOKEN not set; skipping symbol upload'; exit 0 }
         npm install --global @sentry/cli@3
-        sentry-cli debug-files upload --org files-org --project files-app src\Files.App\bin src\Files.App\obj
+        sentry-cli debug-files upload --org files-org --project files-app src\Nexus.App\bin src\Nexus.App\obj
       env:
         SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 

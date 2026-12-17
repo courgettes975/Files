@@ -43,20 +43,20 @@ Before changing a server feature, its WinRT contract, or client code that calls 
 
 ```text
 /src
-├── Files.App                    Main WinUI app
-├── Files.App.Controls           Shared app controls
-├── Files.Storage                Storage, implementations, and shared app Win32 interop
-├── Files.App.BackgroundTasks    Background task project
-├── Files.App.Server             App service/server project
-├── Files.SourceGenerators       Roslyn source generators and analyzers
-└── Files.Shared                 Shared attributes, extensions, and common code
+├── Nexus.App                    Main WinUI app (assembly Files, namespace Files.App)
+├── Nexus.UI                     Shared app controls (Files.App.Controls)
+├── Nexus.FileSystem             Storage, implementations, and shared app Win32 interop (Files.Storage)
+├── Nexus.App.BackgroundTasks    Background task project (Files.App.BackgroundTasks)
+├── Nexus.App.Server             App service/server project (Files.App.Server)
+├── Nexus.SourceGenerators       Roslyn source generators and analyzers (Files.SourceGenerators)
+├── Nexus.Core                   Shared attributes, extensions, and common code (Files.Shared)
+└── Nexus.<Module>               NEXUS modules (Navigation, Operations, Search, ...)
 ```
 
 ```text
 /tests
-├── Files.App.UITests
-├── Files.App.UnitTests
-└── Files.InteractionTests
+├── UITests/Nexus.UITests
+└── IntegrationTests/Nexus.IntegrationTests
 ```
 
 ## Build
@@ -270,6 +270,8 @@ These are marshaller-level semantics, not a guarantee about every cross-process 
 Recheck version-dependent details when upgrading C#/WinRT; do not turn an observation about one projection or transport into a universal WinRT rule.
 
 ## NEXUS
+
+Project folders and files use NEXUS names, but each renamed project keeps its original `AssemblyName`, `RootNamespace` and `ProjectName` (shown in parentheses above), so namespaces, WinRT identities, PRI/XAML paths and package payload names are unchanged. Paths in this file that still say `src/Files.*` map to the `src/Nexus.*` folders above.
 
 This repository is NEXUS, a fork of Files. Target layout and migration plan: `docs/correspondance.md`.
 

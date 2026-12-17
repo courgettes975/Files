@@ -2,6 +2,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
+        <!--  Keep the original build identity (assembly, namespace, PRI/XAML paths)  -->
+        <AssemblyName>Files.SourceGenerators</AssemblyName>
+        <RootNamespace>Files.SourceGenerators</RootNamespace>
+        <ProjectName>Files.SourceGenerators</ProjectName>
         <TargetFramework>netstandard2.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>

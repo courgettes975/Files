@@ -13,7 +13,7 @@ Explorateur de fichiers pour Windows (WinUI 3 / .NET 10), fork de [Files](https:
 
 ```
 src/
-  Files.*                    Projets d'origine de Files (renommes en phase 2)
+  Nexus.App, Nexus.UI, ...   Projets d origine de Files, renommes (assemblies inchangees)
   Nexus.<Module>/            Modules NEXUS (Navigation, Operations, Search, Preview, Archives,
                              Cloud, Network, Git, Automation, Plugins, Security, Settings, Localization)
 tests/                       UnitTests, IntegrationTests, UITests, PerformanceTests
@@ -24,7 +24,7 @@ La correspondance entre le code de Files et les modules NEXUS est dans [docs/cor
 
 ## Build
 
-Windows 10/11, Visual Studio 2022 ou plus recent avec les charges de travail .NET desktop et WinUI, SDK .NET 10. Ouvrir `Files.slnx`.
+Windows 10/11, Visual Studio 2022 ou plus recent avec les charges de travail .NET desktop et WinUI, SDK .NET 10. Ouvrir `Files.slnx` depuis la "Developer PowerShell for VS" (vswhere doit etre dans le PATH).
 
 ## Licence
 

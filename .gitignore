@@ -408,4 +408,4 @@ FodyWeavers.xsd
 # JetBrains Rider
 *.sln.iml
 .idea/
-src/Files.App/Assets/FilesOpenDialog/Files.App.Launcher.exe.sha256
+src/Nexus.App/Assets/FilesOpenDialog/Files.App.Launcher.exe.sha256

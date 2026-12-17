@@ -87,7 +87,7 @@ Fonctions neuves, Files n'a rien d'equivalent.
 - Modules et namespaces : Nexus.<Module> (src/Nexus.*).
 - Nom affiche : "NEXUS - Dev" dans Package.appxmanifest.
 - Inchange en phase 1 : identite de paquet (FilesDev, utilisee par Constants.Distributions et la recherche IA), projets Files.* et chaine "Files" des 49 fichiers de langue. A renommer en phase 2.
-- Depot GitHub : a renommer en NEXUS (Settings du depot).
+- Depot GitHub : renomme en courgettes975/NEXUS (17/12/2026).
 
 ## 7. Feuille de route des fonctions (17/12/2026)
 
@@ -107,3 +107,20 @@ Validees par Richard. A coder apres la phase 2 (extraction des modules).
 | 10 | Connexions distantes FTP, SFTP, WebDAV | Nexus.Network, Nexus.Cloud | FTP via FluentFTP |
 
 Ordre propose : 10, 1, 2, 8, 3, 6, 9, puis les fonctions reseau 4 et 5 (apres transfert/chat LAN), et 7.
+
+## 8. Phase 2a : renommage des projets (17/12/2026)
+
+| Ancien | Nouveau |
+|---|---|
+| src/Files.App | src/Nexus.App |
+| src/Files.App.Controls | src/Nexus.UI |
+| src/Files.Shared | src/Nexus.Core |
+| src/Files.Storage | src/Nexus.FileSystem |
+| src/Files.SourceGenerators | src/Nexus.SourceGenerators |
+| src/Files.App.Server | src/Nexus.App.Server |
+| src/Files.App.BackgroundTasks | src/Nexus.App.BackgroundTasks |
+| src/Files.App.Launcher / OpenDialog / SaveDialog | src/Nexus.App.Launcher / OpenDialog / SaveDialog |
+| tests/Files.App.UITests | tests/UITests/Nexus.UITests |
+| tests/Files.InteractionTests | tests/IntegrationTests/Nexus.IntegrationTests |
+
+Les noms d'assemblies, namespaces (Files.*), identites WinRT et noms des exe/dll restent ceux de Files : les changer touche plus de 1 200 fichiers et le contrat du serveur WinRT, a faire plus tard si besoin. Prochaine etape (2b) : extraire les modules de Nexus.App un par un, avec un build apres chaque module.
