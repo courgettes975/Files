@@ -5246,13 +5246,10 @@
     <value>Faire confiance à ce serveur ?</value>
   </data>
   <data name="RemoteTrustMessage" xml:space="preserve">
-    <value>Aucune autorité ne garantit l'identité de {0}. Vérifiez que cette empreinte est bien celle du serveur avant de continuer :
-{1}</value>
+    <value>Aucune autorité ne garantit l'identité de {0}. Vérifiez que cette empreinte est bien celle du serveur avant de continuer :</value>
   </data>
   <data name="RemoteTrustChangedMessage" xml:space="preserve">
-    <value>Attention : la clé de {0} a changé depuis la dernière connexion. Quelqu'un intercepte peut-être la connexion.
-Ancienne : {1}
-Nouvelle : {2}</value>
+    <value>Attention : la clé de {0} a changé depuis la dernière connexion. Quelqu'un intercepte peut-être la connexion.</value>
   </data>
   <data name="RemoteTrust" xml:space="preserve">
     <value>Faire confiance</value>
@@ -5262,5 +5259,11 @@ Nouvelle : {2}</value>
   </data>
   <data name="RemoteDropHint" xml:space="preserve">
     <value>Envoyer vers le serveur</value>
+  </data>
+  <data name="RemoteTrustPrevious" xml:space="preserve">
+    <value>Ancienne : {0}</value>
+  </data>
+  <data name="RemoteTrustNew" xml:space="preserve">
+    <value>Nouvelle : {0}</value>
   </data>
 </root>

@@ -5252,13 +5252,10 @@
     <value>Trust this server?</value>
   </data>
   <data name="RemoteTrustMessage" xml:space="preserve">
-    <value>No authority vouches for {0}. Check that this fingerprint is the server's before you continue:
-{1}</value>
+    <value>No authority vouches for {0}. Check that this fingerprint is the server's before you continue:</value>
   </data>
   <data name="RemoteTrustChangedMessage" xml:space="preserve">
-    <value>Warning: the key of {0} has changed since the last connection. Someone may be intercepting the connection.
-Previous: {1}
-New: {2}</value>
+    <value>Warning: the key of {0} has changed since the last connection. Someone may be intercepting the connection.</value>
   </data>
   <data name="RemoteTrust" xml:space="preserve">
     <value>Trust</value>
@@ -5268,5 +5265,11 @@ New: {2}</value>
   </data>
   <data name="RemoteDropHint" xml:space="preserve">
     <value>Send to the server</value>
+  </data>
+  <data name="RemoteTrustPrevious" xml:space="preserve">
+    <value>Previous: {0}</value>
+  </data>
+  <data name="RemoteTrustNew" xml:space="preserve">
+    <value>New: {0}</value>
   </data>
 </root>

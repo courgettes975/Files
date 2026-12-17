@@ -33,9 +33,15 @@ namespace Files.App.Views.Remote
 
 		public async Task<bool> ConfirmTrustAsync(RemoteTrustRequest request)
 		{
+			// Resource values stay on one line; the line breaks are added here.
 			var message = request.HasChanged
-				? string.Format(Strings.RemoteTrustChangedMessage.GetLocalizedResource(), request.Host, request.PreviousFingerprint, request.Fingerprint)
-				: string.Format(Strings.RemoteTrustMessage.GetLocalizedResource(), request.Host, request.Fingerprint);
+				? string.Join(Environment.NewLine,
+					string.Format(Strings.RemoteTrustChangedMessage.GetLocalizedResource(), request.Host),
+					string.Format(Strings.RemoteTrustPrevious.GetLocalizedResource(), request.PreviousFingerprint),
+					string.Format(Strings.RemoteTrustNew.GetLocalizedResource(), request.Fingerprint))
+				: string.Join(Environment.NewLine,
+					string.Format(Strings.RemoteTrustMessage.GetLocalizedResource(), request.Host),
+					request.Fingerprint);
 
 			var dialog = CreateDialog(Strings.RemoteTrustTitle.GetLocalizedResource(), Strings.RemoteTrust.GetLocalizedResource());
 			dialog.Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };

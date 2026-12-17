@@ -4,7 +4,6 @@
 using FluentFTP.Exceptions;
 using Files.App.Services.Remote;
 using Microsoft.Extensions.Logging;
-using Microsoft.UI.Dispatching;
 using Nexus.Cloud.Remote;
 using Renci.SshNet.Common;
 using System.Collections.ObjectModel;
@@ -23,7 +22,7 @@ namespace Files.App.ViewModels.Remote
 	{
 		private static readonly RemoteProtocol[] Protocols = [RemoteProtocol.Ftp, RemoteProtocol.Ftps, RemoteProtocol.Sftp, RemoteProtocol.WebDav, RemoteProtocol.WebDavs];
 
-		private readonly DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
+		private readonly Microsoft.UI.Dispatching.DispatcherQueue _dispatcher = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
 		private readonly IRemoteDialogs _dialogs;
 		private IRemoteFileSystem? _fileSystem;
 		private CancellationTokenSource? _operation;
