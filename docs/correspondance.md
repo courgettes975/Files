@@ -310,3 +310,15 @@ Files.Storage.AppStorage remplace les appels directs a ApplicationData.Current e
 | Package.Current.Id (nom, famille, version), InstalledPath | "NEXUS.Portable", version de l'assembly, dossier de l'exe |
 
 La detection est automatique (Package.Current leve une exception sans identite de paquet). Limites connues a ce stade : etiquettes et dispositions restent dans HKCU\Software\Files Community\NEXUS.Portable ; la recherche en langage naturel (fonction a acces limite) est desactivee en portable. Etapes suivantes : serveur interne sans manifeste, puis build autonome signe.
+
+## 22. Destruction securisee (17/12/2026)
+
+Fonction 7 de la feuille de route 2. Code dans Nexus.Security/Shred (net10.0, sans dependance a l'app).
+
+| Element | Role |
+|---|---|
+| SecureEraser | Ecrase chaque fichier avec des donnees aleatoires (1 passe par defaut, ecriture directe sur le disque), le vide, le renomme au hasard puis le supprime ; dossiers traites recursivement ; un lien est supprime sans toucher a sa cible ; les erreurs sont listees sans arreter le reste |
+
+Dans l'app : clic droit sur des elements, "Destruction securisee", avec confirmation (pas de Corbeille). Progression et annulation dans le centre d'etat. Limite : sur SSD et dossiers cloud synchronises, le disque peut garder d'anciens blocs.
+
+Tests : tests/UnitTests/Nexus.Security.Tests/ShredTests.cs (5 tests, tournent aussi sous Linux).

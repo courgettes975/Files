@@ -6013,4 +6013,16 @@
   <data name="DefaultExplorerPromptContent" xml:space="preserve">
     <value>Folders opened from Windows (desktop, shortcuts, Win+E) will open in NEXUS. Windows will ask for administrator permission. You can change this later in Settings &gt; Advanced.</value>
   </data>
+  <data name="SecureDelete" xml:space="preserve">
+    <value>Shred</value>
+  </data>
+  <data name="SecureDeleteDescription" xml:space="preserve">
+    <value>Overwrite the selected items before deleting them, so they cannot be recovered</value>
+  </data>
+  <data name="SecureDeleteConfirmTitle" xml:space="preserve">
+    <value>Shred permanently?</value>
+  </data>
+  <data name="SecureDeleteConfirmContent" xml:space="preserve">
+    <value>{0, plural, one {# item} other {# items}} will be overwritten then deleted. They will not go to the Recycle Bin and cannot be recovered. On SSDs and synced cloud folders, the drive may still keep old copies.</value>
+  </data>
 </root>

@@ -6007,4 +6007,16 @@
   <data name="DefaultExplorerPromptContent" xml:space="preserve">
     <value>Les dossiers ouverts depuis Windows (bureau, raccourcis, Win+E) s'ouvriront dans NEXUS. Windows demandera l'autorisation administrateur. Vous pourrez changer ce choix dans Paramètres &gt; Avancé.</value>
   </data>
+  <data name="SecureDelete" xml:space="preserve">
+    <value>Destruction sécurisée</value>
+  </data>
+  <data name="SecureDeleteDescription" xml:space="preserve">
+    <value>Écraser les éléments sélectionnés avant de les supprimer, pour qu'ils ne puissent pas être récupérés</value>
+  </data>
+  <data name="SecureDeleteConfirmTitle" xml:space="preserve">
+    <value>Détruire définitivement ?</value>
+  </data>
+  <data name="SecureDeleteConfirmContent" xml:space="preserve">
+    <value>{0, plural, one {# élément sera écrasé puis supprimé} other {# éléments seront écrasés puis supprimés}}. Ils ne passeront pas par la Corbeille et ne pourront pas être récupérés. Sur les SSD et les dossiers cloud synchronisés, le disque peut garder d'anciennes copies.</value>
+  </data>
 </root>
