@@ -2,6 +2,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
+        <!--  Keep the original build identity (assembly, namespace, PRI/XAML paths)  -->
+        <AssemblyName>Files.InteractionTests</AssemblyName>
+        <RootNamespace>Files.InteractionTests</RootNamespace>
+        <ProjectName>Files.InteractionTests</ProjectName>
         <TargetFramework>$(TargetFrameworkVersion)</TargetFramework>
         <IsPackable>false</IsPackable>
         <Configurations>Debug;Release</Configurations>

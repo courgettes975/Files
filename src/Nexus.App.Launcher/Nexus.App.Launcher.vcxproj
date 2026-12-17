@@ -31,6 +31,8 @@
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{25fd5045-6d4c-4dd0-b3ac-613ab59cbb07}</ProjectGuid>
     <RootNamespace>FilesAppLauncher</RootNamespace>
+    <ProjectName>Files.App.Launcher</ProjectName>
+    <TargetName>Files.App.Launcher</TargetName>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <EnableNativePackageReferenceSupport>true</EnableNativePackageReferenceSupport>
     <MinimumVisualStudioVersion>18.7</MinimumVisualStudioVersion>
@@ -67,7 +69,7 @@
     </Link>
     <PostBuildEvent>
       <Command>
-        xcopy /s /y "$(ProjectDir)$(OutDir)*.exe" "$(ProjectDir)..\..\src\Files.App\Assets\FilesOpenDialog"</Command>
+        xcopy /s /y "$(ProjectDir)$(OutDir)*.exe" "$(ProjectDir)..\..\src\Nexus.App\Assets\FilesOpenDialog"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">

@@ -2,6 +2,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
+        <!--  Keep the original build identity (assembly, namespace, PRI/XAML paths)  -->
+        <AssemblyName>Files.Shared</AssemblyName>
+        <RootNamespace>Files.Shared</RootNamespace>
+        <ProjectName>Files.Shared</ProjectName>
         <TargetFramework>$(TargetFrameworkVersion)</TargetFramework>
         <Nullable>enable</Nullable>
         <IsTrimmable>true</IsTrimmable>

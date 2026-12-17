@@ -4,6 +4,9 @@
     <Sdk Name="PublishWithSatoriGC" Version="10.0.15-satori.42242472690.2" />
 
     <PropertyGroup>
+        <!--  Keep the original build identity (assembly, namespace, PRI/XAML paths)  -->
+        <RootNamespace>Files.App</RootNamespace>
+        <ProjectName>Files.App</ProjectName>
         <EnableMsixTooling>true</EnableMsixTooling>
         <PublishProfile>Properties\PublishProfiles\win-$(Platform).pubxml</PublishProfile>
         <TargetFramework>$(WindowsTargetFramework)</TargetFramework>
@@ -44,7 +47,7 @@
         <IsAotCompatible>true</IsAotCompatible>
         <IlcGenerateMstatFile>true</IlcGenerateMstatFile>
         <IlcGenerateDgmlFile>true</IlcGenerateDgmlFile>
-        <FilesAppServerProject>$(MSBuildThisFileDirectory)..\Files.App.Server\Files.App.Server.csproj</FilesAppServerProject>
+        <FilesAppServerProject>$(MSBuildThisFileDirectory)..\Nexus.App.Server\Nexus.App.Server.csproj</FilesAppServerProject>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -58,7 +61,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Include="..\Files.App.Server\Settings\SettingsValueCodec.cs" Link="Utils\Serialization\SettingsValueCodec.cs" />
+        <Compile Include="..\Nexus.App.Server\Settings\SettingsValueCodec.cs" Link="Utils\Serialization\SettingsValueCodec.cs" />
     </ItemGroup>
 
     <ItemGroup>
@@ -160,8 +163,8 @@
 
     <ItemGroup>
         <CsWinRTInputs Include="Assets\Libraries\Microsoft.UI.winmd" />
-        <CsWinRTInputs Include="..\Files.App.Server\bin\$(Platform)\$(Configuration)\$(TargetFramework)\win-$(Platform)\Files.App.Server.winmd" />
-        <None Include="..\Files.App.Server\bin\$(Platform)\$(Configuration)\$(TargetFramework)\win-$(Platform)\Files.App.Server.winmd">
+        <CsWinRTInputs Include="..\Nexus.App.Server\bin\$(Platform)\$(Configuration)\$(TargetFramework)\win-$(Platform)\Files.App.Server.winmd" />
+        <None Include="..\Nexus.App.Server\bin\$(Platform)\$(Configuration)\$(TargetFramework)\win-$(Platform)\Files.App.Server.winmd">
           <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
             <Link>Files.App.Server.winmd</Link>
             <Visible>false</Visible>
@@ -169,11 +172,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Files.App.BackgroundTasks\Files.App.BackgroundTasks.csproj" />
-        <ProjectReference Include="..\Files.App.Controls\Files.App.Controls.csproj" />
-        <ProjectReference Include="..\Files.Storage\Files.Storage.csproj" />
-        <ProjectReference Include="..\Files.Shared\Files.Shared.csproj" />
-        <ProjectReference Include="..\Files.SourceGenerators\Files.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+        <ProjectReference Include="..\Nexus.App.BackgroundTasks\Nexus.App.BackgroundTasks.csproj" />
+        <ProjectReference Include="..\Nexus.UI\Nexus.UI.csproj" />
+        <ProjectReference Include="..\Nexus.FileSystem\Nexus.FileSystem.csproj" />
+        <ProjectReference Include="..\Nexus.Core\Nexus.Core.csproj" />
+        <ProjectReference Include="..\Nexus.SourceGenerators\Nexus.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     </ItemGroup>
 
     <ItemGroup>
@@ -188,7 +191,7 @@
 
     <Target Name="PublishFilesAppServerForMsix" BeforeTargets="_ComputeAppxPackagePayload" Condition="'$(AppxPackage)' == 'true'">
         <PropertyGroup>
-            <FilesAppServerPublishDir>$(MSBuildThisFileDirectory)..\Files.App.Server\bin\$(Platform)\$(Configuration)\$(TargetFramework)\win-$(Platform)\publish\</FilesAppServerPublishDir>
+            <FilesAppServerPublishDir>$(MSBuildThisFileDirectory)..\Nexus.App.Server\bin\$(Platform)\$(Configuration)\$(TargetFramework)\win-$(Platform)\publish\</FilesAppServerPublishDir>
         </PropertyGroup>
 
         <MSBuild Projects="$(FilesAppServerProject)" Targets="Publish" Properties="Configuration=$(Configuration);Platform=$(Platform);PublishDir=$(FilesAppServerPublishDir)" />

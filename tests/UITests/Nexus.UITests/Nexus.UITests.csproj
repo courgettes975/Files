@@ -2,6 +2,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+        <!--  Keep the original build identity (assembly, namespace, PRI/XAML paths)  -->
+        <AssemblyName>Files.App.UITests</AssemblyName>
+        <RootNamespace>Files.App.UITests</RootNamespace>
+        <ProjectName>Files.App.UITests</ProjectName>
     <OutputType>WinExe</OutputType>
     <TargetFramework>$(WindowsTargetFramework)</TargetFramework>
     <TargetPlatformMinVersion>$(MinimalWindowsVersion)</TargetPlatformMinVersion>
@@ -23,7 +27,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Files.App.Controls\Files.App.Controls.csproj" />
+    <ProjectReference Include="..\..\..\src\Nexus.UI\Nexus.UI.csproj" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
     <PackageReference Include="Microsoft.WindowsAppSDK" />
   </ItemGroup>
