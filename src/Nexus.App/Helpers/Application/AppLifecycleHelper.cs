@@ -120,6 +120,9 @@ namespace Files.App.Helpers
 				), App.Logger);
 
 				await SafetyExtensions.IgnoreExceptions(addItemService.InitializeAsync, App.Logger);
+
+				// Starts the LAN chat and transfers only if the user turned them on
+				await SafetyExtensions.IgnoreExceptions(Ioc.Default.GetRequiredService<Files.App.Services.Network.LanNetworkService>().StartIfEnabledAsync, App.Logger);
 			});
 
 			_ = Task.Run(async () =>
@@ -358,6 +361,7 @@ namespace Files.App.Helpers
 					.AddSingleton<IStorageSecurityService, StorageSecurityService>()
 					.AddSingleton<IWindowsCompatibilityService, WindowsCompatibilityService>()
 					.AddSingleton</*IVersionControlService,*/ LibGit2Service>()
+					.AddSingleton<Files.App.Services.Network.LanNetworkService>()
 					// ViewModels
 					.AddSingleton<MainPageViewModel>()
 					.AddSingleton<InfoPaneViewModel>()

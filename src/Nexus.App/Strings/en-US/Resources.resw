@@ -4999,4 +4999,127 @@
   <data name="InvalidSettingLine" xml:space="preserve">
     <value>{0} (line {1})</value>
   </data>
+  <data name="LanNetwork" xml:space="preserve">
+    <value>Local network</value>
+  </data>
+  <data name="OpenLanNetworkDescription" xml:space="preserve">
+    <value>Open the local network window to chat and send files</value>
+  </data>
+  <data name="SendToLanPeer" xml:space="preserve">
+    <value>Send to a computer on the network</value>
+  </data>
+  <data name="SendToLanPeerDescription" xml:space="preserve">
+    <value>Send the selected items to another computer running NEXUS</value>
+  </data>
+  <data name="LanPeerPaired" xml:space="preserve">
+    <value>Paired</value>
+  </data>
+  <data name="LanPeerNotPaired" xml:space="preserve">
+    <value>Not paired</value>
+  </data>
+  <data name="LanPeerOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="LanFilesSent" xml:space="preserve">
+    <value>{0} file(s) sent</value>
+  </data>
+  <data name="LanChatNotificationTitle" xml:space="preserve">
+    <value>Message from {0} ({1})</value>
+  </data>
+  <data name="LanFilesReceivedTitle" xml:space="preserve">
+    <value>Files received</value>
+  </data>
+  <data name="LanFilesReceivedBody" xml:space="preserve">
+    <value>{0} file(s) saved in {1}</value>
+  </data>
+  <data name="LanTransferFailedTitle" xml:space="preserve">
+    <value>Transfer failed</value>
+  </data>
+  <data name="LanTransferRequestTitle" xml:space="preserve">
+    <value>{0} ({1}) wants to send you files</value>
+  </data>
+  <data name="LanTransferRequestBody" xml:space="preserve">
+    <value>{0} file(s), {1}</value>
+  </data>
+  <data name="LanPairingRequestTitle" xml:space="preserve">
+    <value>{0} ({1}) wants to pair with this computer</value>
+  </data>
+  <data name="LanPairingRequestBody" xml:space="preserve">
+    <value>Give this code to the other user, then accept.</value>
+  </data>
+  <data name="LanDisabledMessage" xml:space="preserve">
+    <value>The local network is off. Once on, computers running NEXUS on your network can see this computer, and chat with it and send it files after pairing.</value>
+  </data>
+  <data name="LanEnable" xml:space="preserve">
+    <value>Turn on</value>
+  </data>
+  <data name="LanDisable" xml:space="preserve">
+    <value>Turn off</value>
+  </data>
+  <data name="LanAccept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="LanReject" xml:space="preserve">
+    <value>Decline</value>
+  </data>
+  <data name="LanComputers" xml:space="preserve">
+    <value>Computers</value>
+  </data>
+  <data name="LanOpenReceiveFolder" xml:space="preserve">
+    <value>Received files</value>
+  </data>
+  <data name="LanPair" xml:space="preserve">
+    <value>Pair</value>
+  </data>
+  <data name="LanForget" xml:space="preserve">
+    <value>Forget</value>
+  </data>
+  <data name="LanValidate" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="LanSendFiles" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="LanMessagePlaceholder" xml:space="preserve">
+    <value>Write a message</value>
+  </data>
+  <data name="LanSendMessage" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="LanFilesToSend" xml:space="preserve">
+    <value>{0} item(s) to send: {1}</value>
+  </data>
+  <data name="LanStartFailed" xml:space="preserve">
+    <value>Could not turn on the local network: {0}</value>
+  </data>
+  <data name="LanPairingEnterCode" xml:space="preserve">
+    <value>Type the code shown on {0}</value>
+  </data>
+  <data name="LanPairingDone" xml:space="preserve">
+    <value>Paired. You can now chat and send files.</value>
+  </data>
+  <data name="LanPairingWrongCode" xml:space="preserve">
+    <value>Wrong code, pairing cancelled.</value>
+  </data>
+  <data name="LanPairingRejected" xml:space="preserve">
+    <value>The other user declined the pairing.</value>
+  </data>
+  <data name="LanPairingFailed" xml:space="preserve">
+    <value>Pairing failed.</value>
+  </data>
+  <data name="LanSendFailed" xml:space="preserve">
+    <value>Sending failed: {0}</value>
+  </data>
+  <data name="LanWaitingForAcceptance" xml:space="preserve">
+    <value>Waiting for {0} to accept...</value>
+  </data>
+  <data name="LanSending" xml:space="preserve">
+    <value>Sending {0}</value>
+  </data>
+  <data name="LanTransferRejected" xml:space="preserve">
+    <value>The other user declined the files.</value>
+  </data>
+  <data name="LanTransferCancelled" xml:space="preserve">
+    <value>Transfer cancelled.</value>
+  </data>
 </root>

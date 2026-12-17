@@ -408,6 +408,14 @@ namespace Files.App.Data.Factories
 				{
 					IsPrimary = true,
 				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.SendToLanPeer)
+				{
+					IsVisible = itemsSelected && Commands.SendToLanPeer.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenLanNetwork)
+				{
+					IsVisible = !itemsSelected,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(ModifiableCommands.DeleteItem)
 				{
 					IsVisible = itemsSelected,
