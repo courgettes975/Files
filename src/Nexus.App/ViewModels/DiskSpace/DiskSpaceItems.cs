@@ -64,7 +64,8 @@ namespace Files.App.ViewModels.DiskSpace
 
 		public DuplicateGroup Group { get; }
 
-		public IReadOnlyList<DuplicateFileItem> Files { get; }
+		// Concrete List so WinRT can pass it to ItemsSource.
+		public List<DuplicateFileItem> Files { get; }
 
 		public string Title
 			=> string.Format(Strings.DiskSpaceDuplicateTitle.GetLocalizedResource(), Files.Count, Group.Size.ToSizeString(), Group.Wasted.ToSizeString());

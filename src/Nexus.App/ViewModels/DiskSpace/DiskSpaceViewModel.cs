@@ -22,7 +22,9 @@ namespace Files.App.ViewModels.DiskSpace
 
 		public ObservableCollection<DuplicateGroupItem> Groups { get; } = [];
 
-		public IReadOnlyList<string> MinSizeNames { get; } =
+		// Concrete List: a collection expression typed IReadOnlyList<T> builds a compiler type
+		// that WinRT cannot pass to ItemsSource, and the page crashed on load (E_INVALIDARG).
+		public List<string> MinSizeNames { get; } =
 		[
 			Strings.DiskSpaceMinSizeAll.GetLocalizedResource(),
 			(100L * 1024).ToSizeString(),
