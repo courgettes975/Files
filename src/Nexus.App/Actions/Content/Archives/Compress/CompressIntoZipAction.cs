@@ -12,6 +12,9 @@ namespace Files.App.Actions
 		public override string ExtendedLabel
 			=> Strings.CompressIntoZip.GetLocalizedResource();
 
+		public override HotKey HotKey
+			=> new(Keys.Z, KeyModifiers.CtrlAltShift);
+
 		public override string Description
 			=> Strings.CompressIntoZipDescription.GetLocalizedFormatResource(context.SelectedItems.Count);
 

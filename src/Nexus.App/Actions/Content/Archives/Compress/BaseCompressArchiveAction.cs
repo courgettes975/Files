@@ -18,6 +18,9 @@ namespace Files.App.Actions
 		public virtual ActionCategory Category
 			=> ActionCategory.Archive;
 
+		public virtual HotKey HotKey
+			=> HotKey.None;
+
 		public RichGlyph Glyph
 			=> new(themedIconStyle: "App.ThemedIcons.Zip");
 
