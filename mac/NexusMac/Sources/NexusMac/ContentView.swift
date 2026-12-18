@@ -15,7 +15,7 @@ struct ContentView: View {
                 HSplitView {
                     TabContent(tab: window.tab)
                         .frame(minWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
-                    if window.showPreview || window.showInfo {
+                    if (window.showPreview || window.showInfo) && window.tab.tool == nil {
                         SidePanel()
                             .frame(minWidth: 240, idealWidth: 300, maxWidth: 520, maxHeight: .infinity)
                     }
@@ -31,6 +31,18 @@ struct ContentView: View {
             Button("Renommer") { window.commitRename() }
             Button("Annuler", role: .cancel) { window.renaming = nil }
         }
+        .sheet(isPresented: Binding(get: { window.editingNote != nil }, set: { if !$0 { window.editingNote = nil } })) {
+            VStack(alignment: .leading) {
+                Text("Note : \(window.editingNote?.lastPathComponent ?? "")").font(.headline)
+                TextEditor(text: $window.noteText).font(.body).frame(minWidth: 380, minHeight: 160)
+                HStack {
+                    Spacer()
+                    Button("Annuler", role: .cancel) { window.editingNote = nil }
+                    Button("Enregistrer") { window.commitNote() }.keyboardShortcut(.defaultAction)
+                }
+            }
+            .padding()
+        }
         .alert("Erreur", isPresented: Binding(get: { window.alert != nil }, set: { if !$0 { window.alert = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -45,6 +57,14 @@ struct TabContent: View {
     let tab: TabModel
 
     var body: some View {
+        if let tool = tab.tool {
+            ToolView(tool: tool, tab: tab).id(tab.id)
+        } else {
+            panes
+        }
+    }
+
+    private var panes: some View {
         HSplitView {
             ForEach(Array(tab.panes.enumerated()), id: \.element.id) { index, pane in
                 PaneView(pane: pane, isActive: tab.activeIndex == index) { tab.activeIndex = index }
@@ -64,7 +84,7 @@ struct TabBar: View {
                 ForEach(window.tabs) { tab in
                     let selected = tab.id == window.selectedTab
                     HStack(spacing: 6) {
-                        Image(systemName: tab.isDual ? "rectangle.split.2x1" : "folder")
+                        Image(systemName: tab.tool?.symbol ?? (tab.isDual ? "rectangle.split.2x1" : "folder"))
                         Text(tab.title).lineLimit(1)
                         Button { window.closeTab(tab.id) } label: { Image(systemName: "xmark").font(.caption2) }
                             .buttonStyle(.borderless)
@@ -90,6 +110,7 @@ struct MainToolbar: ToolbarContent {
     var body: some ToolbarContent {
         ToolbarItemGroup {
             OperationsButton()
+            Button { window.openTool(.search) } label: { Label("Recherche", systemImage: "magnifyingglass") }
             Button { window.newFolder() } label: { Label("Nouveau dossier", systemImage: "folder.badge.plus") }
             Button { window.newTab() } label: { Label("Nouvel onglet", systemImage: "plus.square.on.square") }
             Button { window.tab.toggleDual() } label: { Label("Double panneau", systemImage: window.tab.isDual ? "rectangle" : "rectangle.split.2x1") }

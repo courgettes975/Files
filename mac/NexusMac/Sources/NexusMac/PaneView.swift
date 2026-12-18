@@ -226,6 +226,16 @@ struct ItemMenu: View {
             }
             Divider()
             Button("Renommer") { window.beginRename(items.first) }.disabled(items.count != 1)
+            Button("Renommer en lot...") { window.openTool(.rename) }
+            Menu("Tags") {
+                ForEach(Tags.all, id: \.self) { tag in
+                    let has = items.allSatisfy { $0.tags.contains(tag) }
+                    Button { window.setTag(tag, on: items.map(\.url), enabled: !has) } label: {
+                        Label(tag, systemImage: has ? "checkmark.circle.fill" : "circle")
+                    }
+                }
+            }
+            Button("Note...") { window.beginNote(items.first?.url) }.disabled(items.count != 1)
             Button("Copier le chemin") { window.copyPath() }
             Button("Afficher dans le Finder") { window.revealInFinder() }
             Button("Proprietes") { window.showInfo = true }

@@ -10,6 +10,9 @@ struct ListContent: View {
                 HStack(spacing: 6) {
                     Image(nsImage: IconCache.icon(for: item.url)).resizable().frame(width: 16, height: 16)
                     Text(item.name).lineLimit(1)
+                    ForEach(item.tags, id: \.self) { tag in
+                        Circle().fill(Tags.color(tag)).frame(width: 8, height: 8).help(tag)
+                    }
                 }
                 .opacity(item.isHidden ? 0.55 : 1)
                 .draggable(item.url)

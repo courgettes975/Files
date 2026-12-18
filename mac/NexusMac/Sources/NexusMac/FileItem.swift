@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import UniformTypeIdentifiers
 
 /// One file or folder shown in a pane.
@@ -12,6 +13,7 @@ struct FileItem: Identifiable, Hashable {
     let modified: Date
     let created: Date
     let kind: String
+    let tags: [String]
 
     var id: URL { url }
     /// Folders open in the pane; packages (apps, bundles) open like files.
@@ -20,7 +22,7 @@ struct FileItem: Identifiable, Hashable {
 
     static let keys: [URLResourceKey] = [
         .isDirectoryKey, .isPackageKey, .isHiddenKey, .fileSizeKey, .totalFileAllocatedSizeKey,
-        .contentModificationDateKey, .creationDateKey, .localizedTypeDescriptionKey, .nameKey,
+        .contentModificationDateKey, .creationDateKey, .localizedTypeDescriptionKey, .nameKey, .tagNamesKey,
     ]
 
     init(url: URL) {
@@ -34,6 +36,7 @@ struct FileItem: Identifiable, Hashable {
         modified = values?.contentModificationDate ?? .distantPast
         created = values?.creationDate ?? .distantPast
         kind = values?.localizedTypeDescription ?? (isDirectory ? "Dossier" : "Fichier")
+        tags = values?.tagNames ?? []
     }
 
     var sizeText: String {
@@ -56,5 +59,18 @@ enum IconCache {
 extension Date {
     var shortText: String {
         self == .distantPast ? "--" : formatted(date: .abbreviated, time: .shortened)
+    }
+}
+
+/// Finder tags and their colors.
+enum Tags {
+    static var all: [String] { NSWorkspace.shared.fileLabels.filter { !$0.isEmpty } }
+
+    static func color(_ tag: String) -> Color {
+        let labels = NSWorkspace.shared.fileLabels
+        if let index = labels.firstIndex(of: tag), index > 0, index < NSWorkspace.shared.fileLabelColors.count {
+            return Color(nsColor: NSWorkspace.shared.fileLabelColors[index])
+        }
+        return .gray
     }
 }

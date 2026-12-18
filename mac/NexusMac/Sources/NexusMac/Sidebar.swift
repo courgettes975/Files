@@ -25,6 +25,12 @@ struct SidebarView: View {
                 place("Images", "photo", home.appendingPathComponent("Pictures"))
                 place("Applications", "square.grid.3x3", URL(fileURLWithPath: "/Applications"))
             }
+            Section("Outils") {
+                ForEach(Tool.allCases) { tool in
+                    Button { window.openTool(tool) } label: { Label(tool.title, systemImage: tool.symbol) }
+                        .buttonStyle(.plain)
+                }
+            }
             if !pinned.isEmpty {
                 Section("Epingles") {
                     ForEach(pinned, id: \.self) { url in

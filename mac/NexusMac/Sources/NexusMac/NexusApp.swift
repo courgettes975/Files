@@ -19,6 +19,7 @@ struct NexusApp: App {
                 Divider()
                 Button("Ouvrir") { window?.pane.openSelection() }.keyboardShortcut(.downArrow)
                 Button("Renommer") { window?.beginRename() }.keyboardShortcut(.return, modifiers: [])
+                Button("Rechercher") { window?.openTool(.search) }.keyboardShortcut("f")
                 Button("Dupliquer") { window?.duplicateSelection() }.keyboardShortcut("d")
                 Button("Mettre a la corbeille") { window?.trashSelection() }.keyboardShortcut(.delete)
                 Button("Coup d'oeil") { NotificationCenter.default.post(name: .quickLook, object: nil) }.keyboardShortcut("y")
@@ -30,6 +31,11 @@ struct NexusApp: App {
                 Button("Tout selectionner") { window?.selectAll() }.keyboardShortcut("a")
                 Divider()
                 Button("Copier le chemin") { window?.copyPath() }.keyboardShortcut("c", modifiers: [.command, .option])
+            }
+            CommandMenu("Outils") {
+                ForEach(Tool.allCases) { tool in
+                    Button(tool.title) { window?.openTool(tool) }
+                }
             }
             CommandMenu("Aller") {
                 Button("Precedent") { window?.pane.goBack() }.keyboardShortcut("[")

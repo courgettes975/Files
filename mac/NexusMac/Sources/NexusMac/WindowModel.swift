@@ -7,13 +7,27 @@ final class TabModel: Identifiable {
     let id = UUID()
     var panes: [PaneModel]
     var activeIndex = 0
+    /// Set when the tab shows a tool (search, bulk rename...) instead of folders.
+    var tool: Tool?
+    var toolInput: [URL] = []
+    var toolFolder: URL
 
-    init(url: URL) { panes = [PaneModel(url: url)] }
+    init(url: URL) {
+        panes = [PaneModel(url: url)]
+        toolFolder = url
+    }
+
+    init(tool: Tool, folder: URL, input: [URL]) {
+        panes = [PaneModel(url: folder)]
+        self.tool = tool
+        toolFolder = folder
+        toolInput = input
+    }
 
     var active: PaneModel { panes[min(activeIndex, panes.count - 1)] }
     var other: PaneModel? { panes.count > 1 ? panes[activeIndex == 0 ? 1 : 0] : nil }
     var isDual: Bool { panes.count > 1 }
-    var title: String { active.title }
+    var title: String { tool?.title ?? active.title }
 
     func toggleDual() {
         if isDual {
@@ -38,6 +52,8 @@ final class WindowModel {
     var selectedTab: UUID
     var showPreview = false
     var showInfo = false
+    var editingNote: URL?
+    var noteText = ""
     var renaming: FileItem?
     var renameText = ""
     var alert: String?
@@ -54,9 +70,32 @@ final class WindowModel {
     var pane: PaneModel { tab.active }
 
     func newTab(_ url: URL? = nil) {
-        let created = TabModel(url: url ?? pane.url)
+        let created = TabModel(url: url ?? (tab.tool == nil ? pane.url : tab.toolFolder))
         tabs.append(created)
         selectedTab = created.id
+    }
+
+    /// Opens a tool in its own tab, or shows the one already open.
+    func openTool(_ tool: Tool) {
+        let source = tab.tool == nil ? pane : nil
+        if let existing = tabs.first(where: { $0.tool == tool }) {
+            if let source {
+                existing.toolFolder = source.url
+                existing.toolInput = source.selectedURLs
+            }
+            selectedTab = existing.id
+            return
+        }
+        let folder = source?.url ?? tab.toolFolder
+        let created = TabModel(tool: tool, folder: folder, input: source?.selectedURLs ?? [])
+        tabs.append(created)
+        selectedTab = created.id
+    }
+
+    /// Opens the folder of an item in a new tab and selects the item.
+    func reveal(_ url: URL) {
+        newTab(url.deletingLastPathComponent())
+        pane.selection = [url]
     }
 
     func closeTab(_ id: UUID? = nil) {
@@ -106,6 +145,7 @@ final class WindowModel {
         do {
             let renamed = try FileOps.rename(item.url, to: name)
             History.shared.log("Renomme \(item.name) en \(name)")
+            _ = try? Bridge.shared.call("notes.move", ["from": item.url.path, "to": renamed.path])
             pane.reload()
             pane.selection = [renamed]
         } catch { alert = error.localizedDescription }
@@ -159,4 +199,29 @@ final class WindowModel {
     }
 
     func selectAll() { pane.selection = Set(pane.visibleItems.map(\.url)) }
+}
+
+extension WindowModel {
+    func beginNote(_ url: URL? = nil) {
+        guard let target = url ?? pane.selectedURLs.first else { return }
+        editingNote = target
+        noteText = (try? Bridge.shared.call("notes.get", ["path": target.path]) as? String) ?? ""
+    }
+
+    func commitNote() {
+        guard let target = editingNote else { return }
+        editingNote = nil
+        do { _ = try Bridge.shared.call("notes.set", ["path": target.path, "text": noteText]) }
+        catch { alert = error.localizedDescription }
+    }
+
+    func setTag(_ tag: String, on urls: [URL], enabled: Bool) {
+        for url in urls {
+            var tags = (try? url.resourceValues(forKeys: [.tagNamesKey]).tagNames) ?? []
+            if enabled { if !tags.contains(tag) { tags.append(tag) } } else { tags.removeAll { $0 == tag } }
+            do { try (url as NSURL).setResourceValue(tags, forKey: .tagNamesKey) }
+            catch { alert = error.localizedDescription }
+        }
+        pane.reload()
+    }
 }
