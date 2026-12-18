@@ -25,6 +25,9 @@ namespace Files.App.Actions
 		public RichGlyph Glyph
 			=> new(baseGlyph: "\uE74D");
 
+		public HotKey HotKey
+			=> new(Keys.D, KeyModifiers.CtrlAltShift);
+
 		public bool IsExecutable
 			=> context.HasSelection && context.PageType is ContentPageTypes.Folder or ContentPageTypes.CloudDrive or ContentPageTypes.Library or ContentPageTypes.SearchResults;
 
