@@ -1,0 +1,24 @@
+<!--  NEXUS for macOS: native bridge between the SwiftUI app and the portable Nexus.* modules.  -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>$(TargetFrameworkVersion)</TargetFramework>
+        <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+        <OutputType>Library</OutputType>
+        <AssemblyName>NexusBridge</AssemblyName>
+        <RootNamespace>Nexus.Mac.Bridge</RootNamespace>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <PublishAot>true</PublishAot>
+        <NativeLib>Shared</NativeLib>
+        <SelfContained>true</SelfContained>
+        <InvariantGlobalization>false</InvariantGlobalization>
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Nexus.Core\Nexus.Core.csproj" />
+    </ItemGroup>
+
+</Project>
