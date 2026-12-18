@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>NEXUS</string>
+    <key>CFBundleDisplayName</key><string>NEXUS</string>
+    <key>CFBundleIdentifier</key><string>com.courgettes975.nexus</string>
+    <key>CFBundleExecutable</key><string>NexusMac</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.4.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleDevelopmentRegion</key><string>fr</string>
+    <key>CFBundleLocalizations</key><array><string>fr</string><string>en</string></array>
+    <key>CFBundleAllowMixedLocalizations</key><true/>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSDesktopFolderUsageDescription</key><string>NEXUS affiche et gere les fichiers de votre Bureau.</string>
+    <key>NSDocumentsFolderUsageDescription</key><string>NEXUS affiche et gere vos documents.</string>
+    <key>NSDownloadsFolderUsageDescription</key><string>NEXUS affiche et gere vos telechargements.</string>
+    <key>NSRemovableVolumesUsageDescription</key><string>NEXUS affiche les fichiers des disques externes.</string>
+    <key>NSNetworkVolumesUsageDescription</key><string>NEXUS affiche les fichiers des volumes reseau.</string>
+    <key>NSLocalNetworkUsageDescription</key><string>NEXUS trouve les autres appareils NEXUS sur le reseau local.</string>
+</dict>
+</plist>

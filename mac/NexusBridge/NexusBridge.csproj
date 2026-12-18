@@ -1,0 +1,37 @@
+<!--  NEXUS for macOS: native bridge between the SwiftUI app and the portable Nexus.* modules.  -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>$(TargetFrameworkVersion)</TargetFramework>
+        <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+        <OutputType>Library</OutputType>
+        <AssemblyName>NexusBridge</AssemblyName>
+        <RootNamespace>Nexus.Mac.Bridge</RootNamespace>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <NoWarn>$(NoWarn);CS8933</NoWarn>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <PublishAot>true</PublishAot>
+        <NativeLib>Shared</NativeLib>
+        <SelfContained>true</SelfContained>
+        <InvariantGlobalization>false</InvariantGlobalization>
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Nexus.Core\Nexus.Core.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Search\Nexus.Search.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Sync\Nexus.Sync.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Security\Nexus.Security.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Network\Nexus.Network.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Cloud\Nexus.Cloud.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Automation\Nexus.Automation.csproj" />
+    </ItemGroup>
+
+    <!--  Nexus.Operations targets Windows as a whole; these folders are plain .NET and are compiled in here.  -->
+    <ItemGroup>
+        <Compile Include="..\..\src\Nexus.Operations\Rename\*.cs" Link="Linked\Operations\Rename\%(Filename)%(Extension)" />
+        <Compile Include="..\..\src\Nexus.Operations\Space\*.cs" Link="Linked\Operations\Space\%(Filename)%(Extension)" />
+    </ItemGroup>
+
+</Project>
