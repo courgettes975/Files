@@ -49,6 +49,7 @@ struct ContentView: View {
             Text(window.alert ?? "")
         }
         .frame(minWidth: 760, minHeight: 440)
+        .onAppear { JobScheduler.shared.start() }
     }
 }
 

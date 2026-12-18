@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Tools that open in their own tab, like the pages of NEXUS for Windows.
 enum Tool: String, CaseIterable, Identifiable {
-    case search, tagsNotes, rename, duplicates, space, history
+    case search, tagsNotes, rename, duplicates, space, compare, sync, backup, vault, archives, shred, history
 
     var id: String { rawValue }
 
@@ -13,6 +13,12 @@ enum Tool: String, CaseIterable, Identifiable {
         case .rename: "Renommage en lot"
         case .duplicates: "Doublons"
         case .space: "Espace disque"
+        case .compare: "Comparer"
+        case .sync: "Synchronisation"
+        case .backup: "Sauvegarde"
+        case .vault: "Coffre chiffre"
+        case .archives: "Archives"
+        case .shred: "Effacement securise"
         case .history: "Historique"
         }
     }
@@ -24,6 +30,12 @@ enum Tool: String, CaseIterable, Identifiable {
         case .rename: "character.cursor.ibeam"
         case .duplicates: "doc.on.doc"
         case .space: "chart.pie"
+        case .compare: "arrow.left.arrow.right"
+        case .sync: "arrow.triangle.2.circlepath"
+        case .backup: "externaldrive.badge.timemachine"
+        case .vault: "lock.shield"
+        case .archives: "archivebox"
+        case .shred: "flame"
         case .history: "clock.arrow.circlepath"
         }
     }
@@ -40,6 +52,12 @@ struct ToolView: View {
         case .rename: RenameTool(tab: tab)
         case .duplicates: DuplicatesTool(tab: tab)
         case .space: SpaceTool(tab: tab)
+        case .compare: CompareTool(tab: tab)
+        case .sync: SyncTool(tab: tab)
+        case .backup: BackupTool(tab: tab)
+        case .vault: VaultTool(tab: tab)
+        case .archives: ArchivesTool(tab: tab)
+        case .shred: ShredTool(tab: tab)
         case .history: HistoryTool()
         }
     }

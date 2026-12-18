@@ -225,3 +225,29 @@ extension WindowModel {
         pane.reload()
     }
 }
+
+extension WindowModel {
+    func compress(_ urls: [URL], format: Archiver.Format) {
+        guard let first = urls.first else { return }
+        let name = urls.count == 1 ? first.deletingPathExtension().lastPathComponent : "Archive"
+        Task {
+            do {
+                let created = try await Task.detached { try Archiver.create(urls, format: format, name: name) }.value
+                History.shared.log("Archive creee : \(created.lastPathComponent)")
+                pane.reload()
+                pane.selection = [created]
+            } catch { alert = error.localizedDescription }
+        }
+    }
+
+    func extract(_ archive: URL) {
+        Task {
+            do {
+                let folder = try await Task.detached { try Archiver.extract(archive) }.value
+                History.shared.log("Archive extraite : \(archive.lastPathComponent)")
+                pane.reload()
+                pane.selection = [folder]
+            } catch { alert = error.localizedDescription }
+        }
+    }
+}

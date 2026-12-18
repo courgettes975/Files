@@ -236,6 +236,19 @@ struct ItemMenu: View {
                 }
             }
             Button("Note...") { window.beginNote(items.first?.url) }.disabled(items.count != 1)
+            Menu("Compresser") {
+                ForEach(Archiver.Format.allCases) { format in
+                    Button(format.rawValue) { window.compress(items.map(\.url), format: format) }
+                }
+            }
+            if items.count == 1, let item = items.first, Archiver.isArchive(item.url) {
+                Button("Extraire ici") { window.extract(item.url) }
+            }
+            if window.tab.isDual {
+                Button("Comparer avec l'autre panneau") { window.openTool(.compare) }
+            }
+            Button("Ajouter au coffre chiffre...") { window.openTool(.vault) }
+            Button("Effacement securise...") { window.openTool(.shred) }
             Button("Copier le chemin") { window.copyPath() }
             Button("Afficher dans le Finder") { window.revealInFinder() }
             Button("Proprietes") { window.showInfo = true }
