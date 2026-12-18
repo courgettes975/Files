@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Files.App.ViewModels.Properties;
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Nexus.Preview.Cad;
 using System.Globalization;
@@ -62,9 +63,10 @@ namespace Files.App.ViewModels.Previews
 			{
 				// Locked or removed file: keep the plain preview.
 			}
-			catch (Exception ex) when (ex.HResult is unchecked((int)0x88982F50) or unchecked((int)0x88982F07))
+			catch (Exception ex)
 			{
-				// Thumbnail in a format the Windows codecs do not read.
+				// A damaged or hostile file, or a thumbnail the Windows codecs do not read: keep the plain preview.
+				App.Logger.LogDebug(ex, "CAD preview failed");
 			}
 
 			return details;

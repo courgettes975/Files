@@ -49,6 +49,22 @@ public sealed class PeerDiscoveryTests
 	}
 
 	[TestMethod]
+	public void HostileBeaconsAreCleanedAndCapped()
+	{
+		var local = new PeerDiscovery(new LocalIdentity(Guid.NewGuid(), "Moi", "PC-1"));
+
+		var nullNames = local.HandleBeacon(Encoding.UTF8.GetBytes($"{{\"version\":1,\"id\":\"{Guid.NewGuid()}\",\"displayName\":null,\"machineName\":\"{new string('x', 5000)}\",\"port\":1}}"), IPAddress.Loopback);
+		Assert.IsNotNull(nullNames);
+		Assert.AreEqual("?", nullNames.DisplayName);
+		Assert.AreEqual(PeerDiscovery.MaxNameLength, nullNames.MachineName.Length);
+
+		for (var i = 0; i < PeerDiscovery.MaxPeers * 2; i++)
+			local.HandleBeacon(new PeerDiscovery(new LocalIdentity(Guid.NewGuid(), "P", "M")).CreateBeacon(), IPAddress.Loopback);
+
+		Assert.HasCount(PeerDiscovery.MaxPeers, local.Peers);
+	}
+
+	[TestMethod]
 	public void RepeatedBeaconDoesNotRaiseAgain()
 	{
 		var local = new PeerDiscovery(new LocalIdentity(Guid.NewGuid(), "Moi", "PC-1"));

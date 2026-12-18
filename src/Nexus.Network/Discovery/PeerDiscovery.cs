@@ -12,6 +12,12 @@ namespace Nexus.Network.Discovery;
 /// </summary>
 public sealed class PeerDiscovery : IAsyncDisposable
 {
+	/// <summary>Most peers kept; beacons of further unknown peers are ignored, so a flood cannot fill memory.</summary>
+	public const int MaxPeers = 256;
+
+	/// <summary>Longest display or machine name kept from a beacon.</summary>
+	public const int MaxNameLength = 64;
+
 	private readonly LocalIdentity _identity;
 	private readonly int _servicePort;
 	private readonly int _discoveryPort;
@@ -119,12 +125,13 @@ public sealed class PeerDiscovery : IAsyncDisposable
 			beacon.Version != NetworkDefaults.ProtocolVersion ||
 			beacon.Id == Guid.Empty ||
 			beacon.Id == _identity.Id ||
-			beacon.Port is <= 0 or > IPEndPoint.MaxPort)
+			beacon.Port is <= 0 or > IPEndPoint.MaxPort ||
+			(_peers.Count >= MaxPeers && !_peers.ContainsKey(beacon.Id)))
 		{
 			return null;
 		}
 
-		var peer = new PeerInfo(beacon.Id, beacon.DisplayName, beacon.MachineName, sender, beacon.Port, _timeProvider.GetUtcNow());
+		var peer = new PeerInfo(beacon.Id, CleanName(beacon.DisplayName), CleanName(beacon.MachineName), sender, beacon.Port, _timeProvider.GetUtcNow());
 		var isNew = true;
 		_peers.AddOrUpdate(peer.Id, peer, (_, previous) =>
 		{
@@ -140,6 +147,15 @@ public sealed class PeerDiscovery : IAsyncDisposable
 			PeerFound?.Invoke(this, peer);
 
 		return peer;
+	}
+
+	private static string CleanName(string? name)
+	{
+		if (string.IsNullOrWhiteSpace(name))
+			return "?";
+
+		var clean = new string(name.Where(c => !char.IsControl(c)).Take(MaxNameLength).ToArray()).Trim();
+		return clean.Length == 0 ? "?" : clean;
 	}
 
 	/// <summary>Removes the peers whose last beacon is older than <see cref="NetworkDefaults.PeerTimeout"/>.</summary>
@@ -172,7 +188,14 @@ public sealed class PeerDiscovery : IAsyncDisposable
 				continue;
 			}
 
-			HandleBeacon(result.Buffer, result.RemoteEndPoint.Address);
+			try
+			{
+				HandleBeacon(result.Buffer, result.RemoteEndPoint.Address);
+			}
+			catch (Exception)
+			{
+				// A failing PeerFound handler must not stop discovery
+			}
 		}
 	}
 
@@ -197,7 +220,14 @@ public sealed class PeerDiscovery : IAsyncDisposable
 				// No network yet; try again at the next tick
 			}
 
-			PruneExpiredPeers();
+			try
+			{
+				PruneExpiredPeers();
+			}
+			catch (Exception)
+			{
+				// A failing PeerLost handler must not stop the announcements
+			}
 		}
 		while (await WaitAsync(timer, cancellationToken).ConfigureAwait(false));
 	}

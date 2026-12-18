@@ -26,6 +26,10 @@ public sealed class TransferPathsTests
 	[DataRow("folder//file.txt")]
 	[DataRow("name.")]
 	[DataRow("a/./b")]
+	[DataRow("CON")]
+	[DataRow("folder/nul.txt")]
+	[DataRow("com1.log")]
+	[DataRow("LPT9")]
 	public void UnsafePathsAreRejected(string path)
 		=> Assert.IsFalse(TransferPaths.IsSafeRelativePath(path));
 

@@ -63,6 +63,29 @@ public sealed class VaultTests
 	}
 
 	[TestMethod]
+	[DataRow("not json")]
+	[DataRow("{\"Format\":1,\"Iterations\":1000,\"Salt\":\"%%%\",\"KeyNonce\":\"\",\"WrappedKey\":\"\",\"KeyTag\":\"\"}")]
+	[DataRow("{\"Format\":1,\"Iterations\":2000000000,\"Salt\":\"AAAAAAAAAAAAAAAAAAAAAA==\"}")]
+	[DataRow("{\"Format\":1,\"Iterations\":1000,\"Salt\":\"AAAAAAAAAAAAAAAAAAAAAA==\",\"KeyNonce\":\"AAAA\",\"WrappedKey\":\"AAAA\",\"KeyTag\":\"AAAA\"}")]
+	public void DamagedHeader_ThrowsCorrupted(string header)
+	{
+		EncryptedVault.Create(VaultFolder, "secret", Iterations).Dispose();
+		File.WriteAllText(Path.Combine(VaultFolder, EncryptedVault.HeaderFileName), header);
+		Assert.ThrowsExactly<VaultCorruptedException>(() => EncryptedVault.Open(VaultFolder, "secret"));
+	}
+
+	[TestMethod]
+	public async Task LockedVault_RefusesNewFiles()
+	{
+		var source = WriteSource("a.bin", 10);
+		var vault = EncryptedVault.Create(VaultFolder, "secret", Iterations);
+		vault.Dispose();
+
+		await Assert.ThrowsExactlyAsync<ObjectDisposedException>(() => vault.AddFileAsync(source, "a.bin"));
+		Assert.IsEmpty(Directory.GetFiles(Path.Combine(VaultFolder, EncryptedVault.DataFolderName)));
+	}
+
+	[TestMethod]
 	public void WrongPassword_Throws()
 	{
 		EncryptedVault.Create(VaultFolder, "secret", Iterations).Dispose();

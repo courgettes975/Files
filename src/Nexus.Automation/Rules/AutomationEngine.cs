@@ -6,6 +6,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -24,6 +25,7 @@ namespace Nexus.Automation.Rules
 		private readonly Func<string, bool>? _recycle;
 		private IReadOnlyList<AutomationRule> _rules = [];
 		private Timer? _timer;
+		private int _processing;
 		private bool _disposed;
 
 		/// <param name="recycle">Sends a file to the recycle bin; the Recycle action is skipped without it.</param>
@@ -89,7 +91,7 @@ namespace Nexus.Automation.Rules
 					}
 				}
 
-				_timer ??= new Timer(_ => _ = ProcessPendingAsync(), null, TimeSpan.FromMilliseconds(500), TimeSpan.FromMilliseconds(500));
+				_timer ??= new Timer(_ => _ = ProcessPendingSafelyAsync(), null, TimeSpan.FromMilliseconds(500), TimeSpan.FromMilliseconds(500));
 			}
 		}
 
@@ -153,6 +155,32 @@ namespace Nexus.Automation.Rules
 			_pending[path] = DateTime.UtcNow;
 		}
 
+		private async Task ProcessPendingSafelyAsync()
+		{
+			// One pass at a time, and a failure must never escape the timer: the task is not awaited
+			if (Interlocked.Exchange(ref _processing, 1) == 1)
+				return;
+
+			try
+			{
+				await ProcessPendingAsync();
+			}
+			catch (Exception ex)
+			{
+				try
+				{
+					Applied?.Invoke(this, new AutomationEvent(DateTime.UtcNow, string.Empty, RuleAction.Move, string.Empty, null, ex.Message));
+				}
+				catch (Exception)
+				{
+				}
+			}
+			finally
+			{
+				Volatile.Write(ref _processing, 0);
+			}
+		}
+
 		private async Task ProcessPendingAsync()
 		{
 			var now = DateTime.UtcNow;
@@ -185,12 +213,13 @@ namespace Nexus.Automation.Rules
 		{
 			var file = new FileInfo(path);
 			var now = DateTime.UtcNow;
-			if (!RuleMatcher.Matches(rule, file, now))
-				return false;
-
 			string? target = null;
 			try
 			{
+				// An invalid or too slow regular expression in a rule fails this file, not the engine
+				if (!RuleMatcher.Matches(rule, file, now))
+					return false;
+
 				if (rule.Action == RuleAction.Recycle)
 				{
 					if (_recycle is null || !_recycle(file.FullName))
@@ -214,7 +243,7 @@ namespace Nexus.Automation.Rules
 				Applied?.Invoke(this, new AutomationEvent(DateTime.UtcNow, rule.Name, rule.Action, file.FullName, target, null));
 				return true;
 			}
-			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or RegexMatchTimeoutException)
 			{
 				Applied?.Invoke(this, new AutomationEvent(DateTime.UtcNow, rule.Name, rule.Action, file.FullName, target, ex.Message));
 				return false;

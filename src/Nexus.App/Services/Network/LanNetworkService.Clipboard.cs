@@ -118,7 +118,7 @@ namespace Files.App.Services.Network
 					return;
 
 				var view = Clipboard.GetContent();
-				if (view.Contains(StandardDataFormats.StorageItems))
+				if (view.Contains(StandardDataFormats.StorageItems) || IsPrivate(view))
 					return;
 
 				var content = await ReadClipboardAsync(view);
@@ -132,8 +132,9 @@ namespace Files.App.Services.Network
 					{
 						await node.SendClipboardAsync(peer, content, cts.Token);
 					}
-					catch (Exception ex) when (ex is IOException or System.Net.Sockets.SocketException or InvalidDataException or ArgumentException)
+					catch (Exception ex) when (ex is not OperationCanceledException || !cts.IsCancellationRequested)
 					{
+						// One unreachable or misbehaving peer must not stop the others
 						App.Logger.LogInformation(ex, "Clipboard not shared with {Peer}", peer.DisplayName);
 					}
 				}
@@ -141,12 +142,21 @@ namespace Files.App.Services.Network
 			catch (OperationCanceledException)
 			{
 			}
-			catch (Exception ex) when (ex is COMException or UnauthorizedAccessException)
+			catch (Exception ex)
 			{
-				// Another application holds the clipboard
+				// Another application holds the clipboard, or its image cannot be decoded
 				App.Logger.LogInformation(ex, "Clipboard could not be read");
 			}
 		}
+
+		/// <summary>
+		/// True when the copying app asked that the content stay out of clipboard history and monitors,
+		/// as password managers do: it must not leave this computer either.
+		/// </summary>
+		private static bool IsPrivate(DataPackageView view)
+			=> view.AvailableFormats.Any(format =>
+				string.Equals(format, "ExcludeClipboardContentFromMonitorProcessing", StringComparison.OrdinalIgnoreCase) ||
+				string.Equals(format, "Clipboard Viewer Ignore", StringComparison.OrdinalIgnoreCase));
 
 		private void Node_ClipboardReceived(object? sender, ClipboardMessage message)
 		{

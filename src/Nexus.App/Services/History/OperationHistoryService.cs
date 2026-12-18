@@ -34,8 +34,9 @@ namespace Files.App.Services.History
 					Journal.Load();
 					Versions.Prune();
 				}
-				catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+				catch (Exception ex)
 				{
+					// Not awaited: an unobserved failure would close the app
 					App.Logger.LogInformation(ex, "Could not load the operation history");
 				}
 			});

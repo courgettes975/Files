@@ -21,6 +21,9 @@ public static class RemoteTransfer
 {
 	private static readonly char[] InvalidLocalChars = ['<', '>', ':', '"', '|', '?', '*', '\\', '/'];
 
+	/// <summary>Deepest folder level downloaded; a server link that points to a parent folder would otherwise loop.</summary>
+	public const int MaxDepth = 64;
+
 	/// <returns>Paths of the files and folders created in <paramref name="localFolder"/>, one per entry.</returns>
 	public static async Task<IReadOnlyList<string>> DownloadAsync(
 		IRemoteFileSystem fileSystem,
@@ -39,7 +42,7 @@ public static class RemoteTransfer
 			var localPath = TransferPaths.GetAvailablePath(Path.Combine(localFolder, ToLocalName(entry.Name)));
 			created.Add(localPath);
 			if (entry.IsDirectory)
-				await PlanDownloadAsync(fileSystem, entry, localPath, files, cancellationToken).ConfigureAwait(false);
+				await PlanDownloadAsync(fileSystem, entry, localPath, files, 0, cancellationToken).ConfigureAwait(false);
 			else
 				files.Add((entry, localPath));
 		}
@@ -145,7 +148,10 @@ public static class RemoteTransfer
 	{
 		var chars = remoteName.Select(c => c < 32 || Array.IndexOf(InvalidLocalChars, c) >= 0 ? '_' : c).ToArray();
 		var name = new string(chars).TrimEnd('.', ' ');
-		return string.IsNullOrEmpty(name) ? "_" : name;
+		if (string.IsNullOrEmpty(name))
+			return "_";
+
+		return TransferPaths.IsReservedName(name) ? "_" + name : name;
 	}
 
 	/// <summary>Returns <paramref name="name"/>, or "name (2).ext"... when the folder already has it.</summary>
@@ -169,14 +175,18 @@ public static class RemoteTransfer
 		RemoteEntry folder,
 		string localFolder,
 		List<(RemoteEntry, string)> files,
+		int depth,
 		CancellationToken cancellationToken)
 	{
+		if (depth >= MaxDepth)
+			throw new IOException($"Folder tree deeper than {MaxDepth} levels: {folder.Path}");
+
 		Directory.CreateDirectory(localFolder);
 		foreach (var child in await fileSystem.ListAsync(folder.Path, cancellationToken).ConfigureAwait(false))
 		{
 			var localPath = Path.Combine(localFolder, ToLocalName(child.Name));
 			if (child.IsDirectory)
-				await PlanDownloadAsync(fileSystem, child, localPath, files, cancellationToken).ConfigureAwait(false);
+				await PlanDownloadAsync(fileSystem, child, localPath, files, depth + 1, cancellationToken).ConfigureAwait(false);
 			else
 				files.Add((child, localPath));
 		}

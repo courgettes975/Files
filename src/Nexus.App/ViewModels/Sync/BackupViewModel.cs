@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Files.App.Services.Sync;
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
 using Nexus.Sync.Versioning;
 using Nexus.Sync.Sync;
@@ -234,8 +235,9 @@ namespace Files.App.ViewModels.Sync
 			{
 				StatusText = Strings.SyncCancelled.GetLocalizedResource();
 			}
-			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			catch (Exception ex)
 			{
+				App.Logger.LogInformation(ex, "Synchronisation failed");
 				StatusText = ex.Message;
 			}
 			finally

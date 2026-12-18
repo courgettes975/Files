@@ -19,7 +19,19 @@ public sealed partial class LanNode : IAsyncDisposable
 	/// <summary>Most files accepted in one transfer.</summary>
 	public const int MaxFilesPerTransfer = 100_000;
 
+	/// <summary>Most connections handled at once; more are closed at once, so a flood cannot exhaust the computer.</summary>
+	public const int MaxConcurrentConnections = 64;
+
+	/// <summary>Longest name accepted from a peer, in characters.</summary>
+	public const int MaxNameLength = 128;
+
 	private const string PartialExtension = ".nexuspart";
+
+	/// <summary>Time a peer has to finish the TLS handshake and send its first frame.</summary>
+	private static readonly TimeSpan HandshakeTimeout = TimeSpan.FromSeconds(30);
+
+	private readonly SemaphoreSlim _connectionSlots = new(MaxConcurrentConnections, MaxConcurrentConnections);
+	private readonly SemaphoreSlim _pairingSlot = new(1, 1);
 
 	private readonly LocalIdentity _identity;
 	private readonly IConnectionSecurity _security;
@@ -251,6 +263,9 @@ public sealed partial class LanNode : IAsyncDisposable
 			resultCts.CancelAfter(OfferTimeout + TimeSpan.FromSeconds(30));
 			var resultTask = FrameCodec.ReadHeaderAsync(stream, MessageType.PairResult, resultCts.Token);
 
+			// Observe the read whatever happens below, so an early return never leaves it faulted and unobserved
+			_ = resultTask.ContinueWith(static t => _ = t.Exception, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
+
 			using var codeCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 			codeCts.CancelAfter(OfferTimeout);
 			var codeTask = codeProvider(codeCts.Token);
@@ -356,73 +371,115 @@ public sealed partial class LanNode : IAsyncDisposable
 				return;
 			}
 
+			if (!_connectionSlots.Wait(0))
+			{
+				client.Dispose();
+				continue;
+			}
+
 			_ = HandleConnectionAsync(client, cancellationToken);
 		}
 	}
 
 	private async Task HandleConnectionAsync(TcpClient client, CancellationToken cancellationToken)
 	{
-		using var _ = client;
-		var remoteAddress = (client.Client.RemoteEndPoint as IPEndPoint)?.Address ?? IPAddress.None;
-
 		try
 		{
-			await using var channel = await _security.SecureServerStreamAsync(client.GetStream(), cancellationToken).ConfigureAwait(false);
-			var stream = channel.Stream;
-
+			using var _ = client;
+			var remoteAddress = (client.Client.RemoteEndPoint as IPEndPoint)?.Address ?? IPAddress.None;
+			SecureChannel channel;
 			FrameHeader header;
-			using (var firstFrameCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
+			using (var handshakeCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
 			{
-				firstFrameCts.CancelAfter(TimeSpan.FromSeconds(30));
-				header = await FrameCodec.ReadHeaderAsync(stream, firstFrameCts.Token).ConfigureAwait(false);
-			}
-
-			if (header.Version != NetworkDefaults.ProtocolVersion || header.SenderId == Guid.Empty)
-				return;
-
-			if (header.Type == MessageType.PairRequest)
-			{
-				await HandlePairingAsync(channel, header, remoteAddress, cancellationToken).ConfigureAwait(false);
-				return;
-			}
-
-			if (_security.RequiresPairing && !_trustStore.IsTrusted(header.SenderId, channel.RemoteFingerprint))
-			{
-				if (header.Type == MessageType.TransferOffer)
+				// An unauthenticated peer must not hold a connection open forever
+				handshakeCts.CancelAfter(HandshakeTimeout);
+				channel = await _security.SecureServerStreamAsync(client.GetStream(), handshakeCts.Token).ConfigureAwait(false);
+				try
 				{
-					var refusal = CreateHeader(MessageType.TransferReply);
-					refusal.TransferId = header.TransferId;
-					refusal.Text = "Not paired.";
-					await FrameCodec.WriteHeaderAsync(stream, refusal, cancellationToken).ConfigureAwait(false);
+					header = await FrameCodec.ReadHeaderAsync(channel.Stream, handshakeCts.Token).ConfigureAwait(false);
 				}
-
-				return;
+				catch
+				{
+					await channel.DisposeAsync().ConfigureAwait(false);
+					throw;
+				}
 			}
 
-			switch (header.Type)
-			{
-				case MessageType.Chat:
-					if (HandleChat(header, remoteAddress))
-						await FrameCodec.WriteHeaderAsync(stream, CreateHeader(MessageType.ChatAck), cancellationToken).ConfigureAwait(false);
-					break;
-				case MessageType.TransferOffer:
-					await ReceiveTransferAsync(stream, header, remoteAddress, cancellationToken).ConfigureAwait(false);
-					break;
-				case MessageType.ClipboardPush:
-					await HandleClipboardAsync(stream, header, remoteAddress, cancellationToken).ConfigureAwait(false);
-					break;
-				case MessageType.ShareList:
-				case MessageType.ShareBrowse:
-				case MessageType.ShareFileRequest:
-					await HandleShareRequestAsync(stream, header, cancellationToken).ConfigureAwait(false);
-					break;
-			}
+			await using (channel)
+				await HandleFirstFrameAsync(channel, header, remoteAddress, cancellationToken).ConfigureAwait(false);
 		}
-		catch (Exception ex) when (ex is IOException or SocketException or InvalidDataException or OperationCanceledException or UnauthorizedAccessException or System.Text.Json.JsonException or System.Security.Authentication.AuthenticationException)
+		catch (Exception)
 		{
-			// A broken or hostile connection must not stop the node
+			// Never awaited: a broken or hostile connection, or a failing event handler, must not stop the node or the app
+		}
+		finally
+		{
+			_connectionSlots.Release();
 		}
 	}
+
+	private async Task HandleFirstFrameAsync(SecureChannel channel, FrameHeader header, IPAddress remoteAddress, CancellationToken cancellationToken)
+	{
+		var stream = channel.Stream;
+		if (header.Version != NetworkDefaults.ProtocolVersion || header.SenderId == Guid.Empty)
+			return;
+
+		header.SenderName = Truncate(header.SenderName);
+		header.SenderMachine = Truncate(header.SenderMachine);
+
+		if (header.Type == MessageType.PairRequest)
+		{
+			// One pairing at a time: a flood of requests must not pile up dialogs
+			if (!_pairingSlot.Wait(0))
+				return;
+
+			try
+			{
+				await HandlePairingAsync(channel, header, remoteAddress, cancellationToken).ConfigureAwait(false);
+			}
+			finally
+			{
+				_pairingSlot.Release();
+			}
+
+			return;
+		}
+
+		if (_security.RequiresPairing && !_trustStore.IsTrusted(header.SenderId, channel.RemoteFingerprint))
+		{
+			if (header.Type == MessageType.TransferOffer)
+			{
+				var refusal = CreateHeader(MessageType.TransferReply);
+				refusal.TransferId = header.TransferId;
+				refusal.Text = "Not paired.";
+				await FrameCodec.WriteHeaderAsync(stream, refusal, cancellationToken).ConfigureAwait(false);
+			}
+
+			return;
+		}
+
+		switch (header.Type)
+		{
+			case MessageType.Chat:
+				if (HandleChat(header, remoteAddress))
+					await FrameCodec.WriteHeaderAsync(stream, CreateHeader(MessageType.ChatAck), cancellationToken).ConfigureAwait(false);
+				break;
+			case MessageType.TransferOffer:
+				await ReceiveTransferAsync(stream, header, remoteAddress, cancellationToken).ConfigureAwait(false);
+				break;
+			case MessageType.ClipboardPush:
+				await HandleClipboardAsync(stream, header, remoteAddress, cancellationToken).ConfigureAwait(false);
+				break;
+			case MessageType.ShareList:
+			case MessageType.ShareBrowse:
+			case MessageType.ShareFileRequest:
+				await HandleShareRequestAsync(stream, header, cancellationToken).ConfigureAwait(false);
+				break;
+		}
+	}
+
+	private static string? Truncate(string? name)
+		=> name is { Length: > MaxNameLength } ? name[..MaxNameLength] : name;
 
 	private async Task HandlePairingAsync(SecureChannel channel, FrameHeader request, IPAddress remoteAddress, CancellationToken cancellationToken)
 	{

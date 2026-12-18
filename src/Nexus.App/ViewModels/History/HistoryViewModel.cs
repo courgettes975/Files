@@ -167,7 +167,15 @@ namespace Files.App.ViewModels.History
 
 		public async Task DeleteVersionAsync(FileVersionItem item)
 		{
-			await Task.Run(() => _service.Versions.Delete(item.Version));
+			try
+			{
+				await Task.Run(() => _service.Versions.Delete(item.Version));
+			}
+			catch (Exception ex)
+			{
+				StatusText = string.Format(Strings.HistoryVersionFailed.GetLocalizedResource(), ex.Message);
+			}
+
 			await RefreshVersionsAsync();
 		}
 
@@ -177,7 +185,17 @@ namespace Files.App.ViewModels.History
 		public async Task RefreshVersionsAsync()
 		{
 			var selected = SelectedFile?.File.OriginalPath;
-			var all = await Task.Run(_service.Versions.GetAll);
+			IReadOnlyList<VersionedFile> all;
+			try
+			{
+				all = await Task.Run(_service.Versions.GetAll);
+			}
+			catch (Exception ex)
+			{
+				App.Logger.LogInformation(ex, "Could not read the saved versions");
+				return;
+			}
+
 			Files.Clear();
 			foreach (var file in all)
 				Files.Add(new VersionedFileItem(file));
@@ -227,6 +245,10 @@ namespace Files.App.ViewModels.History
 			}
 			catch (OperationCanceledException)
 			{
+			}
+			catch (Exception ex)
+			{
+				App.Logger.LogInformation(ex, "Could not read the operation history");
 			}
 		}
 

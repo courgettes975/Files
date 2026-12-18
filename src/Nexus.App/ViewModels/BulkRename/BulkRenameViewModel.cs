@@ -6,6 +6,7 @@ using Nexus.Operations.Rename;
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Windows.Input;
 
 namespace Files.App.ViewModels.BulkRename
@@ -175,7 +176,7 @@ namespace Files.App.ViewModels.BulkRename
 			catch (OperationCanceledException)
 			{
 			}
-			catch (ArgumentException)
+			catch (Exception ex) when (ex is ArgumentException or RegexMatchTimeoutException)
 			{
 				// The regular expression being typed is not complete yet.
 				_plan = [];

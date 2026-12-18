@@ -97,6 +97,11 @@ public static class ShareAccess
 	public static long ToUnix(DateTime utc)
 		=> new DateTimeOffset(DateTime.SpecifyKind(utc, DateTimeKind.Utc)).ToUnixTimeMilliseconds();
 
+	/// <summary>Converts a time sent by a peer, clamped to the range Windows file times accept.</summary>
 	public static DateTime FromUnix(long milliseconds)
-		=> DateTimeOffset.FromUnixTimeMilliseconds(milliseconds).UtcDateTime;
+		=> DateTimeOffset.FromUnixTimeMilliseconds(Math.Clamp(milliseconds, MinFileTime, MaxFileTime)).UtcDateTime;
+
+	// 1601-01-01 and 9999-12-31, in Unix milliseconds
+	private const long MinFileTime = -11_644_473_600_000;
+	private const long MaxFileTime = 253_402_300_799_999;
 }

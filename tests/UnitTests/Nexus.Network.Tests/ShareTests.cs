@@ -53,6 +53,15 @@ public sealed class ShareTests
 	}
 
 	[TestMethod]
+	[DataRow(long.MinValue)]
+	[DataRow(long.MaxValue)]
+	public void HostileTimesAreClampedToFileTimes(long milliseconds)
+	{
+		var time = ShareAccess.FromUnix(milliseconds);
+		Assert.IsTrue(time >= DateTime.FromFileTimeUtc(0) && time.Year <= 9999);
+	}
+
+	[TestMethod]
 	public async Task ListsAndBrowsesSharedFolder()
 	{
 		var shared = new SharedFolder(Guid.NewGuid(), "Projets", CreateSharedFolder(), []);

@@ -52,6 +52,8 @@ public sealed record IfcSummary(
 		["IFCOPENINGELEMENT"] = "IfcOpeningElement",
 	};
 
+	private const int MaxStatementLength = 4 * 1024 * 1024;
+
 	/// <summary>Reads the header and counts the entities; returns null when the file is not IFC.</summary>
 	public static IfcSummary? Read(string path, CancellationToken cancellationToken = default)
 	{
@@ -88,7 +90,13 @@ public sealed record IfcSummary(
 
 			statement.Append(line);
 			if (!line.TrimEnd().EndsWith(';'))
+			{
+				// A statement this long is not real IFC: drop it instead of filling memory
+				if (statement.Length > MaxStatementLength)
+					statement.Clear();
+
 				continue;
+			}
 
 			var text = statement.ToString().Trim();
 			statement.Clear();
