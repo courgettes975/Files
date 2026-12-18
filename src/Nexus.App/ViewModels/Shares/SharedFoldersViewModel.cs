@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Files.App.Services.Network;
+using Microsoft.Extensions.Logging;
 using Nexus.Network.Protocol;
 using Nexus.Network.Shares;
 using System.Collections.ObjectModel;
@@ -305,8 +306,10 @@ namespace Files.App.ViewModels.Shares
 			{
 				Status = Strings.SharesCancelled.GetLocalizedResource();
 			}
-			catch (Exception ex) when (ex is IOException or InvalidOperationException or System.Net.Sockets.SocketException or InvalidDataException or UnauthorizedAccessException)
+			catch (Exception ex)
 			{
+				// A peer can answer anything: a bad reply fails this request, never the app
+				App.Logger.LogInformation(ex, "Shared folder request failed");
 				Status = ex.Message;
 			}
 			finally

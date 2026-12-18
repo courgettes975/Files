@@ -45,7 +45,14 @@ namespace Files.App.ViewModels.Vault
 
 		public VaultViewModel()
 		{
-			_autoLock.Tick += (_, _) => Lock();
+			// Never lock under a running operation: it would lose the keys it is using
+			_autoLock.Tick += (_, _) =>
+			{
+				if (IsBusy)
+					Touch();
+				else
+					Lock();
+			};
 			if (AppStorage.LocalSettings[LastFolderKey] is string last)
 				_VaultFolder = last;
 		}
@@ -176,7 +183,7 @@ namespace Files.App.ViewModels.Vault
 			{
 				StatusText = Strings.VaultWrongPassword.GetLocalizedResource();
 			}
-			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or VaultCorruptedException or ArgumentException)
+			catch (Exception ex)
 			{
 				App.Logger.LogInformation(ex, "Vault could not be opened");
 				StatusText = string.Format(Strings.VaultError.GetLocalizedResource(), ex.Message);
@@ -225,7 +232,7 @@ namespace Files.App.ViewModels.Vault
 
 				StatusText = string.Format(Strings.VaultAdded.GetLocalizedResource(), count);
 			}
-			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+			catch (Exception ex)
 			{
 				App.Logger.LogInformation(ex, "Vault could not add a file");
 				StatusText = string.Format(Strings.VaultError.GetLocalizedResource(), ex.Message);
@@ -254,7 +261,7 @@ namespace Files.App.ViewModels.Vault
 
 				StatusText = string.Format(Strings.VaultExtracted.GetLocalizedResource(), items.Count, destination);
 			}
-			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or VaultCorruptedException)
+			catch (Exception ex)
 			{
 				App.Logger.LogInformation(ex, "Vault could not extract a file");
 				StatusText = string.Format(Strings.VaultError.GetLocalizedResource(), ex.Message);
@@ -301,10 +308,19 @@ namespace Files.App.ViewModels.Vault
 				return;
 
 			Touch();
-			foreach (var item in items)
-				vault.Remove(item.Entry);
+			try
+			{
+				foreach (var item in items)
+					vault.Remove(item.Entry);
 
-			StatusText = string.Format(Strings.VaultRemoved.GetLocalizedResource(), items.Count);
+				StatusText = string.Format(Strings.VaultRemoved.GetLocalizedResource(), items.Count);
+			}
+			catch (Exception ex)
+			{
+				App.Logger.LogInformation(ex, "Vault could not remove a file");
+				StatusText = string.Format(Strings.VaultError.GetLocalizedResource(), ex.Message);
+			}
+
 			Refresh();
 		}
 
@@ -320,7 +336,7 @@ namespace Files.App.ViewModels.Vault
 				vault.Rename(item.Entry, string.IsNullOrEmpty(folder) ? newName.Trim() : $"{folder}/{newName.Trim()}");
 				Refresh();
 			}
-			catch (Exception ex) when (ex is IOException or ArgumentException)
+			catch (Exception ex)
 			{
 				StatusText = string.Format(Strings.VaultError.GetLocalizedResource(), ex.Message);
 			}
@@ -348,7 +364,7 @@ namespace Files.App.ViewModels.Vault
 			{
 				StatusText = Strings.VaultWrongPassword.GetLocalizedResource();
 			}
-			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			catch (Exception ex)
 			{
 				StatusText = string.Format(Strings.VaultError.GetLocalizedResource(), ex.Message);
 			}

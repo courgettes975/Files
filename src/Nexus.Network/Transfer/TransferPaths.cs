@@ -10,6 +10,14 @@ public static class TransferPaths
 {
 	private static readonly char[] InvalidNameChars = ['<', '>', ':', '"', '|', '?', '*', '\\', '/'];
 
+	// Names Windows maps to devices, with or without an extension
+	private static readonly HashSet<string> ReservedNames = new(StringComparer.OrdinalIgnoreCase)
+	{
+		"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$",
+		"COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u00B9", "COM\u00B2", "COM\u00B3",
+		"LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT\u00B9", "LPT\u00B2", "LPT\u00B3",
+	};
+
 	/// <summary>
 	/// Lists the files to send. A folder is sent with its content, under its own name.
 	/// </summary>
@@ -49,8 +57,9 @@ public static class TransferPaths
 		var segments = relativePath.Split('/');
 		foreach (var segment in segments)
 		{
-			if (segment.Length == 0 ||
+			if (segment.Length is 0 or > 255 ||
 				segment is "." or ".." ||
+				IsReservedName(segment) ||
 				segment.EndsWith(' ') ||
 				segment.EndsWith('.') ||
 				segment.IndexOfAny(InvalidNameChars) >= 0 ||
@@ -61,6 +70,14 @@ public static class TransferPaths
 		}
 
 		return true;
+	}
+
+	/// <summary>Returns true for "CON", "nul.txt" and the other names Windows reserves for devices.</summary>
+	public static bool IsReservedName(string name)
+	{
+		var dot = name.IndexOf('.');
+		var stem = (dot < 0 ? name : name[..dot]).TrimEnd(' ');
+		return ReservedNames.Contains(stem);
 	}
 
 	/// <summary>

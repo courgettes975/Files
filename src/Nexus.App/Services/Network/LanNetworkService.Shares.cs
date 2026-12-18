@@ -136,7 +136,7 @@ namespace Files.App.Services.Network
 						{
 							await SyncAsync(subscription, null, cancellationToken);
 						}
-						catch (Exception ex) when (ex is IOException or InvalidOperationException or System.Net.Sockets.SocketException or InvalidDataException or UnauthorizedAccessException)
+						catch (Exception ex) when (ex is not OperationCanceledException)
 						{
 							App.Logger.LogInformation(ex, "Automatic synchronization of {Share} failed", subscription.ShareName);
 						}

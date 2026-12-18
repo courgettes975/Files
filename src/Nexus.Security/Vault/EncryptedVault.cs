@@ -22,6 +22,7 @@ namespace Nexus.Security.Vault
 		public const string IndexFileName = "index.nxv";
 		public const string DataFolderName = "data";
 		private const string DataExtension = ".nxv";
+		private const int MaxIterations = 10_000_000;
 
 		private readonly Lock _lock = new();
 		private readonly List<VaultEntry> _entries;
@@ -70,18 +71,32 @@ namespace Nexus.Security.Vault
 		/// <exception cref="VaultPasswordException">Wrong password.</exception>
 		public static EncryptedVault Open(string folder, string password)
 		{
-			var header = ReadHeader(folder);
-			var passwordKey = VaultCrypto.DeriveKeyFromPassword(password, Convert.FromBase64String(header.Salt), header.Iterations);
+			var (header, salt, keyNonce, wrappedKey, keyTag) = ReadHeader(folder);
+			var passwordKey = VaultCrypto.DeriveKeyFromPassword(password, salt, header.Iterations);
 			try
 			{
-				var masterKey = VaultCrypto.UnwrapKey(passwordKey, Convert.FromBase64String(header.KeyNonce), Convert.FromBase64String(header.WrappedKey), Convert.FromBase64String(header.KeyTag));
+				var masterKey = VaultCrypto.UnwrapKey(passwordKey, keyNonce, wrappedKey, keyTag);
 				var indexPath = Path.Combine(folder, IndexFileName);
 				List<VaultEntry> entries = [];
 				if (File.Exists(indexPath))
 				{
 					var plain = VaultCrypto.OpenIndex(VaultCrypto.DeriveIndexKey(masterKey), File.ReadAllBytes(indexPath));
-					entries = JsonSerializer.Deserialize(plain, VaultJsonContext.Default.ListVaultEntry) ?? [];
-					CryptographicOperations.ZeroMemory(plain);
+					try
+					{
+						entries = JsonSerializer.Deserialize(plain, VaultJsonContext.Default.ListVaultEntry) ?? [];
+					}
+					catch (JsonException)
+					{
+						throw new VaultCorruptedException("The vault index is damaged.");
+					}
+					finally
+					{
+						CryptographicOperations.ZeroMemory(plain);
+					}
+
+					// The index is authenticated, but an entry must still never point outside the data folder
+					if (entries.Any(e => e is null || e.Id is null || e.Id.Length != 32 || !e.Id.All(char.IsAsciiHexDigit) || e.Path is null))
+						throw new VaultCorruptedException("The vault index is damaged.");
 				}
 
 				Directory.CreateDirectory(Path.Combine(folder, DataFolderName));
@@ -112,7 +127,7 @@ namespace Nexus.Security.Vault
 			var id = Guid.NewGuid().ToString("N");
 			var target = DataPath(id);
 			var temp = target + ".tmp";
-			var key = VaultCrypto.DeriveFileKey(_masterKey, id);
+			var key = DeriveFileKey(id);
 			try
 			{
 				await using (var input = new FileStream(sourceFile, FileMode.Open, FileAccess.Read, FileShare.Read, 1, true))
@@ -135,6 +150,13 @@ namespace Nexus.Security.Vault
 			VaultEntry? replaced;
 			lock (_lock)
 			{
+				if (IsDisposed)
+				{
+					// Locked during the copy: the index key is gone, drop the new data
+					TryDelete(target);
+					ThrowIfDisposed();
+				}
+
 				replaced = _entries.FirstOrDefault(e => string.Equals(e.Path, vaultPath, StringComparison.OrdinalIgnoreCase));
 				if (replaced is not null)
 					_entries.Remove(replaced);
@@ -170,8 +192,7 @@ namespace Nexus.Security.Vault
 		/// <summary>Decrypts an entry to a file and restores its modification date.</summary>
 		public async Task ExtractAsync(VaultEntry entry, string destinationFile, IProgress<long>? progress = null, CancellationToken cancellationToken = default)
 		{
-			ThrowIfDisposed();
-			var key = VaultCrypto.DeriveFileKey(_masterKey, entry.Id);
+			var key = DeriveFileKey(entry.Id);
 			var temp = destinationFile + ".nexustmp";
 			try
 			{
@@ -218,9 +239,9 @@ namespace Nexus.Security.Vault
 
 		public void Remove(VaultEntry entry)
 		{
-			ThrowIfDisposed();
 			lock (_lock)
 			{
+				ThrowIfDisposed();
 				if (_entries.RemoveAll(e => e.Id == entry.Id) == 0)
 					return;
 
@@ -232,10 +253,10 @@ namespace Nexus.Security.Vault
 
 		public VaultEntry Rename(VaultEntry entry, string newPath)
 		{
-			ThrowIfDisposed();
 			newPath = NormalizePath(newPath);
 			lock (_lock)
 			{
+				ThrowIfDisposed();
 				if (_entries.Any(e => e.Id != entry.Id && string.Equals(e.Path, newPath, StringComparison.OrdinalIgnoreCase)))
 					throw new IOException($"An entry named {newPath} already exists.");
 
@@ -257,19 +278,36 @@ namespace Nexus.Security.Vault
 			ThrowIfDisposed();
 			ArgumentException.ThrowIfNullOrEmpty(newPassword);
 			Open(Folder, currentPassword).Dispose();
-			WriteHeader(Folder, newPassword, _masterKey, iterations);
+			lock (_lock)
+			{
+				ThrowIfDisposed();
+				WriteHeader(Folder, newPassword, _masterKey, iterations);
+			}
 		}
 
+		/// <summary>Forgets the keys. Waits for an index write in progress, so a key is never used while it is erased.</summary>
 		public void Dispose()
 		{
-			if (IsDisposed)
-				return;
+			lock (_lock)
+			{
+				if (IsDisposed)
+					return;
 
-			IsDisposed = true;
-			CryptographicOperations.ZeroMemory(_masterKey);
-			CryptographicOperations.ZeroMemory(_indexKey);
-			_masterKey = [];
-			_indexKey = [];
+				IsDisposed = true;
+				CryptographicOperations.ZeroMemory(_masterKey);
+				CryptographicOperations.ZeroMemory(_indexKey);
+				_masterKey = [];
+				_indexKey = [];
+			}
+		}
+
+		private byte[] DeriveFileKey(string id)
+		{
+			lock (_lock)
+			{
+				ThrowIfDisposed();
+				return VaultCrypto.DeriveFileKey(_masterKey, id);
+			}
 		}
 
 		private string DataPath(string id)
@@ -303,17 +341,34 @@ namespace Nexus.Security.Vault
 			File.Move(path + ".tmp", path, true);
 		}
 
-		private static VaultHeader ReadHeader(string folder)
+		/// <summary>Reads vault.json, which is not authenticated: every value is checked before use.</summary>
+		private static (VaultHeader Header, byte[] Salt, byte[] KeyNonce, byte[] WrappedKey, byte[] KeyTag) ReadHeader(string folder)
 		{
 			var path = Path.Combine(folder, HeaderFileName);
 			if (!File.Exists(path))
 				throw new FileNotFoundException("No vault in this folder.", path);
 
-			var header = JsonSerializer.Deserialize(File.ReadAllBytes(path), VaultJsonContext.Default.VaultHeader);
-			if (header is null || header.Format != 1 || header.Iterations < 1)
-				throw new VaultCorruptedException("Unsupported vault format.");
+			try
+			{
+				var header = JsonSerializer.Deserialize(File.ReadAllBytes(path), VaultJsonContext.Default.VaultHeader);
 
-			return header;
+				// The iteration cap keeps a tampered header from freezing the app for hours
+				if (header is null || header.Format != 1 || header.Iterations is < 1 or > MaxIterations)
+					throw new VaultCorruptedException("Unsupported vault format.");
+
+				var salt = Convert.FromBase64String(header.Salt ?? string.Empty);
+				var keyNonce = Convert.FromBase64String(header.KeyNonce ?? string.Empty);
+				var wrappedKey = Convert.FromBase64String(header.WrappedKey ?? string.Empty);
+				var keyTag = Convert.FromBase64String(header.KeyTag ?? string.Empty);
+				if (salt.Length < 16 || keyNonce.Length != VaultCrypto.NonceSize || wrappedKey.Length != VaultCrypto.KeySize || keyTag.Length != VaultCrypto.TagSize)
+					throw new VaultCorruptedException("The vault header is damaged.");
+
+				return (header, salt, keyNonce, wrappedKey, keyTag);
+			}
+			catch (Exception ex) when (ex is JsonException or FormatException)
+			{
+				throw new VaultCorruptedException("The vault header is damaged.");
+			}
 		}
 
 		private void ThrowIfDisposed()

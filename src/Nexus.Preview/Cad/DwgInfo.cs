@@ -111,15 +111,17 @@ public sealed record DwgInfo(string VersionCode, string Release, byte[]? Thumbna
 		var bitCount = BinaryPrimitives.ReadUInt16LittleEndian(dib.AsSpan(14));
 		var colorsUsed = BinaryPrimitives.ReadInt32LittleEndian(dib.AsSpan(32));
 		var paletteColors = colorsUsed > 0 ? colorsUsed : bitCount <= 8 ? 1 << bitCount : 0;
-		var offset = 14 + infoSize + paletteColors * 4;
-		if (infoSize < 40 || offset > 14 + dib.Length)
+
+		// Computed in 64 bits: hostile header values must not wrap around
+		var offset = 14L + infoSize + paletteColors * 4L;
+		if (infoSize < 40 || paletteColors < 0 || offset > 14 + dib.Length)
 			return null;
 
 		var file = new byte[14 + dib.Length];
 		file[0] = (byte)'B';
 		file[1] = (byte)'M';
 		BinaryPrimitives.WriteInt32LittleEndian(file.AsSpan(2), file.Length);
-		BinaryPrimitives.WriteInt32LittleEndian(file.AsSpan(10), offset);
+		BinaryPrimitives.WriteInt32LittleEndian(file.AsSpan(10), (int)offset);
 		dib.CopyTo(file, 14);
 		return file;
 	}

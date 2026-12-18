@@ -153,6 +153,7 @@ public static class VersionedBackup
 		=> Task.Run(() =>
 		{
 			var root = Path.GetFullPath(destination);
+			var targetRoot = Path.GetFullPath(target);
 			var manifest = ReadManifest(Path.Combine(root, versionId, ManifestName)) ?? throw new FileNotFoundException(versionId);
 			var files = manifest.Files.Where(f => relativePath is null || string.Equals(f.Path, relativePath, StringComparison.OrdinalIgnoreCase) || IsInside(f.Path, relativePath)).ToList();
 			for (var i = 0; i < files.Count; i++)
@@ -160,9 +161,14 @@ public static class VersionedBackup
 				cancellationToken.ThrowIfCancellationRequested();
 				var file = files[i];
 				progress?.Report(new(i, files.Count, file.Path));
-				var output = Path.Combine(target, file.Path);
+				// The manifest lives on the backup drive, which others may write: it must not lead outside either folder
+				var output = Path.GetFullPath(Path.Combine(targetRoot, file.Path));
+				var stored = Path.GetFullPath(Path.Combine(root, file.StoredIn, DataFolder, file.Path));
+				if (!IsInside(output, targetRoot) || string.Equals(output.TrimEnd('\\', '/'), targetRoot.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase) || !IsInside(stored, root))
+					throw new InvalidDataException($"Unsafe path in backup manifest: {file.Path}");
+
 				Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-				File.Copy(Path.Combine(root, file.StoredIn, DataFolder, file.Path), output, true);
+				File.Copy(stored, output, true);
 				File.SetLastWriteTimeUtc(output, file.LastWriteUtc);
 			}
 

@@ -3,6 +3,7 @@
 
 using Files.App.Services.Network;
 using Files.App.Services.Sync;
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
 using Nexus.Network.Status;
 using System.Collections.ObjectModel;
@@ -116,6 +117,10 @@ namespace Files.App.ViewModels.Dashboard
 				UpdateAdapters(adapters);
 				UpdateLan();
 				HasNoOperation = !StatusCenter.HasAnyItem;
+			}
+			catch (Exception ex)
+			{
+				App.Logger.LogInformation(ex, "Dashboard refresh failed");
 			}
 			finally
 			{

@@ -204,6 +204,11 @@ namespace Files.App.ViewModels.InstantSearch
 			{
 				// A newer search replaced this one.
 			}
+			catch (Exception ex)
+			{
+				App.Logger.LogInformation(ex, "Instant search failed");
+				ResultText = ex.Message;
+			}
 			finally
 			{
 				if (_search == cancellation)

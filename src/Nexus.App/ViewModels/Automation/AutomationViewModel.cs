@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Files.App.Services.Automation;
+using Microsoft.Extensions.Logging;
 using Nexus.Automation.Rules;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -209,8 +210,16 @@ namespace Files.App.ViewModels.Automation
 				return;
 
 			StatusText = Strings.AutomationRunning.GetLocalizedResource();
-			var count = await _service.RunNowAsync(rule);
-			StatusText = string.Format(Strings.AutomationRunDone.GetLocalizedResource(), count);
+			try
+			{
+				var count = await _service.RunNowAsync(rule);
+				StatusText = string.Format(Strings.AutomationRunDone.GetLocalizedResource(), count);
+			}
+			catch (Exception ex)
+			{
+				App.Logger.LogInformation(ex, "Automation rule {Rule} could not run", rule.Name);
+				StatusText = ex.Message;
+			}
 		}
 
 		private void Edit(AutomationRule rule)

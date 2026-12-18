@@ -117,7 +117,7 @@ namespace Files.App.Services.Sync
 						{
 							await RunAsync(job, null, cancellationToken);
 						}
-						catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+						catch (Exception ex) when (ex is not OperationCanceledException)
 						{
 							App.Logger.LogInformation(ex, "Scheduled folder synchronisation {Name} failed", job.Name);
 						}
@@ -129,7 +129,7 @@ namespace Files.App.Services.Sync
 						{
 							await RunBackupAsync(job, null, cancellationToken);
 						}
-						catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+						catch (Exception ex) when (ex is not OperationCanceledException)
 						{
 							App.Logger.LogInformation(ex, "Scheduled backup {Name} failed", job.Name);
 						}
