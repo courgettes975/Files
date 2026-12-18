@@ -6,9 +6,9 @@ enum ViewMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .list: "Liste"
-        case .grid: "Icones"
-        case .columns: "Colonnes"
+        case .list: String(localized: "Liste")
+        case .grid: String(localized: "Icones")
+        case .columns: String(localized: "Colonnes")
         }
     }
     var symbol: String {
@@ -30,12 +30,12 @@ final class PaneModel: Identifiable {
     private(set) var isLoading = false
     var selection = Set<URL>()
     var sortOrder = [KeyPathComparator(\FileItem.name, comparator: .localizedStandard)]
-    var viewMode: ViewMode = .list
+    var viewMode: ViewMode = ViewMode(rawValue: UserDefaults.standard.string(forKey: "defaultViewMode") ?? "") ?? .list
     var filter = ""
     var showHidden = UserDefaults.standard.bool(forKey: "showHidden") {
         didSet { UserDefaults.standard.set(showHidden, forKey: "showHidden"); reload() }
     }
-    var foldersFirst = true
+    var foldersFirst = UserDefaults.standard.object(forKey: "foldersFirst") as? Bool ?? true
     private var back: [URL] = []
     private var forward: [URL] = []
     @ObservationIgnored private var watcher: DirectoryWatcher?

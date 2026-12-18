@@ -2,11 +2,13 @@ import SwiftUI
 
 /// Tools that open in their own tab, like the pages of NEXUS for Windows.
 enum Tool: String, CaseIterable, Identifiable {
-    case search, tagsNotes, rename, duplicates, space, compare, sync, backup, vault, archives, shred, history
+    case search, tagsNotes, rename, duplicates, space, compare, sync, backup, vault, archives, shred, network, remote, git, terminal, automation, history
 
     var id: String { rawValue }
 
-    var title: String {
+    var title: String { String(localized: String.LocalizationValue(titleKey)) }
+
+    private var titleKey: String {
         switch self {
         case .search: "Recherche"
         case .tagsNotes: "Tags et notes"
@@ -19,6 +21,11 @@ enum Tool: String, CaseIterable, Identifiable {
         case .vault: "Coffre chiffre"
         case .archives: "Archives"
         case .shred: "Effacement securise"
+        case .network: "Reseau local"
+        case .remote: "Connexions distantes"
+        case .git: "Git"
+        case .terminal: "Terminal"
+        case .automation: "Automatisation"
         case .history: "Historique"
         }
     }
@@ -36,6 +43,11 @@ enum Tool: String, CaseIterable, Identifiable {
         case .vault: "lock.shield"
         case .archives: "archivebox"
         case .shred: "flame"
+        case .network: "network"
+        case .remote: "server.rack"
+        case .git: "arrow.triangle.branch"
+        case .terminal: "terminal"
+        case .automation: "gearshape.2"
         case .history: "clock.arrow.circlepath"
         }
     }
@@ -58,6 +70,11 @@ struct ToolView: View {
         case .vault: VaultTool(tab: tab)
         case .archives: ArchivesTool(tab: tab)
         case .shred: ShredTool(tab: tab)
+        case .network: NetworkTool(tab: tab)
+        case .remote: RemoteTool(tab: tab)
+        case .git: GitTool(tab: tab)
+        case .terminal: TerminalTool(tab: tab)
+        case .automation: AutomationTool(tab: tab)
         case .history: HistoryTool()
         }
     }

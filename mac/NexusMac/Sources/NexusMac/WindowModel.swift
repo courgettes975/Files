@@ -60,7 +60,8 @@ final class WindowModel {
     let operations = OperationCenter.shared
 
     init() {
-        let start = URL(fileURLWithPath: NSHomeDirectory())
+        let saved = UserDefaults.standard.string(forKey: "startFolder") ?? NSHomeDirectory()
+        let start = URL(fileURLWithPath: FileManager.default.fileExists(atPath: saved) ? saved : NSHomeDirectory())
         let first = TabModel(url: start)
         tabs = [first]
         selectedTab = first.id
@@ -154,6 +155,13 @@ final class WindowModel {
     func trashSelection() {
         let urls = pane.selectedURLs
         guard !urls.isEmpty else { return }
+        if UserDefaults.standard.bool(forKey: "confirmTrash") {
+            let alert = NSAlert()
+            alert.messageText = "Mettre \(urls.count) element(s) a la corbeille ?"
+            alert.addButton(withTitle: "Mettre a la corbeille")
+            alert.addButton(withTitle: "Annuler")
+            guard alert.runModal() == .alertFirstButtonReturn else { return }
+        }
         NSWorkspace.shared.recycle(urls) { [weak self] _, error in
             if let error { self?.alert = error.localizedDescription }
             else { History.shared.log("Mis a la corbeille : \(urls.count) element(s)") }

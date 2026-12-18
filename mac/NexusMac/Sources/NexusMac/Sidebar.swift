@@ -74,7 +74,7 @@ struct SidebarView: View {
         Button {
             window.pane.navigate(to: url)
         } label: {
-            Label(title, systemImage: symbol)
+            Label(LocalizedStringKey(title), systemImage: symbol)
         }
         .buttonStyle(.plain)
         .dropDestination(for: URL.self) { urls, _ in

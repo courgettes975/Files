@@ -23,6 +23,9 @@
         <ProjectReference Include="..\..\src\Nexus.Search\Nexus.Search.csproj" />
         <ProjectReference Include="..\..\src\Nexus.Sync\Nexus.Sync.csproj" />
         <ProjectReference Include="..\..\src\Nexus.Security\Nexus.Security.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Network\Nexus.Network.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Cloud\Nexus.Cloud.csproj" />
+        <ProjectReference Include="..\..\src\Nexus.Automation\Nexus.Automation.csproj" />
     </ItemGroup>
 
     <!--  Nexus.Operations targets Windows as a whole; these folders are plain .NET and are compiled in here.  -->

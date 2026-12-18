@@ -9,6 +9,9 @@ struct NexusApp: App {
         WindowGroup("NEXUS") {
             ContentView()
         }
+        Settings {
+            SettingsView()
+        }
         .commands {
             CommandGroup(after: .newItem) {
                 Button("Nouvel onglet") { window?.newTab() }.keyboardShortcut("t")

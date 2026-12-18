@@ -1,0 +1,77 @@
+# Builds en.lproj/Localizable.strings from the French texts of the app (French is the source language).
+import json, sys
+EN = {
+"(garder la plus ancienne)": "(keep the oldest)", "/": "/", "8 caracteres minimum.": "8 characters minimum.", "A propos": "About",
+"Accueil": "Home", "Action": "Action", "Actions": "Actions", "Activer": "Turn on", "Activer le reseau NEXUS au lancement": "Turn on the NEXUS network at launch",
+"Activez-le pour voir les autres ordinateurs NEXUS (Mac ou Windows) du reseau local, discuter et echanger des fichiers. Les echanges sont chiffres (TLS) et chaque appareil doit etre associe avec un code.": "Turn it on to see the other NEXUS computers (Mac or Windows) on the local network, chat and exchange files. Exchanges are encrypted (TLS) and each device must be paired with a code.",
+"Actualiser": "Refresh", "Adresse (https://...)": "Address (https://...)", "Affichage": "View", "Affichage par defaut": "Default view", "Afficher": "Show",
+"Afficher dans le Finder": "Show in Finder", "Afficher dans un onglet": "Show in a tab", "Afficher les fichiers caches": "Show hidden files",
+"Ajouter au coffre chiffre...": "Add to encrypted vault...", "Ajouter des fichiers...": "Add files...", "Ajouter...": "Add...", "Aller": "Go",
+"Analysez un dossier pour voir ce qui prend de la place": "Analyze a folder to see what takes up space", "Annuler": "Cancel",
+"Annuler le dernier renommage": "Undo last rename", "Apercu": "Preview", "Appliquer maintenant": "Apply now", "Associer...": "Pair...",
+"Aucune selection": "No selection", "Automatique": "Automatic", "Branche": "Branch", "Calculer": "Compute", "Casse": "Case",
+"Ce dossier n'est pas un coffre : un nouveau coffre chiffre (AES-GCM) y sera cree. Sans le mot de passe, rien ne peut etre recupere.": "This folder is not a vault: a new encrypted vault (AES-GCM) will be created in it. Without the password, nothing can be recovered.",
+"Celle du systeme": "System language", "Changer": "Change", "Changer le mot de passe du coffre": "Change the vault password", "Chaque Mot": "Each Word",
+"Chemin": "Path", "Chercher": "Find", "Chercher dans les noms et les notes": "Search names and notes", "Choisir": "Choose", "Choisir...": "Choose...",
+"Choisissez un appareil": "Choose a device", "Cloner": "Clone", "Cloner un depot...": "Clone a repository...",
+"Clonez un depot ou creez-en un dans ce dossier.": "Clone a repository or create one in this folder.", "Cloud": "Cloud",
+"Cocher les copies en trop (garder la plus recente)": "Check extra copies (keep the newest)", "Code": "Code", "Coller": "Paste", "Colonnes": "Columns",
+"Commit": "Commit", "Comparer": "Compare", "Comparer avec l'autre panneau": "Compare with the other pane", "Comparer le contenu": "Compare content",
+"Comparer le contenu (plus lent, plus sur)": "Compare content (slower, safer)", "Compresser": "Compress", "Confirmer le mot de passe": "Confirm password",
+"Contenu": "Content", "Copier": "Copy", "Copier la selection vers la droite": "Copy selection to the right", "Copier la selection vers la gauche": "Copy selection to the left",
+"Copier le chemin": "Copy path", "Copier vers l'autre panneau": "Copy to the other pane", "Copier vers la droite": "Copy to the right",
+"Copier vers la gauche": "Copy to the left", "Coup d'oeil": "Quick Look", "Couper": "Cut", "Creer": "Create", "Creer le coffre": "Create vault",
+"Creer un depot ici": "Create a repository here", "Creer une archive": "Create an archive", "Dans le contenu": "In content", "Deconnecter": "Disconnect",
+"Demander avant de mettre a la corbeille": "Ask before moving to the Trash", "Deplacer vers l'autre panneau": "Move to the other pane",
+"Differences seulement": "Differences only", "Dossier de depart": "Start folder", "Dossier inaccessible": "Folder not accessible", "Dossier parent": "Enclosing folder",
+"Dossier vide": "Empty folder", "Dossiers en premier": "Folders first", "Dossiers partages avec les appareils associes": "Folders shared with paired devices",
+"Dossiers recents": "Recent folders", "Double panneau": "Dual pane", "Dupliquer": "Duplicate", "Effacement securise...": "Secure erase...",
+"Effacer definitivement": "Erase permanently", "Effacer les operations terminees": "Clear finished operations", "Emplacements": "Locations", "English": "English",
+"Enregistrer": "Save", "Envoyer": "Send", "Envoyer (push)": "Push", "Envoyer des fichiers...": "Send files...", "Envoyer le presse-papiers": "Send clipboard",
+"Envoyer...": "Upload...", "Epingler dans la barre laterale": "Pin to sidebar", "Epingles": "Pinned", "Extension en minuscules": "Lowercase extension",
+"Extraire ici": "Extract here", "Extraire vers...": "Extract to...", "Extraire...": "Extract...", "FTP (non chiffre)": "FTP (not encrypted)",
+"FTPS (FTP chiffre)": "FTPS (encrypted FTP)", "Faire confiance a ce serveur ?": "Trust this server?", "Favoris": "Favorites", "Fermer": "Close",
+"Fermer l'onglet": "Close tab", "Fermer le coffre": "Close vault", "Fichiers (ex. *.pdf;facture*)": "Files (e.g. *.pdf;invoice*)",
+"Fichiers recus : Telechargements/NEXUS": "Received files: Downloads/NEXUS", "Filtrer": "Filter", "Format": "Format", "Francais": "Francais", "General": "General",
+"Historique": "History", "Icones": "Icons", "Ignorer les espaces": "Ignore whitespace", "Ils seront enregistres dans Telechargements/NEXUS.": "They will be saved in Downloads/NEXUS.",
+"Inchangee": "Unchanged", "Inclure les sous-dossiers": "Include subfolders", "Indexer le dossier personnel": "Index home folder", "Inverser les panneaux": "Swap panes",
+"Journal": "Log", "Lancer": "Run", "Langue": "Language", "Le changement de langue s'applique au prochain lancement.": "The language change applies at next launch.",
+"Les fichiers sont reecrits avec des donnees aleatoires puis supprimes. Sur un SSD, la reecriture n'est pas garantie a 100 % (la puce peut garder d'anciens blocs) : pour les donnees tres sensibles, utilisez un coffre chiffre ou FileVault.": "Files are overwritten with random data, then deleted. On an SSD, overwriting is not 100% guaranteed (the chip can keep old blocks): for very sensitive data, use an encrypted vault or FileVault.",
+"Les regles s'appliquent toutes seules aux fichiers qui arrivent dans le dossier surveille, tant que NEXUS est ouvert.": "Rules apply by themselves to files arriving in the watched folder, while NEXUS is open.",
+"Liste": "List", "MAJUSCULES": "UPPERCASE", "Message": "Message", "Message du commit": "Commit message", "Mettre a la corbeille": "Move to Trash", "Mode": "Mode",
+"Modele": "Pattern", "Modifier": "Edit", "Mot de passe": "Password", "Mot de passe actuel": "Current password", "Mot de passe...": "Password...",
+"NEXUS pour macOS": "NEXUS for macOS", "Nom": "Name", "Nom, *.pdf, ext:jpg,png, type:folder, dossier/mot...": "Name, *.pdf, ext:jpg,png, type:folder, folder/word...",
+"Non": "No", "Non chiffre : le mot de passe circule en clair.": "Not encrypted: the password is sent in clear text.", "Note": "Note", "Note...": "Note...",
+"Nouveau dossier": "New folder", "Nouveau fichier texte": "New text file", "Nouveau mot de passe (8 caracteres minimum)": "New password (8 characters minimum)",
+"Nouveau nom ({name}, {ext}, {date:yyyy-MM-dd}, {today:yyyy-MM-dd})": "New name ({name}, {ext}, {date:yyyy-MM-dd}, {today:yyyy-MM-dd})",
+"Nouvel onglet": "New tab", "Nouvelle branche": "New branch", "Nouvelle connexion": "New connection", "Nouvelle regle": "New rule", "Nouvelle sauvegarde": "New backup",
+"Nouvelle synchronisation": "New sync", "OK": "OK", "Onglet precedent": "Previous tab", "Onglet suivant": "Next tab", "Operations": "Operations", "Oublier": "Forget",
+"Outils": "Tools", "Ouvrir": "Open", "Ouvrir avec": "Open with", "Ouvrir dans Terminal": "Open in Terminal", "Ouvrir dans le Terminal": "Open in Terminal",
+"Ouvrir dans un nouvel onglet": "Open in new tab", "Ouvrir le coffre": "Open vault", "Ouvrir une archive": "Open an archive", "Partage": "Share",
+"Partager un dossier...": "Share a folder...", "Partages...": "Shares...", "Plus anciens que (jours, 0 = tous)": "Older than (days, 0 = all)",
+"Plus gros fichiers": "Largest files", "Port (0 = par defaut)": "Port (0 = default)", "Precedent": "Back", "Premiere lettre": "First letter", "Proprietes": "Properties",
+"Protocole": "Protocol", "Recevoir le presse-papiers": "Receive clipboard", "Recevoir le presse-papiers des appareils associes": "Receive the clipboard of paired devices",
+"Recherche": "Search", "Rechercher": "Search", "Recuperer (pull)": "Pull", "Regex": "Regex", "Remplacer par": "Replace with", "Renommer": "Rename",
+"Renommer en lot...": "Bulk rename...", "Reseau": "Network", "Reseau NEXUS actif": "NEXUS network on", "Reseau NEXUS arrete": "NEXUS network off",
+"Respecter la casse": "Match case", "Restaurer...": "Restore...", "Retirer des epingles": "Unpin", "SFTP (SSH)": "SFTP (SSH)", "Se connecter": "Connect",
+"Serveur": "Server", "Ses partages...": "Their shares...", "Sommes de controle": "Checksums", "Sous-dossiers (ex. yyyy/MM)": "Subfolders (e.g. yyyy/MM)",
+"Stop": "Stop", "Suivant": "Forward", "Supprimer": "Delete", "Supprimer du coffre": "Remove from vault", "Tags": "Tags", "Telecharger...": "Download...",
+"Tous les jours": "Every day", "Tout cocher": "Check all", "Tout selectionner": "Select all", "Toutes les 15 min": "Every 15 min", "Toutes les heures": "Every hour",
+"Toutes les semaines": "Every week", "Utilisateur": "User", "Valider": "OK", "Verifiez que ce code est le meme sur l'autre appareil :": "Check that this code is the same on the other device:",
+"Versions": "Versions", "Vider": "Clear", "Visible par :": "Visible to:", "Voir les differences de texte": "See text differences", "WebDAV HTTP (non chiffre)": "WebDAV HTTP (not encrypted)",
+"WebDAV HTTPS": "WebDAV HTTPS", "minuscules": "lowercase", "{name} {n:3} {date:yyyyMMdd} {exif} {parent}": "{name} {n:3} {date:yyyyMMdd} {exif} {parent}",
+# Tool, place and view names (String values)
+"Tags et notes": "Tags and notes", "Renommage en lot": "Bulk rename", "Doublons": "Duplicates", "Espace disque": "Disk space", "Synchronisation": "Sync",
+"Sauvegarde": "Backup", "Coffre chiffre": "Encrypted vault", "Archives": "Archives", "Effacement securise": "Secure erase", "Reseau local": "Local network",
+"Connexions distantes": "Remote connections", "Git": "Git", "Terminal": "Terminal", "Automatisation": "Automation", "Bureau": "Desktop", "Documents": "Documents",
+"Telechargements": "Downloads", "Images": "Pictures", "Applications": "Applications", "Comparer ": "Compare", "Le mot de passe est garde dans le trousseau de macOS.": "The password is kept in the macOS keychain.",
+}
+keys = json.load(open(sys.argv[1]))
+missing = [k for k in keys if k not in EN]
+if missing:
+    print("MISSING", missing)
+def esc(s): return s.replace('\\', '\\\\').replace('"', '\\"')
+with open(sys.argv[2], "w", encoding="utf-8") as f:
+    for k, v in sorted(EN.items()):
+        f.write(f'"{esc(k)}" = "{esc(v)}";\n')
+print(len(EN), "strings")

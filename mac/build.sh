@@ -20,6 +20,7 @@ echo "== Paquet .app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources"
 cp "$BIN/NexusMac" "$APP/Contents/MacOS/"
+for bundle in "$BIN"/*.bundle; do [ -e "$bundle" ] && cp -R "$bundle" "$APP/Contents/Resources/"; done
 cp "$BUILD/bridge/NexusBridge.dylib" "$APP/Contents/Frameworks/"
 cp "$HERE/Info.plist" "$APP/Contents/"
 if [ ! -f "$BUILD/AppIcon.icns" ]; then
@@ -31,6 +32,8 @@ if [ ! -f "$BUILD/AppIcon.icns" ]; then
   iconutil -c icns "$ICONSET" -o "$BUILD/AppIcon.icns"
 fi
 cp "$BUILD/AppIcon.icns" "$APP/Contents/Resources/"
+python3 -I "$HERE/Localization/translate.py" /dev/stdin "$HERE/Localization/en.lproj/Localizable.strings" <<< "[]" >/dev/null
+cp -R "$HERE/Localization/en.lproj" "$HERE/Localization/fr.lproj" "$APP/Contents/Resources/"
 
 echo "== Signature : ${IDENTITY:-ad hoc}"
 SIGN="${IDENTITY:--}"
