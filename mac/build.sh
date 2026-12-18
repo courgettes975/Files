@@ -37,6 +37,7 @@ cp -R "$HERE/Localization/en.lproj" "$HERE/Localization/fr.lproj" "$APP/Contents
 
 echo "== Signature : ${IDENTITY:-ad hoc}"
 SIGN="${IDENTITY:--}"
-codesign --force --options runtime --timestamp=none --sign "$SIGN" "$APP/Contents/Frameworks/NexusBridge.dylib"
-codesign --force --options runtime --timestamp=none --entitlements "$HERE/NexusMac.entitlements" --sign "$SIGN" "$APP"
+TS="--timestamp"; [ "$SIGN" = "-" ] && TS="--timestamp=none"
+codesign --force --options runtime $TS --sign "$SIGN" "$APP/Contents/Frameworks/NexusBridge.dylib"
+codesign --force --options runtime $TS --entitlements "$HERE/NexusMac.entitlements" --sign "$SIGN" "$APP"
 codesign --verify --deep --strict "$APP" && echo "OK : $APP"
